@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Çalışma Ağı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Üst Başlık (Hero Section) -->
+  <header class="bg-indigo-600 text-white py-12 px-6 text-center shadow-md">
+    <div class="max-w-4xl mx-auto">
+      <span class="bg-indigo-500 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Açık Kaynak Çalışma Portalı</span>
+      <h1 class="text-3xl md:text-5xl font-extrabold mt-4">Öğrenci Çalışma Ağı</h1>
+      <p class="text-indigo-100 text-base md:text-lg mt-3 max-w-2xl mx-auto">
+        Tüm çalışma araçların, ders kaynakların ve odaklanma modüllerin tek bir merkezde.
+      </p>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-grow w-full space-y-12">
+
+    <!-- Modül Yönlendirme Kartları -->
+    <section>
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-shapes text-indigo-600"></i> Çalışma Araçları
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Kart 1: Pomodoro -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-stopwatch"></i>
+          </div>
+          <h3 class="text-lg font-bold">Odak & Pomodoro</h3>
+          <p class="text-slate-600 text-sm mt-2">25 dakikalık çalışma blokları ve mola döngüleri ile dikkat dağınıklığını önle.</p>
+          <a href="#mini-pomodoro" class="inline-block mt-4 text-sm font-semibold text-rose-600 hover:text-rose-700">Denemeyi Aç &darr;</a>
+        </div>
+
+        <!-- Kart 2: Bilgi Kartları -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="text-lg font-bold">Hızlı Tekrar (Flashcards)</h3>
+          <p class="text-slate-600 text-sm mt-2">Soru-cevap kartları ile formülleri ve terimleri kalıcı olarak ezberle.</p>
+          <a href="#mini-flashcard" class="inline-block mt-4 text-sm font-semibold text-amber-600 hover:text-amber-700">Denemeyi Aç &darr;</a>
+        </div>
+
+        <!-- Kart 3: Kaynak Arşivi -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+          <h3 class="text-lg font-bold">Ders Notları & Kaynaklar</h3>
+          <p class="text-slate-600 text-sm mt-2">Özet PDF'ler, formül tabloları ve önerilen video listelerine hızlı erişim.</p>
+          <span class="inline-block mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">apps/kaynaklar/ altında</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Canlı Demo Alanı (Önizleme) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Mini Pomodoro Modülü -->
+      <div id="mini-pomodoro" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
+        <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Mini Modül 1</span>
+        <h3 class="text-xl font-bold mt-1">Pomodoro Zamanlayıcı</h3>
+        <div id="timer-display" class="text-6xl font-black text-slate-800 my-6 tracking-tight">25:00</div>
+        <div class="flex gap-3">
+          <button id="start-btn" onclick="toggleTimer()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold transition">Başlat</button>
+          <button onclick="resetTimer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-2.5 rounded-xl font-semibold transition">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- Mini Flashcard Modülü -->
+      <div id="mini-flashcard" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
+        <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Mini Modül 2</span>
+        <h3 class="text-xl font-bold mt-1">Hızlı Bilgi Kartı</h3>
+        <div onclick="flipCard()" class="cursor-pointer w-full max-w-sm h-36 bg-amber-50 border border-amber-200 rounded-xl my-6 flex items-center justify-center p-6 text-slate-800 font-semibold text-lg transition hover:bg-amber-100">
+          <span id="card-content">Tıkla: Türkiye Cumhuriyeti hangi yıl ilan edildi?</span>
+        </div>
+        <p class="text-xs text-slate-500">Kartın üzerine tıklayarak cevabı aç/kapat</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+    Öğrenci Çalışma Ağı &bull; GitHub Pages ile geliştirildi
+  </footer>
+
+  <script>
+    // Pomodoro Basit Mantığı
+    let timeLeft = 25 * 60;
+    let timerId = null;
+
+    function updateDisplay() {
+      const min = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const sec = (timeLeft % 60).toString().padStart(2, '0');
+      document.getElementById('timer-display').innerText = `${min}:${sec}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('start-btn');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.innerText = 'Devam Et';
+      } else {
+        btn.innerText = 'Durdur';
+        timerId = setInterval(() => {
+          if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            alert('Süre doldu! Mola vakti.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+      timeLeft = 25 * 60;
+      updateDisplay();
+      document.getElementById('start-btn').innerText = 'Başlat';
+    }
+
+    // Flashcard Mantığı
+    let isFlipped = false;
+    const q = "Türkiye Cumhuriyeti hangi yıl ilan edildi?";
+    const a = "29 Ekim 1923 🇹🇷";
+
+    function flipCard() {
+      const el = document.getElementById('card-content');
+      isFlipped = !isFlipped;
+      el.innerText = isFlipped ? `Cevap: ${a}` : `Soru: ${q}`;
+    }
+  </script>
+</body>
+</html>
