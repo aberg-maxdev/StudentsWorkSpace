@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>English for Aircraft I — Part One (Modül A–G) Etkileşimli Çalışma Kılavuzu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-grid">
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="topbar" aria-label="Bölüm gezintisi">
+      <div class="topbar-left">
+        <span class="btn-portal is-active" aria-current="page">Part 1 • A–G</span>
+        <a class="btn-portal" href="Aviation_English_I_•_Part_2_Modules_Self-Study_Activity.html">Part 2 • H–M</a>
+        <a class="btn-portal" href="Aviation_English_I_•_Part_3_Modules_Self-Study_Activity.html">Part 3 • N–S</a>
+        <a class="btn-portal" href="Aviation_English_I_•_Part_4_Modules_Self-Study_Activity.html">Part 4 • T–Y</a>
+      </div>
+    </nav>
+
+    <!-- HEADER / INDEX BAR -->
+    <header class="handbook-shell">
+      <div class="index-header">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="primary-tag"><i class="ti ti-plane-tilt" aria-hidden="true"></i> Havacılık İngilizcesi I</span>
+          <span>Bölüm 1: Modül A – G (s. 8–47)</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="session-indicator" class="session-pill">
+            <i class="ti ti-user-check" aria-hidden="true"></i>
+            <span id="session-status-text">Misafir Modu · Oturum Hazır</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2 max-w-3xl">
+            <h1 class="doc-title">English for Aircraft I — Part One Çalışma ve Değerlendirme Kılavuzu</h1>
+            <p class="text-base m-0" style="color: var(--on-surface-variant);">
+              Temel Dil Yapıları ve Bakım Dili: Sözcük Dizilimi (A), Konum (B), Fiil Zamanları (C), Bakım Talimatları (D), Cümle Yapısı (E), Sözcük Sonları (F) ve Ön Ek / Son Ekler (G).
+            </p>
+          </div>
+          <div class="inset-primary shrink-0">
+            <div class="mono-code font-bold text-xs uppercase tracking-wider" style="color: var(--on-surface-variant);">Dersi Veren</div>
+            <div class="font-bold text-base">Öğr. Gör. Alper B. Erginer</div>
+            <div class="mono-code text-xs mt-1" style="color: var(--on-surface-variant);">
+              Kaynaklar: Shawcross (Part One), FAA-H-8083-31B, AMTG, SHT-66
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE OVERALL PROGRESS STRIP -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2" style="border-top: 1px solid var(--outline-variant);">
+          <div class="p-3" style="background-color: var(--surface-container-low); border-left: 4px solid var(--primary);">
+            <div class="mono-code text-xs uppercase" style="color: var(--on-surface-variant);">Bilgi Kartları</div>
+            <div class="font-extrabold text-lg mono-code" id="hdr-flash-stat">0 / 7 Öğrenildi</div>
+          </div>
+          <div class="p-3" style="background-color: var(--surface-container-low); border-left: 4px solid var(--amber-accent);">
+            <div class="mono-code text-xs uppercase" style="color: var(--on-surface-variant);">Değerlendirme Sınavı</div>
+            <div class="font-extrabold text-lg mono-code" id="hdr-quiz-stat">0 / 10 Yanıtlandı</div>
+          </div>
+          <div class="p-3" style="background-color: var(--surface-container-low); border-left: 4px solid var(--positive);">
+            <div class="mono-code text-xs uppercase" style="color: var(--on-surface-variant);">Doğru / Yanlış Kartları</div>
+            <div class="font-extrabold text-lg mono-code" id="hdr-tf-stat">0 / 3 Tamamlandı</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <nav aria-label="Çalışma Bölümleri">
+      <div class="tab-bar" role="tablist">
+        <button id="tab-btn-theory" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-theory" onclick="switchTab('theory')">
+          <i class="ti ti-book-2" aria-hidden="true"></i>
+          <span>1. Konu Özeti ve Kuram</span>
+        </button>
+        <button id="tab-btn-flashcards" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-flashcards" onclick="switchTab('flashcards')">
+          <i class="ti ti-cards" aria-hidden="true"></i>
+          <span>2. Teknik Bilgi Kartları (7)</span>
+        </button>
+        <button id="tab-btn-quiz" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          <i class="ti ti-checklist" aria-hidden="true"></i>
+          <span>3. Değerlendirme Sınavı (10)</span>
+        </button>
+        <button id="tab-btn-tf" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tf" onclick="switchTab('tf')">
+          <i class="ti ti-scale" aria-hidden="true"></i>
+          <span>4. Doğru / Yanlış (3)</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: REVIEW & THEORY -->
+    <main id="panel-theory" role="tabpanel" aria-labelledby="tab-btn-theory" class="flex flex-col gap-6">
+      <section class="doc-card flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="section-title">Part One Yapısı ve Modül Özetleri (s. 8–47)</h2>
+          <span class="amber-badge"><i class="ti ti-info-circle" aria-hidden="true"></i> Amaç: Bakım Dokümanlarını Hatasız Okumak ve Uygulamak</span>
+        </div>
+        <p class="m-0" style="max-width: 72ch;">
+          Bu çalışma EASA Modül 11 teorik sistem dersi değil, Philip Shawcross’un <em>English for Aircraft I</em> (Part One, s. 8–47) yöntemini izleyen bir Havacılık İngilizcesi (ESP) uygulamasıdır. Aşağıdaki modül filtrelerini kullanarak Part 1 kapsamındaki yedi temel dil yapısını teknik bakım örnekleriyle inceleyebilirsiniz.
+        </p>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Modül Filtresi">
+          <button type="button" class="filter-pill" id="mod-filter-ALL" onclick="filterGrammarModules('ALL')">Tümü (A–G)</button>
+          <button type="button" class="filter-pill" id="mod-filter-A" onclick="filterGrammarModules('A')">Modül A</button>
+          <button type="button" class="filter-pill" id="mod-filter-B" onclick="filterGrammarModules('B')">Modül B</button>
+          <button type="button" class="filter-pill" id="mod-filter-C" onclick="filterGrammarModules('C')">Modül C</button>
+          <button type="button" class="filter-pill" id="mod-filter-D" onclick="filterGrammarModules('D')">Modül D</button>
+          <button type="button" class="filter-pill" id="mod-filter-E" onclick="filterGrammarModules('E')">Modül E</button>
+          <button type="button" class="filter-pill" id="mod-filter-F" onclick="filterGrammarModules('F')">Modül F</button>
+          <button type="button" class="filter-pill" id="mod-filter-G" onclick="filterGrammarModules('G')">Modül G</button>
+        </div>
+
+        <div class="card-grid-2" id="grammar-modules-grid"></div>
+      </section>
+
+      <!-- CURRICULUM / ATA / EASA CORRELATION TABLE -->
+      <section class="doc-card flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="section-title">Müfredat, ATA Fasıl ve SHGM SHT-66 (EASA Part-66) Korelasyon Tablosu</h2>
+          <span class="primary-tag">SHT-66 Rev.06 · Modül 11A &amp; Ek-5</span>
+        </div>
+        <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
+          Havacılık bakım dokümantasyonu (ATA 100 / SHT-66 EK-3 &amp; EK-5) ile Part 1 İngilizce dil modülleri arasındaki doğrudan pedagojik eşleştirme.
+        </p>
+
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>ATA Chapter</th>
+                <th>SHT-66 / EASA Modülü</th>
+                <th>Teknik Bağlam &amp; Kaynak Konu</th>
+                <th>English for Aircraft I Modülü</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num font-bold">ATA 31 / 34 / 42</td>
+                <td>Modül 11A / B2 (Aviyonik)</td>
+                <td><strong>Air Data Computer (ADC) &amp; EFIS/EICAS</strong> — Çoklu niteleyicili sistem adlandırmaları (Rockwell Collins Glossary)</td>
+                <td><span class="primary-tag">Modül A • Word Order</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 06 / 28 / 53–57</td>
+                <td>Modül 11A / EK-5 Task List</td>
+                <td><strong>Zone/Station, Wing Spar, Boost Pump Outlet</strong> — Gövde ve yakıt sistemi konum tarifi (FAA-H-8083-31B, SHT-66)</td>
+                <td><span class="primary-tag">Modül B • Location</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 24 / 29 / 05</td>
+                <td>Modül 11.11 / AMTG Ch. 2</td>
+                <td><strong>Voltage Regulator &amp; Open Center Hydraulic</strong> — Sistem çalışma prensipleri vs. geçmiş bakım kayıtları</td>
+                <td><span class="primary-tag">Modül C • Verb Tenses</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 12 / 20 / 32</td>
+                <td>Modül 11.13 / EK-5 Servicing</td>
+                <td><strong>Tire Deflation, Brake Bleeding, Safety Wire</strong> — Emir kipi, uyarılar ve sıralama bağlaçları (FAA-H-8083-31B)</td>
+                <td><span class="primary-tag">Modül D • Instructions</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 27 / 51</td>
+                <td>Modül 11A / Yapısal Onarım</td>
+                <td><strong>Rivet Selection &amp; Hole Reworking</strong> — Koşul cümleleri (<em>If/Unless</em>) ve zorunluluk bildiren edilgen yapılar</td>
+                <td><span class="primary-tag">Modül E • Sentence Structure</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 32 / 53 / 71</td>
+                <td>Modül 11A / Denetim (Inspection)</td>
+                <td><strong>Smoking Rivets, Damaged Area, Retreaded Tire</strong> — Sıfat ve fiil eklerinin (<em>-ed / -ing</em>) teknik ayrımı</td>
+                <td><span class="primary-tag">Modül F • Word Endings</span></td>
+              </tr>
+              <tr>
+                <td class="num font-bold">ATA 21 / 30 / 36</td>
+                <td>Modül 11.12 / 11.16</td>
+                <td><strong>De-aeration, Deactivate, Anti-ice, Serviceable</strong> — Teknik ön ek ve son eklerle anlam çözümleme</td>
+                <td><span class="primary-tag">Modül G • Prefixes &amp; Suffixes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEARCHABLE TECHNICAL GLOSSARY -->
+      <section class="doc-card flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="section-title">İnteraktif Teknik Havacılık Terimleri ve Bakım Fiilleri Dizini</h2>
+          <span class="mono-code text-xs font-bold" id="glossary-count-label">16 / 16 terim listeleniyor</span>
+        </div>
+        <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
+          Kaynak sözlüklerden (<em>Teknik İngilizce Sözlük</em>, <em>Aviyonik Sözlüğü</em>, <em>FAA-H-8083-31B</em>, <em>AMTG Handbook</em>) derlenen temel terimleri arayın ve modüle göre süzün.
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end justify-between">
+          <div class="flex-1">
+            <label class="field-label" for="glossary-search-input">Terim, Fiil veya Türkçe Anlam Ara</label>
+            <input class="field-input" id="glossary-search-input" type="search" placeholder="Örn. deflate, de-aeration, adjacent, smoking..." oninput="renderGlossaryTable()">
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Terim Kategorisi Filtresi">
+            <button type="button" class="filter-pill" id="term-cat-ALL" onclick="setGlossaryCategory('ALL')">Tümü</button>
+            <button type="button" class="filter-pill" id="term-cat-VERB" onclick="setGlossaryCategory('VERB')">Bakım Fiilleri (C/D)</button>
+            <button type="button" class="filter-pill" id="term-cat-LOC" onclick="setGlossaryCategory('LOC')">Konum &amp; Yapı (A/B)</button>
+            <button type="button" class="filter-pill" id="term-cat-AFFIX" onclick="setGlossaryCategory('AFFIX')">Ekler &amp; Durum (F/G)</button>
+            <button type="button" class="filter-pill" id="term-cat-AVIONICS" onclick="setGlossaryCategory('AVIONICS')">Aviyonik</button>
+          </div>
+        </div>
+
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>İngilizce Terim / Fiil</th>
+                <th>Modül</th>
+                <th>Kategori</th>
+                <th>Türkçe Karşılık &amp; Kaynak Bağlamı</th>
+              </tr>
+            </thead>
+            <tbody id="glossary-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HUMAN FACTORS & AVIATION SAFETY TRIVIA BOX -->
+      <section class="inset-amber flex flex-col gap-3">
+        <div class="flex items-center gap-2 flex-wrap justify-between">
+          <div class="flex items-center gap-2">
+            <i class="ti ti-alert-triangle text-xl" style="color: var(--amber-text);" aria-hidden="true"></i>
+            <h2 class="section-title" style="font-size: var(--subhead-size);">Havacılık Tarihi, Emniyet ve İnsan Faktörleri (The Dirty Dozen)</h2>
+          </div>
+          <span class="primary-tag">AMTG Ch. 14 · FAA-H-8083-31B</span>
+        </div>
+        <p class="m-0 text-sm">
+          AMTG Handbook (s. 14-19) bakım hatalarının temelindeki 12 insan faktörünü tanımlar: <strong>Lack of Communication</strong> (İletişim Eksikliği), <strong>Distraction</strong> (Dikkat Dağınıklığı), <strong>Complacency</strong> (Rehavet) ve <strong>Pressure</strong> (Baskı). Logbook kayıtlarında yanlış zaman kipi veya eksik konum bilgisi kaza incelemelerinde tekrarlayan kök nedenler arasındadır.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+          <div class="p-3 bg-white border" style="border-color: var(--outline-variant);">
+            <div class="mono-code text-xs font-bold uppercase" style="color: var(--amber-text);">1. FAA 3-Adımlı Prosedür Disiplini (AC 43.13)</div>
+            <p class="m-0 text-sm mt-1">
+              Bir teknisyen bakım işlemi yaparken önce geçerli <strong>AMM / ICA</strong> dokümanını açar, talimattaki <span class="key-term">imperative</span> fiil sırasını uygular ve sonunda işi doğrular. Yanlış fiil veya eksik adım doğrudan emniyet ihlaline yol açar.
+            </p>
+          </div>
+          <div class="p-3 bg-white border" style="border-color: var(--outline-variant);">
+            <div class="mono-code text-xs font-bold uppercase" style="color: var(--amber-text);">2. "Smoking Rivets" &amp; Lastik Patlaması Uyarısı</div>
+            <p class="m-0 text-sm mt-1">
+              FAA-H-8083-31B Fig. 13-139 emir cümlesi nettir: <em>“Deflate a tire before removing or probing any area where a foreign object is lodged.”</em> Bu sıralama (<em>before + -ing</em>) ihlal edildiğinde yüksek basınçlı lastik patlamaları ölümcül yaralanmalara yol açmıştır.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: TECHNICAL FLASHCARDS -->
+    <section id="panel-flashcards" role="tabpanel" aria-labelledby="tab-btn-flashcards" hidden class="flex flex-col gap-5">
+      <div class="doc-card flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="section-title">Teknik Bilgi Kartları (Modül A–G · 7 Çift Yüzlü Kart)</h2>
+            <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
+              Kartların üzerine tıklayarak veya “Kartı Çevir” düğmesini kullanarak arka yüzdeki Türkçe açıklama ve kural özetini görüntüleyin.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="primary-tag mono-code" id="flash-progress-badge">0 / 7 ÖĞRENİLDİ</span>
+            <button type="button" class="hb-btn hb-btn--secondary text-sm" onclick="toggleFlashFilter()" id="flash-filter-btn">
+              <i class="ti ti-filter" aria-hidden="true"></i>
+              <span>Tümü (7)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Navigation Strip -->
+        <div class="flex items-center justify-between flex-wrap gap-3 p-3" style="background-color: var(--surface-container-low); border: 1px solid var(--outline-variant);">
+          <div class="flex items-center gap-2">
+            <button type="button" class="hb-btn hb-btn--secondary" onclick="prevFlashcard()" aria-label="Önceki kart">
+              <i class="ti ti-arrow-left" aria-hidden="true"></i>
+              <span>Önceki</span>
+            </button>
+            <button type="button" class="hb-btn hb-btn--secondary" onclick="nextFlashcard()" aria-label="Sonraki kart">
+              <span>Sonraki</span>
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="mono-code font-bold text-sm" id="flash-counter">Kart 1 / 7</div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" class="hb-btn hb-btn--primary" onclick="flipCurrentCard()" id="flip-card-btn">
+              <i class="ti ti-refresh" aria-hidden="true"></i>
+              <span>Kartı Çevir</span>
+            </button>
+            <button type="button" class="hb-btn hb-btn--secondary" onclick="toggleMasterCurrentCard()" id="master-card-btn">
+              <i class="ti ti-check" aria-hidden="true"></i>
+              <span>Öğrenildi Olarak İşaretle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Flashcard Stage -->
+        <div id="flashcard-stage-container" class="flashcard-stage">
+          <div id="flashcard-inner" class="flashcard-inner" role="button" tabindex="0" aria-label="Bilgi kartını çevirmek için tıklayın veya Enter tuşuna basın" onclick="flipCurrentCard()" onkeydown="handleFlashcardKey(event)">
+            <!-- Front -->
+            <div class="flashcard-face">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span id="fc-front-module" class="primary-tag">MODÜL A</span>
+                <span id="fc-front-status" class="amber-badge">ÖĞRENİLECEK</span>
+              </div>
+              <div class="my-auto flex flex-col gap-3">
+                <div class="mono-code text-xs uppercase font-bold" style="color: var(--on-surface-variant);">ÖN YÜZ · İNGİLİZCE YAPI / ŞEMA</div>
+                <div id="fc-front-title" class="text-xl font-extrabold" style="color: var(--on-surface);"></div>
+                <p id="fc-front-prompt" class="m-0 text-base mono-code" style="color: var(--on-surface-variant); white-space: pre-line;"></p>
+              </div>
+              <div class="flex items-center justify-between text-xs mono-code" style="color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+                <span id="fc-front-ref">English for Aircraft I</span>
+                <span>Çevirmek için tıklayın <i class="ti ti-hand-click" aria-hidden="true"></i></span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-face--back">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span id="fc-back-module" class="primary-tag">MODÜL A · ÇÖZÜM</span>
+                <span id="fc-back-status" class="amber-badge">ÖĞRENİLECEK</span>
+              </div>
+              <div class="my-auto flex flex-col gap-3">
+                <div class="mono-code text-xs uppercase font-bold" style="color: var(--primary);">ARKA YÜZ · TÜRKÇE AÇIKLAMA &amp; ÖRNEK</div>
+                <div id="fc-back-answer" class="text-base font-bold" style="color: var(--on-surface);"></div>
+                <p id="fc-back-detail" class="m-0 text-sm" style="color: var(--on-surface);"></p>
+              </div>
+              <div class="flex items-center justify-between text-xs mono-code" style="color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+                <span id="fc-back-ref">Kaynak Referansı</span>
+                <span>Ön yüze dönmek için tıklayın <i class="ti ti-rotate" aria-hidden="true"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Dots / Index -->
+        <div class="flex flex-wrap gap-2 pt-2" id="flash-index-pills" aria-label="Kart Seçici"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ASSESSMENT QUIZ (10 QUESTIONS) -->
+    <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" hidden class="flex flex-col gap-5">
+      <div class="doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-left: 6px solid var(--primary);">
+        <div class="flex flex-col gap-1">
+          <div class="mono-code text-xs font-bold uppercase" style="color: var(--on-surface-variant);">CANLI SINAV DURUMU · MODÜL A–G (BAŞARI BARAJI: 8 / 10)</div>
+          <div class="flex items-baseline gap-4 flex-wrap">
+            <span class="text-2xl font-extrabold mono-code" id="quiz-score-main">0 / 10 Doğru</span>
+            <span class="mono-code text-sm font-semibold" id="quiz-score-sub" style="color: var(--on-surface-variant);">Yanıtlanan: 0 / 10 · Başarı: %0</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="quiz-reset-btn" class="hb-btn hb-btn--secondary" data-armed="false" onclick="handleQuizReset(this)">
+            <i class="ti ti-rotate-ccw" aria-hidden="true"></i>
+            <span>Sınavı Sıfırla</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="flex flex-col gap-4"></div>
+    </section>
+
+    <!-- TAB 4: TRUE / FALSE BILINGUAL EXERCISE CARDS (3 CARDS) -->
+    <section id="panel-tf" role="tabpanel" aria-labelledby="tab-btn-tf" hidden class="flex flex-col gap-5">
+      <div class="doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="section-title">İki Dilli Doğru / Yanlış Alıştırmaları (3 Kart)</h2>
+          <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
+            İngilizce ve Türkçe teknik ifadeleri inceleyerek doğruluğuna karar verin; anında kaynak sayfa açıklaması alın.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="primary-tag mono-code" id="tf-score-badge">0 / 3 DOĞRU</span>
+          <button type="button" id="tf-reset-btn" class="hb-btn hb-btn--secondary" data-armed="false" onclick="handleTfReset(this)">
+            <i class="ti ti-rotate-ccw" aria-hidden="true"></i>
+            <span>Sıfırla</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tf-container" class="card-grid-3"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="doc-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs mono-code" style="color: var(--on-surface-variant);">
+      <div>
+        <strong>Hazırlayan:</strong> Öğr. Gör. Alper B. Erginer · <em>English for Aircraft I (Part One: Modül A–G, s. 8–47)</em>
+      </div>
+      <div>
+        Destekleyici Kaynaklar: FAA-H-8083-31B · AMTG Handbook · SHGM SHT-66 Rev.06 · Aviyonik Sözlüğü
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: 7 PART 1 GRAMMAR MODULES (A-G)
+    // =========================================================================
+    const GRAMMAR_MODULES = [
+      {
+        id: `A`,
+        code: `Modül A · Word Order`,
+        pages: `Part 1, s. 8–13`,
+        title: `Sözcük Dizilimi ve Çoklu Teknik İsim Tamlamaları`,
+        rule: `İngilizce bakım metinlerinde cümle sırası Özne + Yüklem + Nesne (SVO) düzenindedir. Teknik bileşen adlandırmalarında niteleyiciler (Modifier) daima ana isimden (Head Noun) önce gelir ve soldan sağa daralarak bileşeni tanımlar.`,
+        exampleEn: `The <span class="key-term">Air Data Computer</span> receives inputs from <span class="key-term">temperature sensors</span> and <span class="key-term">static and pitot ports</span>.`,
+        exampleTr: `Hava Veri Bilgisayarı (ADC), sıcaklık sensörleri ile statik ve pitot portlarından giriş verisi alır. (Aviyonik Sözlüğü, s. 3)`
+      },
+      {
+        id: `B`,
+        code: `Modül B · Location`,
+        pages: `Part 1, s. 14–19`,
+        title: `Konum, Yön ve İstasyon/Bölge Bildiren İfadeler`,
+        rule: `Parça yerleşimi anlatılırken yer edatları (in, on, at, between, adjacent to, mounted on, installed in) ile havacılık eksen terimleri (forward, aft, upper, lower, buttock line, zone/station) birlikte kullanılır.`,
+        exampleEn: `A <span class="key-term">boost pump</span> is located <span class="key-term">at the outlet of</span> each main tank; locate components <span class="key-term">by zone/station number</span>.`,
+        exampleTr: `Her ana yakıt tankının çıkışında bir takviye pompası bulunur; bileşenleri bölge/istasyon numarasına göre tespit edin. (FAA-H-8083-31B; SHT-66 EK-5)`
+      },
+      {
+        id: `C`,
+        code: `Modül C · Verb Tenses`,
+        pages: `Part 1, s. 20–25`,
+        title: `Sistem Tanımlarında ve Bakım Kayıtlarında Zaman Kipleri`,
+        rule: `Bir sistemin değişmeyen çalışma prensibi için Simple Present (controls, measures, outputs), şu an süren işlem için Present Continuous, tamamlanmış bakım veya tarihsel kayıtlar (logbook/form) için Simple Past (added, replaced, inspected) kullanılır.`,
+        exampleEn: `The <span class="key-term">voltage regulator adjusts</span> current to the alternator field. / The FAA <span class="key-term">added</span> the LSA category in 2004.`,
+        exampleTr: `Voltaj regülatörü alternatör alanına giden akımı ayarlar. / FAA, LSA kategorisini 2004 yılında yönetmeliğe ekledi. (FAA-H-8083-31B; AMTG s. 2-41)`
+      },
+      {
+        id: `D`,
+        code: `Modül D · Instructions`,
+        pages: `Part 1, s. 26–31`,
+        title: `Bakım Talimatları, Emir Kipi ve Sıralama Bağlaçları`,
+        rule: `AMM görev adımları doğrudan yalın fiille (Imperative: Deflate, Clean, Inspect, Allow) başlar. Yasaklarda "Do not / Never", işlem sıralamasında ise "First, Next, Then, Before + -ing, After, Until" yapıları zorunludur.`,
+        exampleEn: `<span class="key-term">Deflate</span> a tire <span class="key-term">before removing</span> or probing any area where a foreign object is lodged. <span class="key-term">Do not</span> exceed 3 exposed threads.`,
+        exampleTr: `Yabancı cisim saplanmış bir bölgeyi sökmeden veya yoklamadan önce lastiğin havasını indirin. Açıkta 3 dişten fazla bırakmayın. (FAA-H-8083-31B Fig. 13-139)`
+      },
+      {
+        id: `E`,
+        code: `Modül E · Sentence Structure`,
+        pages: `Part 1, s. 32–37`,
+        title: `Koşul Cümleleri (If / Unless) ve Zorunluluk Bildiren Edilgen Yapı`,
+        rule: `Teknik karar noktaları "If / When / Unless" bağlaçlarıyla kurulur; kimin yaptığı değil işlemin zorunluluğu önemli olduğu için ana cümlede edilgen yapı (is + V3 veya must be + V3) tercih edilir.`,
+        exampleEn: `<span class="key-term">If</span> a rivet hole has been enlarged, the next larger size rivet <span class="key-term">must be used</span> after reworking the hole.`,
+        exampleTr: `Eğer bir perçin deliği büyümüşse, delik yeniden işlendikten sonra bir üst boyuttaki perçin kullanılmalıdır. (FAA-H-8083-31B)`
+      },
+      {
+        id: `F`,
+        code: `Modül F · Word Endings`,
+        pages: `Part 1, s. 38–42`,
+        title: `Sözcük Sonları: -ed ve -ing Sıfat/Fiil Ayrımları`,
+        rule: `-ed son eki dış etkiyle belirli bir duruma gelmiş parçayı (damaged area, corroded surface, retreaded tire, certificated mechanic) nitelerken; -ing eki aktif belirti veya devam eden işlemi (smoking rivets, safetying, countersinking, warning light) belirtir.`,
+        exampleEn: `Check for <span class="key-term">smoking</span> rivets indicating movement; mark the <span class="key-term">damaged</span> area and treat <span class="key-term">corroded</span> surfaces.`,
+        exampleTr: `Hareket belirtisi gösteren "tüten" (smoking) perçinleri kontrol edin; hasarlı (damaged) alanı işaretleyin ve korozyona uğramış (corroded) yüzeylere işlem uygulayın.`
+      },
+      {
+        id: `G`,
+        code: `Modül G · Prefixes & Suffixes`,
+        pages: `Part 1, s. 43–47`,
+        title: `Teknik Ön Ekler (de-, dis-, un-, anti-, re-) ve Son Ekler (-able, -tion)`,
+        rule: `Ön ekler fiil/sıfatın yönünü değiştirir: de-/dis- (giderme/ayırma: de-aeration, deactivate, disconnect), un- (olumsuzluk: unserviceable), anti- (önleme: anti-ice), re- (yeniden: retread, reinstall). Son ekler (-able, -tion, -ment) elverişlilik ve işlem adı üretir.`,
+        exampleEn: `<span class="key-term">De-aeration</span> (havasını alma), <span class="key-term">Deactivate</span> (devre dışı bırakmak), <span class="key-term">Anti-ice</span> (buz önleyici), <span class="key-term">Serviceable</span> (servise elverişli).`,
+        exampleTr: `Ön ve son ekleri çözümleyerek bilmediğiniz teknik terimin olumlu/olumsuz veya giderme/önleme anlamını güvenle çıkarabilirsiniz. (Teknik İngilizce Sözlük, s. 30)`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: SEARCHABLE TECHNICAL GLOSSARY (16 SOURCE-GROUNDED TERMS)
+    // =========================================================================
+    const GLOSSARY_TERMS = [
+      { term: `Deflate`, mod: `Modül D`, cat: `VERB`, catLabel: `Bakım Fiili`, meaning: `Havasını indirmek / söndürmek — "Deflate a tire before removing any foreign object." (FAA-H-8083-31B Fig. 13-139)` },
+      { term: `Deactivate`, mod: `Modül G`, cat: `AFFIX`, catLabel: `Ön Ek (de-)`, meaning: `Çalışmaz duruma getirmek, devreden ayırmak (Teknik İngilizce Sözlük, s. 30)` },
+      { term: `De-aeration / Deaerate`, mod: `Modül G`, cat: `AFFIX`, catLabel: `Ön Ek + Son Ek`, meaning: `Sıvıdan havayı alma/giderme işlemi (Teknik İngilizce Sözlük, s. 30)` },
+      { term: `Bleed (Gravity bled)`, mod: `Modül D`, cat: `VERB`, catLabel: `Bakım Fiili`, meaning: `Hidrolik veya fren hattındaki havayı almak — "Brakes may be gravity bled from the top down." (FAA-H-8083-31B)` },
+      { term: `Burnish`, mod: `Modül D`, cat: `VERB`, catLabel: `Bakım Fiili`, meaning: `Çizik veya çentik kenarındaki metali sert çelik aletle düzeltip pürüzsüzleştirmek (FAA-H-8083-31B Glossary)` },
+      { term: `Cage`, mod: `Modül D`, cat: `VERB`, catLabel: `Bakım Fiili`, meaning: `Jiroskobik aletin yalpa çemberlerini (gimbals) sert manevralarda zarar görmemesi için kilitlemek (FAA-H-8083-31B)` },
+      { term: `Adjacent to / Between`, mod: `Modül B`, cat: `LOC`, catLabel: `Konum Edatı`, meaning: `Bitişiğinde / Arasında — Parçaların gövde istasyonlarına göre göreceli konumunu tanımlar` },
+      { term: `Buttock line`, mod: `Modül B`, cat: `LOC`, catLabel: `Konum Referansı`, meaning: `Hava aracı yapı merkez hattının sağı veya solundaki konumu belirleyen referans çizgisi (FAA-H-8083-31B)` },
+      { term: `Wing spar & Wing ribs`, mod: `Modül A`, cat: `LOC`, catLabel: `İsim Tamlaması`, meaning: `Kanat ana kirişi (spar) ve kanat sinirleri/kaburgaları (ribs) — "Modifier + Head Noun" yapısı (FAA-H-8083-31B)` },
+      { term: `Smoking rivets`, mod: `Modül F`, cat: `AFFIX`, catLabel: `-ing Sıfatı`, meaning: `Yapısal hareket veya gizli hasarı gösteren gevşemiş "tüten" perçinler (FAA-H-8083-31B)` },
+      { term: `Retreaded / Serviceable`, mod: `Modül F/G`, cat: `AFFIX`, catLabel: `-ed / -able`, meaning: `Kaplama yapılmış (lastik) / Servise ve uçuşa elverişli durumda olan (FAA-H-8083-31B Fig. 13-137)` },
+      { term: `Discrepancy (DISCR)`, mod: `Modül G`, cat: `AFFIX`, catLabel: `Ön Ek (dis-)`, meaning: `Uyumsuzluk, standarttan sapma veya arıza kaydı (Aviyonik Sözlüğü, s. 31)` },
+      { term: `Anti-ice system (WAI)`, mod: `Modül G`, cat: `AFFIX`, catLabel: `Ön Ek (anti-)`, meaning: `Hava aracı yüzeyinde buz oluşumunu önceden engelleyen sistem (FAA-H-8083-31B Glossary)` },
+      { term: `Air Data Computer (ADC)`, mod: `Modül A`, cat: `AVIONICS`, catLabel: `Aviyonik`, meaning: `Sıcaklık sensörleri ile pitot/statik hatlardan veri alıp hız, irtifa ve dikey hız üreten bilgisayar (Aviyonik Sözlüğü, s. 3)` },
+      { term: `EICAS`, mod: `Modül A`, cat: `AVIONICS`, catLabel: `Aviyonik`, meaning: `Engine Indication and Crew Alert System — Motor parametreleri ile sistem durumunu birleştiren uyarı sistemi (Aviyonik Sözlüğü, s. 38)` },
+      { term: `Cutout / Cutoff`, mod: `Modül A`, cat: `AVIONICS`, catLabel: `Teknik İsim`, meaning: `Cutout: Otomatik devre kesici veya bölme; Cutoff: Akış kesici/durdurucu (Teknik İngilizce Sözlük, s. 28)` }
+    ];
+
+    // =========================================================================
+    // DATA: 7 FLASHCARDS (ONE PER PART 1 MODULE A-G)
+    // =========================================================================
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        module: `MODÜL A · WORD ORDER`,
+        title: `Teknik İsim Tamlamalarında Sözcük Sırası (Modifier + Head Noun)`,
+        prompt: `[Niteleyici 1] + [Niteleyici 2] + [Ana İsim / Head Noun]\nÖrnek: "Air" + "Data" + "Computer"  |  "Open center" + "hydraulic" + "system"`,
+        answer: `İngilizce teknik tamlamalarda ana nesne (Head Noun) en sonda yer alır; niteleyiciler sondan başa doğru önünde sıralanır.`,
+        detail: `Cümle içinde temel sıra Özne + Yüklem + Nesne (SVO) şeklindedir. Çeviri yaparken tamlamanın en sağındaki isimden ("Computer" = Bilgisayar) başlayıp sola doğru ("Hava Veri Bilgisayarı") okuyun.`,
+        ref: `English for Aircraft I • Part 1, s. 8–13 · Aviyonik Sözlüğü, s. 3`
+      },
+      {
+        id: `fc-2`,
+        module: `MODÜL B · LOCATION`,
+        title: `Bileşen Konumu, Edatlar ve İstasyon/Bölge Referansları`,
+        prompt: `[Bileşen] + is located / installed / mounted + [at / in / on / between] + [Referans]\nÖrnek: "at the outlet of each main tank"  |  "by zone/station number"`,
+        answer: `Parça yerleşimini hatasız tarif etmek için yer edatları ile standart gövde eksen referansları birlikte kullanılır.`,
+        detail: `"Buttock line" gövde merkez hattının sağı veya solundaki konumu; "Forward / Aft" ise buruna veya kuyruğa yakınlığı belirtir. Örn: "A boost pump is located at the outlet of each main tank."`,
+        ref: `English for Aircraft I • Part 1, s. 14–19 · FAA-H-8083-31B`
+      },
+      {
+        id: `fc-3`,
+        module: `MODÜL C · VERB TENSES`,
+        title: `Sistem Çalışması (Simple Present) vs. Bakım Kaydı (Simple Past)`,
+        prompt: `Sistem Prensibi (Genel): [Subject] + V1(-s)  -->  "adjusts, controls, measures"\nGeçmiş Kayıt / Logbook: [Subject] + V2(-ed)  -->  "added, replaced, inspected"`,
+        answer: `Sistemin değişmeyen işleyişi Simple Present (-s) ile, tamamlanmış bakım kayıtları Simple Past (-ed) ile yazılır.`,
+        detail: `Örnek: "The voltage regulator adjusts current to the alternator field." (Genel çalışma prensibi) vs. "The FAA added the LSA category in 2004." (Tarihsel kayıt).`,
+        ref: `English for Aircraft I • Part 1, s. 20–25 · FAA-H-8083-31B Fig. 9-86`
+      },
+      {
+        id: `fc-4`,
+        module: `MODÜL D · INSTRUCTIONS`,
+        title: `Emir Kipi (Imperative) ve İşlem Sıralaması Bağlaçları`,
+        prompt: `[Emir Fiili (V1 Yalın)] + [Nesne] + [before / after / then / until]\nÖrnek: "Deflate a tire before removing..."  |  "Allow ... for 5 minutes, and then remove..."`,
+        answer: `AMM adımları doğrudan yalın emir fiiliyle başlar; "before" ve "after" edatlarından sonra gelen fiil "-ing" alır.`,
+        detail: `Örnek: "Deflate a tire before removing or probing any area where a foreign object is lodged." (FAA-H-8083-31B Fig. 13-139). Yasaklarda "Do not / Never" kullanılır.`,
+        ref: `English for Aircraft I • Part 1, s. 26–31 · AMTG Handbook`
+      },
+      {
+        id: `fc-5`,
+        module: `MODÜL E · SENTENCE STRUCTURE`,
+        title: `Koşul Yapıları (If / Unless) ve Zorunlu Edilgen Çatı (must be + V3)`,
+        prompt: `If + [Koşul Yan Cümlesi], [Hedef Bileşen] + must be / is + [V3 (Edilgen)]\nÖrnek: "If a rivet hole has been enlarged, the next larger size rivet must be used."`,
+        answer: `Teknik karar noktaları "If / Unless" ile kurulur; standart zorunluluğunu vurgulamak için "must be + V3" edilgen yapısı seçilir.`,
+        detail: `"Unless" (-medikçe / -madıkça) olumsuz koşul bildirir: "...unless they have performed this work at an earlier date." (AMTG Sec. 65.81).`,
+        ref: `English for Aircraft I • Part 1, s. 32–37 · FAA-H-8083-31B`
+      },
+      {
+        id: `fc-6`,
+        module: `MODÜL F · WORD ENDINGS`,
+        title: `Sözcük Sonları: -ed (Durum Sıfatı) ve -ing (Belirti / Eylem) Farkı`,
+        prompt: `-ed = Etki almış parça durumu (damaged, corroded, enlarged, certificated)\n-ing = Aktif belirti / işlem süreci (smoking rivets, safetying, bleeding, warning)`,
+        answer: `-ed dış etkiyle belirli duruma gelmiş parçayı niteler; -ing aktif bir belirtiyi veya devam eden işlemi ifade eder.`,
+        detail: `Örnek: "Inspect for smoking rivets" (hareket belirtisi gösteren gevşek perçinler) vs. "Marking of damaged area" (hasar görmüş alanın işaretlenmesi).`,
+        ref: `English for Aircraft I • Part 1, s. 38–42 · FAA-H-8083-31B`
+      },
+      {
+        id: `fc-7`,
+        module: `MODÜL G · PREFIXES & SUFFIXES`,
+        title: `Ön Ekler (de-, dis-, un-, anti-, re-) ve Son Ekler (-able, -tion)`,
+        prompt: `de- / dis- (giderme/ayırma): de-aeration, deactivate, disconnect, discrepancy\nanti- (önleme): anti-ice  |  re- (yeniden): retread, reinstall  |  -able (elverişli): serviceable`,
+        answer: `"Anti-ice" buz oluşumunu önceden engellemeyi; "De-ice" ise oluşmuş buzu gidermeyi ifade eder.`,
+        detail: `Ön ekler kök anlamı tersine çevirir veya işlev yönünü belirler: de-aeration (havasını giderme), deactivate (devreden çıkarma), retreaded (yeniden kaplanmış).`,
+        ref: `English for Aircraft I • Part 1, s. 43–47 · Teknik İngilizce Sözlük, s. 30`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 10 QUIZ QUESTIONS (COVERING MODULES A-G, SOURCE-GROUNDED)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        module: `Modül A · s. 8–13`,
+        question: `Hava araçlarında pitot, statik ve sıcaklık sensörlerinden gelen verileri işleyen bilgisayarın doğru teknik sözcük dizilimi (Word Order) hangisidir?`,
+        options: [
+          `Computer Air Data`,
+          `Air Data Computer`,
+          `Data Computer Air`,
+          `Computer of Airing Data`
+        ],
+        correct: 1,
+        explanation: `Modül A (Word Order) kuralına göre teknik isim tamlamalarında ana isim (Head Noun: Computer) en sonda yer alır, niteleyiciler (Air Data) ondan önce gelir: "Air Data Computer" (ADC).`
+      },
+      {
+        id: `q2`,
+        module: `Modül B · s. 14–19`,
+        question: `"A boost pump is located ______ each main tank." cümlesinde takviye pompasının her ana yakıt tankının çıkışındaki konumunu ifade eden doğru yapı hangisidir?`,
+        options: [
+          `at the outlet of`,
+          `during the flight of`,
+          `instead of`,
+          `according to`
+        ],
+        correct: 0,
+        explanation: `Modül B (Location) kapsamında yer/konum bildiren "at the outlet of" (...-nın çıkışında) edat öbeği kullanılır. FAA-H-8083-31B yakıt sistemi bölümünde pompanın konumu bu ifadeyle verilir.`
+      },
+      {
+        id: `q3`,
+        module: `Modül C · s. 20–25`,
+        question: `"If the alternator master switch is on, the voltage regulator ______ current to the alternator field as needed." cümlesinde sistemin sürekli çalışma prensibini anlatan doğru fiil hangisidir?`,
+        options: [
+          `adjusted`,
+          `is adjusting yesterday`,
+          `adjusts`,
+          `will adjusted`
+        ],
+        correct: 2,
+        explanation: `Modül C (Verb Tenses) kuralına göre bir hava aracı sisteminin olağan ve sürekli çalışma mantığı Simple Present (Geniş Zaman) ile ifade edilir; tekil özne (the voltage regulator) fiile "-s" eki alır: "adjusts".`
+      },
+      {
+        id: `q4`,
+        module: `Modül D · s. 26–31`,
+        question: `Lastik tamir ve muayene talimatında yer alan "______ a tire before removing or probing any area where a foreign object is lodged." boşluğuna hangi emir fiili gelmelidir?`,
+        options: [
+          `Deflating`,
+          `Deflated`,
+          `To deflate`,
+          `Deflate`
+        ],
+        correct: 3,
+        explanation: `Modül D (Instructions) gereği bakım prosedür adımları doğrudan yalın emir kipi (Imperative: V1) ile başlar: "Deflate a tire before removing..." (Yabancı cismi çıkarmadan önce lastiğin havasını indirin).`
+      },
+      {
+        id: `q5`,
+        module: `Modül D · s. 26–31`,
+        question: `Kromik asit korozyon işleminde "Allow the chromic acid to remain in place for at least 5 minutes, and ______ remove the excess." cümlesinde zaman sıralamasını tamamlayan bağlaç hangisidir?`,
+        options: [
+          `then`,
+          `before`,
+          `unless`,
+          `because`
+        ],
+        correct: 0,
+        explanation: `Modül D sıralama bağlaçlarında önce 5 dakika beklenmesi, "ve ardından / sonra" (and then) fazlalığın temizlenmesi gerektiği için "then" kullanılır.`
+      },
+      {
+        id: `q6`,
+        module: `Modül E · s. 32–37`,
+        question: `"If a rivet hole has been enlarged or deformed, the next larger size rivet ______ after reworking the hole." cümlesini zorunluluk bildiren edilgen yapıyla tamamlayan seçenek hangisidir?`,
+        options: [
+          `must use`,
+          `must be used`,
+          `has using`,
+          `used to be`
+        ],
+        correct: 1,
+        explanation: `Modül E (Sentence Structure) kuralına göre nesne özne konumundayken ("the next larger size rivet") zorunluluk bildirmek için edilgen yapı "must be + V3" (must be used) kullanılır.`
+      },
+      {
+        id: `q7`,
+        module: `Modül F · s. 38–42`,
+        question: `Uçak muayene kontrol listesinde yapısal hareket veya gizli hasar belirtisi veren gevşek perçinleri ve işaretlenen hasarlı bölgeyi tanımlayan doğru -ing / -ed eşleşmesi hangisidir?`,
+        options: [
+          `smoked rivets / damaging area`,
+          `smoking rivets / damaged area`,
+          `smoke rivets / damageable area`,
+          `smokes rivets / damages area`
+        ],
+        correct: 1,
+        explanation: `Modül F (Word Endings) kuralına göre aktif belirti gösteren perçinler "-ing" sıfatıyla ("smoking rivets"), hasar görmüş durumdaki yüzey ise "-ed" sıfatıyla ("damaged area") ifade edilir.`
+      },
+      {
+        id: `q8`,
+        module: `Modül G · s. 43–47`,
+        question: `Teknik İngilizce Sözlük'te yer alan "De-aeration" ve "Deactivate" terimlerindeki "de-" ön ekinin kattığı temel anlam nedir?`,
+        options: [
+          `Bir sıvıdan havayı veya bir sistemden işlevi gidermek / ayırmak`,
+          `Bir parçayı aşırı yüksek basınçla doldurmak`,
+          `İki ayrı devreyi birbirine paralel bağlamak`,
+          `Yalnızca kokpit ekranlarının parlaklığını artırmak`
+        ],
+        correct: 0,
+        explanation: `Modül G (Prefixes) kapsamında "de-" ön eki çıkarma, giderme veya tersine çevirme anlamı katar: De-aeration (sıvıdan havayı alma), Deactivate (çalışmaz duruma getirme / ayırma).`
+      },
+      {
+        id: `q9`,
+        module: `Modül G · s. 43–47`,
+        question: `"Anti-ice system" ile "De-ice system" arasındaki temel teknik anlam farkı hangi ön ek çiftinden kaynaklanır?`,
+        options: [
+          `"anti-" buzlanmayı önlemeyi; "de-" ise oluşmuş buzu gidermeyi ifade eder`,
+          `"anti-" elektriksel arızayı; "de-" ise yakıt sızıntısını ifade eder`,
+          `"anti-" yalnızca yaz aylarını; "de-" yalnızca iniş takımlarını ifade eder`,
+          `Her iki ön ek de tamamen aynı anlama sahiptir`
+        ],
+        correct: 0,
+        explanation: `FAA-H-8083-31B ve SHT-66 Modül 11.12'de belirtildiği üzere "anti-" ön eki buz oluşumunu önceden engellemeyi (Anti-ice), "de-" ön eki ise oluşmuş buzu temizlemeyi/gidermeyi (De-ice) belirtir.`
+      },
+      {
+        id: `q10`,
+        module: `Modül A–G Bütünleşik`,
+        question: `SHT-66 EK-5 kapsamındaki "Locate component by zone/station number, inspect for corrosion, and record any discrepancy" talimatında sırasıyla hangi Part 1 modüllerinin dil yapıları bir arada yer alır?`,
+        options: [
+          `Yalnızca Modül C (Geçmiş Zaman)`,
+          `Modül D (Emir Fiilleri: Locate/Inspect/Record) + Modül B (Konum: by zone/station) + Modül G (Ön Ek: dis-crepancy)`,
+          `Yalnızca Modül F (-ing sıfatları)`,
+          `Modül E (Koşul cümlesi: Unless)`
+        ],
+        correct: 1,
+        explanation: `Cümle emir fiilleriyle başlar (Modül D: Locate, inspect, record), konum belirteci içerir (Modül B: by zone/station number) ve "dis-" ön ekli teknik isimle (Modül G: discrepancy = uyumsuzluk) sonlanır.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 3 TRUE / FALSE DRILLS
+    // =========================================================================
+    const TF_CARDS = [
+      {
+        id: `tf1`,
+        module: `Modül D & F · s. 26–31`,
+        enText: `"In an Aircraft Maintenance Manual (AMM), step-by-step action instructions normally begin with an '-ing' verb form (e.g., 'Deflating the tire before probing') rather than the base imperative form."`,
+        trText: `Bir Uçak Bakım El Kitabında (AMM) adım adım uygulama talimatları genellikle yalın emir kipi yerine "-ing" ekli fiille ("Deflating the tire...") başlar.`,
+        correctAnswer: false,
+        explanation: `YANLIŞ (False): Bakım talimatları daima öznesiz, doğrudan yalın emir kipiyle (Imperative) başlar: "Deflate a tire before removing or probing...". "-ing" biçimi ise "before" edatından sonra gelir.`
+      },
+      {
+        id: `tf2`,
+        module: `Modül G · s. 43–47`,
+        enText: `"The prefix 'de-' in aviation terms such as 'de-aeration' or 'deactivate' indicates removing or reversing a state, whereas 'anti-' in 'anti-ice' means preventing ice formation."`,
+        trText: `"De-aeration" veya "deactivate" gibi terimlerdeki "de-" ön eki bir durumu gidermeyi/ayırmayı; "anti-ice" terimindeki "anti-" ise buz oluşumunu önceden engellemeyi ifade eder.`,
+        correctAnswer: true,
+        explanation: `DOĞRU (True): Teknik İngilizce Sözlük ve FAA-H-8083-31B sözlüğüne göre "de-" giderme/ayırma (havasını alma, devreden çıkarma), "anti-" ise buzlanmayı önleme anlamı taşır.`
+      },
+      {
+        id: `tf3`,
+        module: `Modül C & E · s. 20–37`,
+        enText: `"When describing how an aircraft system normally operates (such as a voltage regulator), manuals use the Simple Present tense, while mandatory repair rules often use modal passive structures like 'must be used'."`,
+        trText: `Bir sistemin normal çalışma prensibi anlatılırken Simple Present (Geniş Zaman) kullanılır; zorunlu onarım kurallarında ise sıklıkla "must be used" gibi edilgen yapılar tercih edilir.`,
+        correctAnswer: true,
+        explanation: `DOĞRU (True): "The voltage regulator controls/adjusts..." ifadesi sistem işleyişi için Simple Present, "...the next larger size rivet must be used" ifadesi ise zorunlu standart için edilgen modal yapıdır.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Aligned with Part 2)
+    // =========================================================================
+    let appState = {
+      activeTab: `theory`,
+      activeModuleFilter: `ALL`,
+      glossaryCategory: `ALL`,
+      currentCardIdx: 0,
+      isCardFlipped: false,
+      onlyUnmastered: false,
+      masteredIds: [],
+      quizAnswers: {},
+      tfAnswers: {}
+    };
+
+    // =========================================================================
+    // PERSISTENCE LAYER (notebookAppApi with safe non-blocking guest fallback)
+    // =========================================================================
+    async function loadPersistedState() {
+      const statusText = document.getElementById(`session-status-text`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeTab: saved.activeTab || `theory`,
+              activeModuleFilter: typeof saved.activeModuleFilter === `string` ? saved.activeModuleFilter : `ALL`,
+              glossaryCategory: typeof saved.glossaryCategory === `string` ? saved.glossaryCategory : `ALL`,
+              currentCardIdx: typeof saved.currentCardIdx === `number` ? saved.currentCardIdx : 0,
+              isCardFlipped: false,
+              onlyUnmastered: Boolean(saved.onlyUnmastered),
+              masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              tfAnswers: saved.tfAnswers && typeof saved.tfAnswers === `object` ? saved.tfAnswers : {}
+            };
+          }
+          if (statusText) {
+            statusText.textContent = `Oturum Senkronize · İlerleme Kaydediliyor`;
+          }
+        } catch (err) {
+          if (statusText) {
+            statusText.textContent = `Misafir Modu · Yerel Oturum`;
+          }
+        }
+      } else {
+        if (statusText) {
+          statusText.textContent = `Misafir Modu · Oturum Hazır`;
+        }
+      }
+    }
+
+    async function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            activeModuleFilter: appState.activeModuleFilter,
+            glossaryCategory: appState.glossaryCategory,
+            currentCardIdx: appState.currentCardIdx,
+            onlyUnmastered: appState.onlyUnmastered,
+            masteredIds: appState.masteredIds,
+            quizAnswers: appState.quizAnswers,
+            tfAnswers: appState.tfAnswers
+          });
+        } catch (err) {
+          // Non-blocking fallback
+        }
+      }
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION (Identical to Part 2)
+    // =========================================================================
+    function switchTab(tabId) {
+      const tabs = [`theory`, `flashcards`, `quiz`, `tf`];
+      if (!tabs.includes(tabId)) return;
+      appState.activeTab = tabId;
+
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = t === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) panel.hidden = !isActive;
+      });
+
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // HEADER STATS SYNC
+    // =========================================================================
+    function updateHeaderStats() {
+      const flashStat = document.getElementById(`hdr-flash-stat`);
+      const quizStat = document.getElementById(`hdr-quiz-stat`);
+      const tfStat = document.getElementById(`hdr-tf-stat`);
+
+      if (flashStat) {
+        flashStat.textContent = `${appState.masteredIds.length} / ${FLASHCARDS.length} Öğrenildi`;
+      }
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (quizStat) {
+        quizStat.textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length} Yanıtlandı`;
+      }
+
+      const tfCount = Object.keys(appState.tfAnswers).length;
+      if (tfStat) {
+        tfStat.textContent = `${tfCount} / ${TF_CARDS.length} Tamamlandı`;
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: GRAMMAR MODULES & GLOSSARY
+    // =========================================================================
+    function filterGrammarModules(modId) {
+      appState.activeModuleFilter = modId;
+      const allFilters = [`ALL`, `A`, `B`, `C`, `D`, `E`, `F`, `G`];
+      allFilters.forEach(function (id) {
+        const pill = document.getElementById(`mod-filter-${id}`);
+        if (pill) {
+          const active = id === modId;
+          pill.classList.toggle(`is-active`, active);
+          pill.style.backgroundColor = active ? `var(--primary)` : ``;
+          pill.style.color = active ? `var(--on-primary)` : ``;
+        }
+      });
+      renderGrammarModules();
+      savePersistedState();
+    }
+
+    function renderGrammarModules() {
+      const grid = document.getElementById(`grammar-modules-grid`);
+      if (!grid) return;
+
+      const list = appState.activeModuleFilter === `ALL`
+        ? GRAMMAR_MODULES
+        : GRAMMAR_MODULES.filter(function (m) { return m.id === appState.activeModuleFilter; });
+
+      grid.innerHTML = list.map(function (m) {
+        return `
+          <article class="doc-card flex flex-col gap-3" style="border-top: 4px solid var(--primary);">
+            <div class="flex items-center gap-3">
+              <span class="step-badge">${m.id}</span>
+              <div>
+                <h3 class="card-title">${m.title}</h3>
+                <div class="mono-code text-xs" style="color: var(--on-surface-variant);">${m.code} · ${m.pages}</div>
+              </div>
+            </div>
+            <p class="m-0 text-sm">${m.rule}</p>
+            <div class="inset-primary flex flex-col gap-1">
+              <div class="text-sm font-semibold">${m.exampleEn}</div>
+              <div class="text-xs" style="color: var(--on-surface-variant);">${m.exampleTr}</div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function setGlossaryCategory(cat) {
+      appState.glossaryCategory = cat;
+      const cats = [`ALL`, `VERB`, `LOC`, `AFFIX`, `AVIONICS`];
+      cats.forEach(function (c) {
+        const btn = document.getElementById(`term-cat-${c}`);
+        if (btn) {
+          const active = c === cat;
+          btn.classList.toggle(`is-active`, active);
+          btn.style.backgroundColor = active ? `var(--primary)` : ``;
+          btn.style.color = active ? `var(--on-primary)` : ``;
+        }
+      });
+      renderGlossaryTable();
+      savePersistedState();
+    }
+
+    function renderGlossaryTable() {
+      const tbody = document.getElementById(`glossary-table-body`);
+      const countEl = document.getElementById(`glossary-count-label`);
+      const searchEl = document.getElementById(`glossary-search-input`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filtered = GLOSSARY_TERMS.filter(function (item) {
+        const catMatch = appState.glossaryCategory === `ALL` || item.cat === appState.glossaryCategory;
+        const textMatch = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.mod.toLowerCase().includes(query) ||
+          item.meaning.toLowerCase().includes(query);
+        return catMatch && textMatch;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} / ${GLOSSARY_TERMS.length} terim listeleniyor`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">Arama ölçütünüze uygun terim bulunamadı. Farklı bir anahtar sözcük deneyin veya kategori filtresini sıfırlayın.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (item) {
+        return `
+          <tr>
+            <td class="num font-bold">${item.term}</td>
+            <td><span class="primary-tag">${item.mod}</span></td>
+            <td>${item.catLabel}</td>
+            <td>${item.meaning}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // FLASHCARDS ENGINE (Identical to Part 2)
+    // =========================================================================
+    function getVisibleFlashcards() {
+      if (!appState.onlyUnmastered) return FLASHCARDS;
+      const filtered = FLASHCARDS.filter(function (c) {
+        return !appState.masteredIds.includes(c.id);
+      });
+      return filtered.length > 0 ? filtered : FLASHCARDS;
+    }
+
+    function renderFlashcards() {
+      const list = getVisibleFlashcards();
+      if (appState.currentCardIdx >= list.length) {
+        appState.currentCardIdx = 0;
+      }
+      const card = list[appState.currentCardIdx];
+      if (!card) return;
+
+      const isMastered = appState.masteredIds.includes(card.id);
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) {
+        if (appState.isCardFlipped) {
+          inner.classList.add(`is-flipped`);
+        } else {
+          inner.classList.remove(`is-flipped`);
+        }
+      }
+
+      const fMod = document.getElementById(`fc-front-module`);
+      const bMod = document.getElementById(`fc-back-module`);
+      const fStat = document.getElementById(`fc-front-status`);
+      const bStat = document.getElementById(`fc-back-status`);
+      const fTitle = document.getElementById(`fc-front-title`);
+      const fPrompt = document.getElementById(`fc-front-prompt`);
+      const fRef = document.getElementById(`fc-front-ref`);
+      const bAns = document.getElementById(`fc-back-answer`);
+      const bDet = document.getElementById(`fc-back-detail`);
+      const bRef = document.getElementById(`fc-back-ref`);
+      const counter = document.getElementById(`flash-counter`);
+      const progBadge = document.getElementById(`flash-progress-badge`);
+      const masterBtn = document.getElementById(`master-card-btn`);
+      const filterBtn = document.getElementById(`flash-filter-btn`);
+
+      if (fMod) fMod.textContent = card.module;
+      if (bMod) bMod.textContent = `${card.module} · ÇÖZÜM`;
+      if (fStat) fStat.textContent = isMastered ? `ÖĞRENİLDİ` : `ÖĞRENİLECEK`;
+      if (bStat) bStat.textContent = isMastered ? `ÖĞRENİLDİ` : `ÖĞRENİLECEK`;
+      if (fTitle) fTitle.textContent = card.title;
+      if (fPrompt) fPrompt.innerText = card.prompt;
+      if (fRef) fRef.textContent = card.ref;
+      if (bAns) bAns.textContent = card.answer;
+      if (bDet) bDet.textContent = card.detail;
+      if (bRef) bRef.textContent = card.ref;
+      if (counter) counter.textContent = `Kart ${appState.currentCardIdx + 1} / ${list.length}`;
+      if (progBadge) progBadge.textContent = `${appState.masteredIds.length} / ${FLASHCARDS.length} ÖĞRENİLDİ`;
+
+      if (masterBtn) {
+        masterBtn.innerHTML = isMastered
+          ? `<i class="ti ti-circle-check-filled" aria-hidden="true"></i><span>Öğrenildi (Kaldır)</span>`
+          : `<i class="ti ti-check" aria-hidden="true"></i><span>Öğrenildi Olarak İşaretle</span>`;
+      }
+
+      if (filterBtn) {
+        const unmasteredCount = FLASHCARDS.length - appState.masteredIds.length;
+        filterBtn.innerHTML = appState.onlyUnmastered
+          ? `<i class="ti ti-filter-off" aria-hidden="true"></i><span>Öğrenilecekler (${unmasteredCount})</span>`
+          : `<i class="ti ti-filter" aria-hidden="true"></i><span>Tümü (${FLASHCARDS.length})</span>`;
+      }
+
+      const pillsWrap = document.getElementById(`flash-index-pills`);
+      if (pillsWrap) {
+        pillsWrap.innerHTML = list.map(function (item, idx) {
+          const active = idx === appState.currentCardIdx;
+          const mastered = appState.masteredIds.includes(item.id);
+          const bgStyle = active
+            ? `background-color: var(--primary); color: var(--on-primary); border-color: var(--primary);`
+            : mastered
+              ? `background-color: var(--positive-bg); color: var(--positive-text); border-color: var(--positive);`
+              : `background-color: var(--surface-card); color: var(--on-surface); border-color: var(--outline-variant);`;
+          return `<button type="button" class="hb-btn text-xs mono-code" style="min-height: 44px; padding: 0 var(--space-sm); ${bgStyle}" onclick="jumpToFlashcard(${idx})">Kart ${idx + 1}${mastered ? ` ✓` : ``}</button>`;
+        }).join(``);
+      }
+
+      updateHeaderStats();
+    }
+
+    function flipCurrentCard() {
+      appState.isCardFlipped = !appState.isCardFlipped;
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) {
+        inner.classList.toggle(`is-flipped`, appState.isCardFlipped);
+      }
+    }
+
+    function handleFlashcardKey(event) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        flipCurrentCard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getVisibleFlashcards();
+      appState.currentCardIdx = (appState.currentCardIdx + 1) % list.length;
+      appState.isCardFlipped = false;
+      renderFlashcards();
+      savePersistedState();
+    }
+
+    function prevFlashcard() {
+      const list = getVisibleFlashcards();
+      appState.currentCardIdx = (appState.currentCardIdx - 1 + list.length) % list.length;
+      appState.isCardFlipped = false;
+      renderFlashcards();
+      savePersistedState();
+    }
+
+    function jumpToFlashcard(idx) {
+      appState.currentCardIdx = idx;
+      appState.isCardFlipped = false;
+      renderFlashcards();
+      savePersistedState();
+    }
+
+    function toggleMasterCurrentCard() {
+      const list = getVisibleFlashcards();
+      const card = list[appState.currentCardIdx];
+      if (!card) return;
+
+      const idx = appState.masteredIds.indexOf(card.id);
+      if (idx >= 0) {
+        appState.masteredIds.splice(idx, 1);
+      } else {
+        appState.masteredIds.push(card.id);
+      }
+      renderFlashcards();
+      savePersistedState();
+    }
+
+    function toggleFlashFilter() {
+      appState.onlyUnmastered = !appState.onlyUnmastered;
+      appState.currentCardIdx = 0;
+      appState.isCardFlipped = false;
+      renderFlashcards();
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // ASSESSMENT QUIZ ENGINE (10 Questions + Live Score + Auto-Disarming Reset)
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const html = QUIZ_QUESTIONS.map(function (q, qIndex) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        if (isAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correct) correctCount += 1;
+        }
+
+        const optionsHtml = q.options.map(function (optText, oIndex) {
+          let stateClass = ``;
+          let iconHtml = `<span class="mono-code font-bold">${letters[oIndex]})</span>`;
+          if (isAnswered) {
+            if (oIndex === q.correct) {
+              stateClass = `is-correct`;
+              iconHtml = `<i class="ti ti-check text-lg" aria-hidden="true"></i><span class="mono-code font-bold">${letters[oIndex]})</span>`;
+            } else if (oIndex === chosen) {
+              stateClass = `is-wrong`;
+              iconHtml = `<i class="ti ti-x text-lg" aria-hidden="true"></i><span class="mono-code font-bold">${letters[oIndex]})</span>`;
+            }
+          }
+          return `<button type="button" class="quiz-option ${stateClass}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption('${q.id}', ${oIndex})">${iconHtml}<span>${optText}</span></button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const ok = chosen === q.correct;
+          feedbackHtml = `
+            <div class="feedback-box ${ok ? `feedback-box--correct` : `feedback-box--wrong`}">
+              <div class="font-bold text-sm flex items-center gap-2">
+                <i class="ti ${ok ? `ti-circle-check` : `ti-alert-circle`}" aria-hidden="true"></i>
+                <span>${ok ? `Doğru Yanıt!` : `Yanlış Yanıt — Doğru Seçenek: ${letters[q.correct]}`}</span>
+              </div>
+              <p class="m-0 text-sm mt-1">${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="doc-card flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="step-badge">${qIndex + 1}</span>
+                <span class="amber-badge">${q.module}</span>
+              </div>
+              ${isAnswered ? `<span class="mono-code text-xs font-bold">${chosen === q.correct ? `PUAN: +1` : `PUAN: 0`}</span>` : ``}
+            </div>
+            <h3 class="card-title">${q.question}</h3>
+            <div class="flex flex-col gap-2">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+
+      const scoreMain = document.getElementById(`quiz-score-main`);
+      const scoreSub = document.getElementById(`quiz-score-sub`);
+      const pct = answeredCount > 0 ? Math.round((correctCount / QUIZ_QUESTIONS.length) * 100) : 0;
+
+      if (scoreMain) {
+        scoreMain.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Doğru`;
+      }
+      if (scoreSub) {
+        scoreSub.textContent = `Yanıtlanan: ${answeredCount} / ${QUIZ_QUESTIONS.length} · Başarı: %${pct}`;
+      }
+
+      updateHeaderStats();
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      if (typeof appState.quizAnswers[questionId] === `number`) return;
+      appState.quizAnswers[questionId] = optionIndex;
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`hb-btn--secondary`);
+        btn.classList.add(`hb-btn--danger-armed`);
+        btn.innerHTML = `<i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Sıfırlamak için tekrar tıklayın</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`hb-btn--danger-armed`);
+            btn.classList.add(`hb-btn--secondary`);
+            btn.innerHTML = `<i class="ti ti-rotate-ccw" aria-hidden="true"></i><span>Sınavı Sıfırla</span>`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`hb-btn--danger-armed`);
+      btn.classList.add(`hb-btn--secondary`);
+      btn.innerHTML = `<i class="ti ti-rotate-ccw" aria-hidden="true"></i><span>Sınavı Sıfırla</span>`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // TRUE / FALSE BILINGUAL CARDS (3 Cards - Identical to Part 2)
+    // =========================================================================
+    function renderTfCards() {
+      const container = document.getElementById(`tf-container`);
+      if (!container) return;
+
+      let correctCount = 0;
+
+      const html = TF_CARDS.map(function (card, idx) {
+        const chosen = appState.tfAnswers[card.id];
+        const isAnswered = typeof chosen === `boolean`;
+        const isCorrect = isAnswered && chosen === card.correctAnswer;
+        if (isCorrect) correctCount += 1;
+
+        const trueClass = isAnswered
+          ? (card.correctAnswer === true ? `is-correct` : (chosen === true ? `is-wrong` : ``))
+          : ``;
+        const falseClass = isAnswered
+          ? (card.correctAnswer === false ? `is-correct` : (chosen === false ? `is-wrong` : ``))
+          : ``;
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          feedbackHtml = `
+            <div class="feedback-box ${isCorrect ? `feedback-box--correct` : `feedback-box--wrong`}">
+              <div class="font-bold text-sm flex items-center gap-2">
+                <i class="ti ${isCorrect ? `ti-circle-check` : `ti-alert-circle`}" aria-hidden="true"></i>
+                <span>${isCorrect ? `Tebrikler, Doğru!` : `Hatalı Seçim`}</span>
+              </div>
+              <p class="m-0 text-sm mt-1">${card.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="doc-card flex flex-col justify-between gap-4" style="border-top: 4px solid var(--primary);">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="step-badge">D/Y ${idx + 1}</span>
+                <span class="amber-badge">${card.module}</span>
+              </div>
+              <div class="inset-primary">
+                <div class="mono-code text-xs uppercase font-bold mb-1" style="color: var(--primary);">EN · Technical Statement</div>
+                <p class="m-0 text-sm font-semibold">${card.enText}</p>
+              </div>
+              <div>
+                <div class="mono-code text-xs uppercase font-bold mb-1" style="color: var(--on-surface-variant);">TR · Türkçe İfade</div>
+                <p class="m-0 text-sm">${card.trText}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="quiz-option justify-center font-bold ${trueClass}" ${isAnswered ? `disabled` : ``} onclick="selectTfAnswer('${card.id}', true)">
+                  <i class="ti ti-check" aria-hidden="true"></i>
+                  <span>DOĞRU</span>
+                </button>
+                <button type="button" class="quiz-option justify-center font-bold ${falseClass}" ${isAnswered ? `disabled` : ``} onclick="selectTfAnswer('${card.id}', false)">
+                  <i class="ti ti-x" aria-hidden="true"></i>
+                  <span>YANLIŞ</span>
+                </button>
+              </div>
+              ${feedbackHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+
+      const badge = document.getElementById(`tf-score-badge`);
+      if (badge) {
+        badge.textContent = `${correctCount} / ${TF_CARDS.length} DOĞRU`;
+      }
+
+      updateHeaderStats();
+    }
+
+    function selectTfAnswer(cardId, val) {
+      if (typeof appState.tfAnswers[cardId] === `boolean`) return;
+      appState.tfAnswers[cardId] = val;
+      renderTfCards();
+      savePersistedState();
+    }
+
+    function handleTfReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`hb-btn--secondary`);
+        btn.classList.add(`hb-btn--danger-armed`);
+        btn.innerHTML = `<i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Tekrar Tıklayın</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`hb-btn--danger-armed`);
+            btn.classList.add(`hb-btn--secondary`);
+            btn.innerHTML = `<i class="ti ti-rotate-ccw" aria-hidden="true"></i><span>Sıfırla</span>`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`hb-btn--danger-armed`);
+      btn.classList.add(`hb-btn--secondary`);
+      btn.innerHTML = `<i class="ti ti-rotate-ccw" aria-hidden="true"></i><span>Sıfırla</span>`;
+      appState.tfAnswers = {};
+      renderTfCards();
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadPersistedState();
+      filterGrammarModules(appState.activeModuleFilter);
+      setGlossaryCategory(appState.glossaryCategory);
+      switchTab(appState.activeTab || `theory`);
+      renderFlashcards();
+      renderQuiz();
+      renderTfCards();
+      updateHeaderStats();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script><script src="tracker.js"></script>
+</body>
+</html>
