@@ -1,5 +1,5 @@
 /**
- * Aviation English I — Ortak Oturum Doğrulama ve Detaylı İstatistik İzleyici (tracker.js)
+ * Aviation English I — Ortak Oturum Doğrulama, Sınav Gönderimi ve İstatistik İzleyici (tracker.js)
  */
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
@@ -52,13 +52,117 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     if (statusEl) {
       statusEl.textContent = `${session.studentName} (${session.studentId})`;
     }
+
+    const indicator = document.getElementById("session-indicator");
+    if (indicator && !document.getElementById("btn-student-logout")) {
+      const logoutBtn = document.createElement("button");
+      logoutBtn.id = "btn-student-logout";
+      logoutBtn.type = "button";
+      logoutBtn.className = "hb-btn hb-btn--secondary text-xs";
+      logoutBtn.style.minHeight = "34px";
+      logoutBtn.style.padding = "0 10px";
+      logoutBtn.innerHTML = '<i class="ti ti-logout" aria-hidden="true"></i><span>Çıkış</span>';
+      logoutBtn.onclick = function () {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+        window.location.href = "index.html";
+      };
+      indicator.parentNode.appendChild(logoutBtn);
+    }
   }
 
-  function analyzeDetailedAnswers() {
+  function injectSubmitQuizUI() {
+    const quizPanel = document.getElementById("panel-quiz");
+    if (!quizPanel || document.getElementById("btn-submit-quiz-top")) return;
+
+    // 1. Üst Sınav Durum Çubuğuna "Sınavı Bitir ve Kaydet" Düğmesi Ekle
+    const resetBtn = document.getElementById("quiz-reset-btn");
+    if (resetBtn && resetBtn.parentNode) {
+      const submitTopBtn = document.createElement("button");
+      submitTopBtn.id = "btn-submit-quiz-top";
+      submitTopBtn.type = "button";
+      submitTopBtn.className = "hb-btn hb-btn--primary";
+      submitTopBtn.innerHTML = '<i class="ti ti-send" aria-hidden="true"></i><span>Sınavı Bitir ve Kaydet</span>';
+      submitTopBtn.onclick = function () {
+        submitQuizManually(submitTopBtn);
+      };
+      resetBtn.parentNode.insertBefore(submitTopBtn, resetBtn);
+    }
+
+    // 2. Sınav Sorularının En Altına da Büyük "Sınavı Bitir ve Kaydet" Kartı Ekle
+    const bottomBox = document.createElement("div");
+    bottomBox.className = "doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+    bottomBox.style.borderLeft = "6px solid var(--positive)";
+    bottomBox.innerHTML = `
+      <div>
+        <div class="font-bold text-base">Değerlendirme Sınavını Tamamla</div>
+        <p class="m-0 text-sm" id="quiz-submit-status-msg" style="color: var(--on-surface-variant);">
+          Yanıtlarınızı tamamladıktan sonra sonuçlarınızı ve yanlış analizini sisteme kaydetmek için gönderin.
+        </p>
+      </div>
+      <button type="button" id="btn-submit-quiz-bottom" class="hb-btn hb-btn--primary shrink-0">
+        <i class="ti ti-circle-check" aria-hidden="true"></i>
+        <span>Sınavı Bitir ve Kaydet</span>
+      </button>
+    `;
+    quizPanel.appendChild(bottomBox);
+
+    const bottomBtn = document.getElementById("btn-submit-quiz-bottom");
+    if (bottomBtn) {
+      bottomBtn.onclick = function () {
+        submitQuizManually(bottomBtn);
+      };
+    }
+  }
+
+  async function submitQuizManually(triggerBtn) {
+    const metrics = readLiveMetrics();
+    const statusMsg = document.getElementById("quiz-submit-status-msg");
+    const topBtn = document.getElementById("btn-submit-quiz-top");
+    const bottomBtn = document.getElementById("btn-submit-quiz-bottom");
+
+    // Tüm sorular yanıtlanmadıysa uyar ama yine de göndermeye izin ver
+    const [ansNum, totNum] = metrics.quizAnswered.split("/").map(Number);
+    if (ansNum < totNum) {
+      const proceed = window.confirm(
+        `Henüz ${totNum} sorudan ${ansNum} tanesini yanıtladınız. Yine de mevcut sonuçlarınızı kaydetmek istiyor musunuz?`
+      );
+      if (!proceed) return;
+    }
+
+    [topBtn, bottomBtn].forEach(function (b) {
+      if (b) {
+        b.disabled = true;
+        b.innerHTML = '<i class="ti ti-loader animate-spin" aria-hidden="true"></i><span>Kaydediliyor...</span>';
+      }
+    });
+
+    // Sonuçları forced (zorunlu) olarak gönder; mevcut yanlışları da eksiksiz ekle
+    const fullAnalysis = analyzeDetailedAnswers(true);
+    metrics.wrongSummary = fullAnalysis.wrongSummary;
+    metrics.wrongDetails = fullAnalysis.newWrongDetails;
+
+    saveLocalSummary(metrics);
+    await syncToGoogleSheets(metrics, true);
+
+    const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    if (statusMsg) {
+      statusMsg.style.color = "var(--positive-text)";
+      statusMsg.style.fontWeight = "700";
+      statusMsg.textContent = `✓ Sonuçlarınız (${metrics.quizScore} · ${metrics.successRate}) saat ${nowStr} itibarıyla başarıyla kaydedildi.`;
+    }
+
+    [topBtn, bottomBtn].forEach(function (b) {
+      if (b) {
+        b.disabled = false;
+        b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i><span>Kaydedildi (Tekrar Gönder)</span>';
+      }
+    });
+  }
+
+  function analyzeDetailedAnswers(includeAllForSubmit) {
     const wrongSummaryList = [];
     const newWrongDetails = [];
 
-    // 1. Çoktan Seçmeli Sınav Yanlışları
     if (typeof appState !== "undefined" && appState.quizAnswers && typeof QUIZ_QUESTIONS !== "undefined") {
       QUIZ_QUESTIONS.forEach(function (q, idx) {
         const chosen = appState.quizAnswers[q.id];
@@ -67,7 +171,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
           wrongSummaryList.push(refLabel);
 
           const uniqueKey = `${currentMod.id}_quiz_${q.id}`;
-          if (!reportedWrongKeys.has(uniqueKey)) {
+          if (includeAllForSubmit || !reportedWrongKeys.has(uniqueKey)) {
             reportedWrongKeys.add(uniqueKey);
             newWrongDetails.push({
               questionRef: refLabel,
@@ -80,7 +184,6 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
       });
     }
 
-    // 2. Doğru / Yanlış Kartı Yanlışları
     if (typeof appState !== "undefined" && appState.tfAnswers && typeof TF_CARDS !== "undefined") {
       TF_CARDS.forEach(function (card, idx) {
         const chosen = appState.tfAnswers[card.id];
@@ -89,7 +192,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
           wrongSummaryList.push(refLabel);
 
           const uniqueKey = `${currentMod.id}_tf_${card.id}`;
-          if (!reportedWrongKeys.has(uniqueKey)) {
+          if (includeAllForSubmit || !reportedWrongKeys.has(uniqueKey)) {
             reportedWrongKeys.add(uniqueKey);
             newWrongDetails.push({
               questionRef: refLabel,
@@ -130,7 +233,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
       ? `Devam Ediyor (${answeredNum}/${totalQ})`
       : (scoreNum >= 8 ? "Başarılı (Baraj Geçildi)" : "Tamamlandı (Baraj Altı)");
 
-    const analysis = analyzeDetailedAnswers();
+    const analysis = analyzeDetailedAnswers(false);
 
     return {
       cardsStat,
@@ -196,8 +299,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     setTimeout(function () {
       const metrics = readLiveMetrics();
       saveLocalSummary(metrics);
-      // Yeni bir yanlış cevap verildiyse veya sınav/kartlar tamamlandıysa anında senkronize et
-      if (metrics.wrongDetails.length > 0 || metrics.isComplete || metrics.tfScore === "3/3" || metrics.cardsStat === "7/7") {
+      if (metrics.isComplete || metrics.tfScore === "3/3" || metrics.cardsStat === "7/7") {
         syncToGoogleSheets(metrics, false);
       }
     }, 150);
@@ -205,6 +307,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
 
   document.addEventListener("DOMContentLoaded", function () {
     enhanceHeaderUI();
+    injectSubmitQuizUI();
     const initialMetrics = readLiveMetrics();
     saveLocalSummary(initialMetrics);
   });
