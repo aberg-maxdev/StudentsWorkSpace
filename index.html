@@ -3,180 +3,413 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aviation English I — Öğrenci Çalışma Portalı</title>
+  <title>Mesleki İngilizce I (Aviation English I) — Öğrenci Çalışma Portalı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --eru-navy: #003b8e;
+      --accent-blue: #0284c7;
+      --border-subtle: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono-code {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px -10px rgba(0, 59, 142, 0.07);
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      border-color: #93c5fd;
+      box-shadow: 0 20px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(2, 132, 199, 0.04);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #003b8e 0%, #0f172a 100%);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0284c7 0%, #003b8e 100%);
+      box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .status-dot {
+      position: relative;
+    }
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
 </head>
-<body>
-  <div class="page-grid">
-    <!-- TOP BAR -->
-    <nav class="topbar" aria-label="Portal üst çubuğu">
-      <div class="topbar-left">
-        <span class="primary-tag"><i class="ti ti-plane-tilt" aria-hidden="true"></i> Erciyes Üniversitesi · Havacılık ve Uzay Bilimleri Fakültesi</span>
-      </div>
-      <div class="topbar-right">
-        <span class="session-pill" id="portal-session-pill">
-          <i class="ti ti-lock" aria-hidden="true"></i>
-          <span id="portal-session-text">Oturum Açılmadı</span>
+<body class="antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- ÜST NAVİGASYON (Sade Topbar) -->
+  <nav class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="mono-code text-xs font-bold text-[#003b8e] bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-md">
+          UGMB 313 · Mesleki İngilizce I
+        </span>
+        <span class="hidden sm:inline text-xs text-slate-500 font-medium">
+          SHT-66 / FAA Part-147 ESP
         </span>
       </div>
-    </nav>
 
-    <!-- HEADER -->
-    <header class="handbook-shell" style="min-height: auto;">
-      <div class="index-header">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="primary-tag">UGMB 313 / Mesleki İngilizce I</span>
-          <span>English for Aircraft I (Modül A – Y) · Kendi Kendine Çalışma Portalı</span>
+      <div id="portal-session-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+        <span id="session-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="portal-session-text">Oturum Açılmadı</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ANA İÇERİK ALANI -->
+  <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+
+    <!-- 1. GİRİŞ EKRANI (Sadece Oturum Açılmadığında Görünür) -->
+    <section id="login-section" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Sol Kolon: Fakülte Logosu, Ders Tanımı & Vizyon -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        
+        <!-- Kurumsal Logo ve Fakülte Kimliği -->
+        <div class="flex items-center gap-4">
+          <img
+            src="logo.jpg"
+            alt="Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi Logosu"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-contain bg-white p-1 border border-slate-200/90 shadow-md shrink-0"
+          >
+          <div class="flex flex-col gap-1">
+            <span class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-[#003b8e]">
+              Erciyes Üniversitesi
+            </span>
+            <span class="text-sm sm:text-base font-bold text-slate-800">
+              Havacılık ve Uzay Bilimleri Fakültesi
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 mt-0.5">
+              <i class="ti ti-school text-sm"></i>
+              <span>Mesleki İngilizce I · Tekrar ve Alıştırma Platformu</span>
+            </span>
+          </div>
         </div>
-        <div class="mono-code text-xs">SHT-66 / FAA Part-147 ESP</div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+          Teknik İngilizce ile <br class="hidden sm:inline">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#003b8e] to-sky-600">
+            Küresel Havacılığa
+          </span> Hazırlanın.
+        </h1>
+
+        <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
+          <strong>Mesleki İngilizce I (Aviation English I)</strong> dersi kapsamında işlenen konuları pekiştirmeniz, bakım el kitaplarını (AMM/SRM) doğru yorumlamanız ve terim bilginizi kendi hızınızda test etmeniz için hazırlanmış bireysel tekrar ve alıştırma platformudur.
+        </p>
+
+        <!-- Minimalist Özellik Rozetleri -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3">
+            <i class="ti ti-books text-[#003b8e] text-xl mt-0.5"></i>
+            <div>
+              <div class="text-xs font-bold text-slate-900">25 Teknik Modül</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Modül A'dan Y'ye konu tekrarı</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3">
+            <i class="ti ti-cards text-[#003b8e] text-xl mt-0.5"></i>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Akıllı Kartlar</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Havacılık terminolojisi alıştırması</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3">
+            <i class="ti ti-chart-bar text-[#003b8e] text-xl mt-0.5"></i>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Anlık Takip</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Otomatik sınav ve gelişim kaydı</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center gap-3 text-xs text-slate-500 mono-code">
+          <span>Ref: Shawcross · FAA-H-8083-31B</span>
+          <span>•</span>
+          <span>Öğr. Gör. Alper B. Erginer</span>
+        </div>
       </div>
 
-      <div class="p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="flex flex-col gap-2 max-w-3xl">
-          <h1 class="doc-title">Aviation English I • Öğrenci Çalışma ve Değerlendirme Portalı</h1>
-          <p class="text-base m-0" style="color: var(--on-surface-variant);">
-            Bölüm 1–4 çalışma modüllerine erişmek ve sınav/bilgi kartı ilerlemenizi kayıt altına almak için öğrenci numaranız ile oturum açın.
-          </p>
-        </div>
-        <div class="inset-primary shrink-0">
-          <div class="mono-code font-bold text-xs uppercase tracking-wider" style="color: var(--on-surface-variant);">Dersi Veren</div>
-          <div class="font-bold text-base">Öğr. Gör. Alper B. Erginer</div>
-          <div class="mono-code text-xs mt-1" style="color: var(--on-surface-variant);">Shawcross · FAA-H-8083-31B · AMTG</div>
+      <!-- Sağ Kolon: Odaklanmış Giriş Kartı -->
+      <div class="lg:col-span-5">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#003b8e] via-sky-500 to-indigo-600"></div>
+
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Öğrenci Girişi</h2>
+              <p class="text-xs text-slate-500 mt-1">Alıştırma modüllerini açmak için öğrenci numaranızı girin.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#003b8e] flex items-center justify-center border border-blue-100">
+              <i class="ti ti-id-badge-2 text-xl"></i>
+            </div>
+          </div>
+
+          <form id="student-login-form" class="flex flex-col gap-4" onsubmit="handleLogin(event)">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" for="student-id-input">
+                Öğrenci Numarası
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="ti ti-hash text-base"></i>
+                </span>
+                <input
+                  id="student-id-input"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="Örn. 1140410353"
+                  required
+                  autocomplete="off"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 mono-code text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-[#003b8e] transition-all"
+                >
+              </div>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="btn-primary w-full py-3.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 mt-1">
+              <span>Portala Giriş Yap</span>
+              <i class="ti ti-arrow-right text-base"></i>
+            </button>
+          </form>
+
+          <!-- Hata Geri Bildirimi -->
+          <div id="login-feedback" hidden role="alert" style="display: none;" class="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-start gap-2.5">
+            <i class="ti ti-alert-circle text-base shrink-0 mt-0.5"></i>
+            <span id="login-feedback-text">Hata mesajı</span>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Erciyes Üni. Kayıt Sistemi</span>
+            <span class="mono-code">TLS Güvenli Bağlantı</span>
+          </div>
         </div>
       </div>
-    </header>
 
-    <!-- LOGIN CARD (Shown when logged out) -->
-    <section id="login-section" class="doc-card flex flex-col gap-4" style="border-top: 5px solid var(--primary);">
-      <div class="flex items-center gap-3">
-        <span class="step-badge"><i class="ti ti-id-badge-2" aria-hidden="true"></i></span>
-        <div>
-          <h2 class="section-title">Öğrenci Girişi</h2>
-          <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
-            Ders kayıt sisteminde tanımlı öğrenci numaranızı girerek modülleri aktif edin.
-          </p>
-        </div>
-      </div>
+      <!-- Alt Kısım: Tıklanamayan Modül Kapsam Özeti -->
+      <div class="lg:col-span-12 pt-4 border-t border-slate-200/80">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
+          <div class="p-4 rounded-xl bg-white/80 border border-slate-200/80 flex flex-col gap-1.5">
+            <span class="mono-code text-[11px] font-bold text-[#003b8e]">BÖLÜM 01 · MODÜL A–G</span>
+            <div class="text-sm font-bold text-slate-900">Temel Dil Yapıları ve Bakım Talimatları</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Word Order (A), Location (B), Verb Tenses (C), Instructions (D), Sentence Structure (E), Word Endings (F), Prefixes &amp; Suffixes (G). <span class="mono-code text-[11px] text-slate-400">(s. 8–47)</span>
+            </p>
+          </div>
 
-      <form id="student-login-form" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end max-w-2xl" onsubmit="handleLogin(event)">
-        <div class="flex-1">
-          <label class="field-label" for="student-id-input">Öğrenci Numarası</label>
-          <input class="field-input mono-code" id="student-id-input" type="text" inputmode="numeric" placeholder="Örn. 1140410353" required autocomplete="off">
-        </div>
-        <button type="submit" id="login-submit-btn" class="hb-btn hb-btn--primary">
-          <i class="ti ti-login" aria-hidden="true"></i>
-          <span>Giriş Yap</span>
-        </button>
-      </form>
+          <div class="p-4 rounded-xl bg-white/80 border border-slate-200/80 flex flex-col gap-1.5">
+            <span class="mono-code text-[11px] font-bold text-[#003b8e]">BÖLÜM 02 · MODÜL H–M</span>
+            <div class="text-sm font-bold text-slate-900">Fiziksel Özellikler ve Temel Dil İşlevleri</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Physical Characteristics (H), Dimensions (I), Purpose (J), Conjunctions (K), Actions (L), Modals &amp; Conditions (M). <span class="mono-code text-[11px] text-slate-400">(s. 58–97)</span>
+            </p>
+          </div>
 
-      <div id="login-feedback" class="feedback-box feedback-box--wrong" hidden role="alert">
-        <div class="font-bold text-sm flex items-center gap-2">
-          <i class="ti ti-alert-circle" aria-hidden="true"></i>
-          <span id="login-feedback-text">Hata mesajı</span>
+          <div class="p-4 rounded-xl bg-white/80 border border-slate-200/80 flex flex-col gap-1.5">
+            <span class="mono-code text-[11px] font-bold text-[#003b8e]">BÖLÜM 03 · MODÜL N–S</span>
+            <div class="text-sm font-bold text-slate-900">Karşılaştırma, Hareket, Çatı ve Arıza</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Comparisons (N), Movement (O), Active &amp; Passive (P), Processes (Q), Functions (R), States, Failures &amp; Damage (S). <span class="mono-code text-[11px] text-slate-400">(s. 104–166)</span>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/80 border border-slate-200/80 flex flex-col gap-1.5">
+            <span class="mono-code text-[11px] font-bold text-[#003b8e]">BÖLÜM 04 · MODÜL T–Y</span>
+            <div class="text-sm font-bold text-slate-900">Teknik İşlevler ve Bakım Dili</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Connections (T), Installation (U), Units &amp; Abbreviations (V), False Friends (W), Simplified English (X), Maintenance Words (Y). <span class="mono-code text-[11px] text-slate-400">(s. 168–218)</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MODULE DASHBOARD (Shown when logged in) -->
-    <main id="dashboard-section" hidden class="flex flex-col gap-5">
-      <div class="doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 6px solid var(--positive);">
-        <div>
-          <div class="mono-code text-xs uppercase font-bold" style="color: var(--positive-text);">AKTİF ÖĞRENCİ OTURUMU</div>
-          <div class="text-xl font-extrabold" id="dash-student-name">Öğrenci Adı</div>
-          <div class="mono-code text-sm" style="color: var(--on-surface-variant);" id="dash-student-id">Öğrenci No: -</div>
+    <!-- 2. ÖĞRENCİ ÇALIŞMA PANELİ (Sadece Oturum Açıldığında Görünür) -->
+    <main id="dashboard-section" hidden style="display: none;" class="flex flex-col gap-6">
+      
+      <!-- Karşılama ve Öğrenci Bilgisi Kartı (Logout düğmesi kaldırıldı) -->
+      <div class="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-emerald-500">
+        <div class="flex items-center gap-4">
+          <img
+            src="logo.jpg"
+            alt="Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi Logosu"
+            class="w-14 h-14 rounded-full object-contain bg-white p-0.5 border border-slate-200 shadow-sm shrink-0"
+          >
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="mono-code text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                Aktif Öğrenci Oturumu
+              </span>
+              <span class="mono-code text-xs text-slate-500" id="dash-student-id">Öğrenci No: -</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1" id="dash-student-name">Öğrenci Adı</h2>
+          </div>
         </div>
-        <button type="button" class="hb-btn hb-btn--secondary" onclick="logoutStudent()">
-          <i class="ti ti-logout" aria-hidden="true"></i>
-          <span>Oturumu Kapat</span>
-        </button>
+
+        <div class="text-xs text-slate-500 mono-code bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70 self-start sm:self-center">
+          Mesleki İngilizce I · Tekrar &amp; Alıştırma Modülleri
+        </div>
       </div>
 
-      <div class="card-grid-2">
+      <!-- Bölüm Kartları Grid (Kısa özetleri ile) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
         <!-- Part 1 -->
-        <article class="doc-card flex flex-col justify-between gap-4" style="border-top: 4px solid var(--primary);">
-          <div class="flex flex-col gap-2">
+        <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="primary-tag">BÖLÜM 1 · MODÜL A–G</span>
-              <span class="mono-code text-xs font-bold" id="stat-part1">Henüz Başlanmadı</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#003b8e] mono-code text-xs font-bold">
+                BÖLÜM 01 · MODÜL A–G
+              </span>
+              <span class="mono-code text-xs font-semibold text-slate-400" id="stat-part1">Henüz Başlanmadı</span>
             </div>
-            <h3 class="card-title">Part 1: Temel Dil Yapıları ve Bakım Talimatları (s. 8–47)</h3>
-            <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
-              Word Order (A), Location (B), Verb Tenses (C), Instructions (D), Sentence Structure (E), Word Endings (F), Prefixes &amp; Suffixes (G).
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">
+              Temel Dil Yapıları ve Bakım Talimatları
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Word Order (A), Location (B), Verb Tenses (C), Instructions (D), Sentence Structure (E), Word Endings (F), Prefixes &amp; Suffixes (G). <span class="mono-code text-xs text-slate-400">(s. 8–47)</span>
             </p>
           </div>
-          <a href="Aviation_English_I_•_Part_1_Modules_Self-Study_Activity.html" class="hb-btn hb-btn--primary">
-            <span>Part 1 Çalışmasını Aç</span>
-            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <a href="Aviation_English_I_•_Part_1_Modules_Self-Study_Activity.html" class="btn-primary py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-between group">
+            <span>Part 1 Çalışmasını Başlat</span>
+            <i class="ti ti-arrow-right text-base transition-transform group-hover:translate-x-1"></i>
           </a>
         </article>
 
         <!-- Part 2 -->
-        <article class="doc-card flex flex-col justify-between gap-4" style="border-top: 4px solid var(--primary);">
-          <div class="flex flex-col gap-2">
+        <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="primary-tag">BÖLÜM 2 · MODÜL H–M</span>
-              <span class="mono-code text-xs font-bold" id="stat-part2">Henüz Başlanmadı</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#003b8e] mono-code text-xs font-bold">
+                BÖLÜM 02 · MODÜL H–M
+              </span>
+              <span class="mono-code text-xs font-semibold text-slate-400" id="stat-part2">Henüz Başlanmadı</span>
             </div>
-            <h3 class="card-title">Part 2: Fiziksel Özellikler ve Temel Dil İşlevleri (s. 58–97)</h3>
-            <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
-              Physical Characteristics (H), Dimensions (I), Purpose (J), Conjunctions (K), Actions (L), Modals &amp; Conditions (M).
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">
+              Fiziksel Özellikler ve Temel Dil İşlevleri
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Physical Characteristics (H), Dimensions (I), Purpose (J), Conjunctions (K), Actions (L), Modals &amp; Conditions (M). <span class="mono-code text-xs text-slate-400">(s. 58–97)</span>
             </p>
           </div>
-          <a href="Aviation_English_I_•_Part_2_Modules_Self-Study_Activity.html" class="hb-btn hb-btn--primary">
-            <span>Part 2 Çalışmasını Aç</span>
-            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <a href="Aviation_English_I_•_Part_2_Modules_Self-Study_Activity.html" class="btn-primary py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-between group">
+            <span>Part 2 Çalışmasını Başlat</span>
+            <i class="ti ti-arrow-right text-base transition-transform group-hover:translate-x-1"></i>
           </a>
         </article>
 
         <!-- Part 3 -->
-        <article class="doc-card flex flex-col justify-between gap-4" style="border-top: 4px solid var(--primary);">
-          <div class="flex flex-col gap-2">
+        <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="primary-tag">BÖLÜM 3 · MODÜL N–S</span>
-              <span class="mono-code text-xs font-bold" id="stat-part3">Henüz Başlanmadı</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#003b8e] mono-code text-xs font-bold">
+                BÖLÜM 03 · MODÜL N–S
+              </span>
+              <span class="mono-code text-xs font-semibold text-slate-400" id="stat-part3">Henüz Başlanmadı</span>
             </div>
-            <h3 class="card-title">Part 3: Karşılaştırma, Hareket, Çatı ve Arıza (s. 104–166)</h3>
-            <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
-              Comparisons (N), Movement (O), Active &amp; Passive (P), Processes (Q), Functions (R), States, Failures &amp; Damage (S).
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">
+              Karşılaştırma, Hareket, Çatı ve Arıza
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Comparisons (N), Movement (O), Active &amp; Passive (P), Processes (Q), Functions (R), States, Failures &amp; Damage (S). <span class="mono-code text-xs text-slate-400">(s. 104–166)</span>
             </p>
           </div>
-          <a href="Aviation_English_I_•_Part_3_Modules_Self-Study_Activity.html" class="hb-btn hb-btn--primary">
-            <span>Part 3 Çalışmasını Aç</span>
-            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <a href="Aviation_English_I_•_Part_3_Modules_Self-Study_Activity.html" class="btn-primary py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-between group">
+            <span>Part 3 Çalışmasını Başlat</span>
+            <i class="ti ti-arrow-right text-base transition-transform group-hover:translate-x-1"></i>
           </a>
         </article>
 
         <!-- Part 4 -->
-        <article class="doc-card flex flex-col justify-between gap-4" style="border-top: 4px solid var(--primary);">
-          <div class="flex flex-col gap-2">
+        <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="primary-tag">BÖLÜM 4 · MODÜL T–Y</span>
-              <span class="mono-code text-xs font-bold" id="stat-part4">Henüz Başlanmadı</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#003b8e] mono-code text-xs font-bold">
+                BÖLÜM 04 · MODÜL T–Y
+              </span>
+              <span class="mono-code text-xs font-semibold text-slate-400" id="stat-part4">Henüz Başlanmadı</span>
             </div>
-            <h3 class="card-title">Part 4: Teknik İşlevler ve Bakım Dili (s. 168–218)</h3>
-            <p class="m-0 text-sm" style="color: var(--on-surface-variant);">
-              Connections (T), Installation (U), Units &amp; Abbreviations (V), False Friends (W), Simplified English (X), Maintenance Words (Y).
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">
+              Teknik İşlevler ve Bakım Dili
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Connections (T), Installation (U), Units &amp; Abbreviations (V), False Friends (W), Simplified English (X), Maintenance Words (Y). <span class="mono-code text-xs text-slate-400">(s. 168–218)</span>
             </p>
           </div>
-          <a href="Aviation_English_I_•_Part_4_Modules_Self-Study_Activity.html" class="hb-btn hb-btn--primary">
-            <span>Part 4 Çalışmasını Aç</span>
-            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          <a href="Aviation_English_I_•_Part_4_Modules_Self-Study_Activity.html" class="btn-primary py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-between group">
+            <span>Part 4 Çalışmasını Başlat</span>
+            <i class="ti ti-arrow-right text-base transition-transform group-hover:translate-x-1"></i>
           </a>
         </article>
+
       </div>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="doc-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs mono-code" style="color: var(--on-surface-variant);">
-      <div><strong>Hazırlayan:</strong> Öğr. Gör. Alper B. Erginer · Aviation English I Çalışma Sistemi</div>
-      <div>Veri Gizliliği: Öğrenci doğrulaması ve sınav kayıtları güvenli sunucu bağlantısı ile işlenir.</div>
-    </footer>
   </div>
+
+  <!-- ALT BİLGİ -->
+  <footer class="border-t border-slate-200/80 bg-white/60 py-5 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <div>
+        <span class="font-semibold text-slate-700">Öğr. Gör. Alper B. Erginer</span> · Mesleki İngilizce I Çalışma Sistemi
+      </div>
+      <div class="mono-code text-[11px]">
+        Öğrenci doğrulaması ve sınav kayıtları güvenli sunucu bağlantısı ile işlenir.
+      </div>
+    </div>
+  </footer>
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
@@ -196,12 +429,21 @@
       const session = getSession();
       const loginSec = document.getElementById("login-section");
       const dashSec = document.getElementById("dashboard-section");
+      const pill = document.getElementById("portal-session-pill");
       const pillText = document.getElementById("portal-session-text");
+      const indicator = document.getElementById("session-indicator");
 
       if (session && session.studentId) {
         loginSec.hidden = true;
+        loginSec.style.display = "none";
+
         dashSec.hidden = false;
+        dashSec.style.display = "flex";
+        
+        pill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        indicator.className = "w-2 h-2 rounded-full bg-emerald-500 status-dot";
         pillText.textContent = `${session.studentName} (${session.studentId})`;
+        
         document.getElementById("dash-student-name").textContent = session.studentName;
         document.getElementById("dash-student-id").textContent = `Öğrenci No: ${session.studentId}`;
 
@@ -212,13 +454,19 @@
             const el = document.getElementById(`stat-${key}`);
             if (el && stuProg[key]) {
               el.textContent = `Sınav: ${stuProg[key].quizScore} · Kart: ${stuProg[key].cardsStat}`;
-              el.style.color = "var(--positive-text)";
+              el.className = "mono-code text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200/60";
             }
           });
         } catch (e) {}
       } else {
         loginSec.hidden = false;
+        loginSec.style.display = "grid";
+
         dashSec.hidden = true;
+        dashSec.style.display = "none";
+        
+        pill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+        indicator.className = "w-2 h-2 rounded-full bg-slate-400";
         pillText.textContent = "Oturum Açılmadı";
       }
     }
@@ -234,8 +482,9 @@
       if (!studentId) return;
 
       fb.hidden = true;
+      fb.style.display = "none";
       btn.disabled = true;
-      btn.innerHTML = '<i class="ti ti-loader" aria-hidden="true"></i><span>Doğrulanıyor...</span>';
+      btn.innerHTML = '<i class="ti ti-loader animate-spin text-base"></i><span>Doğrulanıyor...</span>';
 
       try {
         const url = `${GOOGLE_SCRIPT_URL}?action=login&studentId=${encodeURIComponent(studentId)}`;
@@ -252,19 +501,16 @@
         } else {
           fbText.textContent = data.message || "Öğrenci numarası doğrulanamadı.";
           fb.hidden = false;
+          fb.style.display = "flex";
         }
       } catch (err) {
         fbText.textContent = "Bağlantı veya doğrulama hatası: " + err.message;
         fb.hidden = false;
+        fb.style.display = "flex";
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="ti ti-login" aria-hidden="true"></i><span>Giriş Yap</span>';
+        btn.innerHTML = '<span>Portala Giriş Yap</span><i class="ti ti-arrow-right text-base"></i>';
       }
-    }
-
-    function logoutStudent() {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      renderPortal();
     }
 
     document.addEventListener("DOMContentLoaded", renderPortal);
