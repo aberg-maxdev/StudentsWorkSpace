@@ -1,6 +1,5 @@
 /**
- * Aviation English I — Ortak Oturum Doğrulama ve İstatistik İzleyici (tracker.js)
- * Mevcut style.css ve Part 1–4 HTML yapılarıyla müdahalesiz çalışır.
+ * Aviation English I — Ortak Oturum Doğrulama ve Detaylı İstatistik İzleyici (tracker.js)
  */
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
@@ -36,6 +35,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
 
   const currentMod = detectModuleKey();
   let lastSyncedSignature = "";
+  const reportedWrongKeys = new Set();
 
   function enhanceHeaderUI() {
     const topbarLeft = document.querySelector(".topbar-left");
@@ -52,22 +52,60 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     if (statusEl) {
       statusEl.textContent = `${session.studentName} (${session.studentId})`;
     }
+  }
 
-    const indicator = document.getElementById("session-indicator");
-    if (indicator && !document.getElementById("btn-student-logout")) {
-      const logoutBtn = document.createElement("button");
-      logoutBtn.id = "btn-student-logout";
-      logoutBtn.type = "button";
-      logoutBtn.className = "hb-btn hb-btn--secondary text-xs";
-      logoutBtn.style.minHeight = "34px";
-      logoutBtn.style.padding = "0 10px";
-      logoutBtn.textContent = "Çıkış";
-      logoutBtn.onclick = function () {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-        window.location.href = "index.html";
-      };
-      indicator.parentNode.appendChild(logoutBtn);
+  function analyzeDetailedAnswers() {
+    const wrongSummaryList = [];
+    const newWrongDetails = [];
+
+    // 1. Çoktan Seçmeli Sınav Yanlışları
+    if (typeof appState !== "undefined" && appState.quizAnswers && typeof QUIZ_QUESTIONS !== "undefined") {
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        if (typeof chosen === "number" && chosen !== q.correct) {
+          const refLabel = `Soru ${idx + 1} (${q.module})`;
+          wrongSummaryList.push(refLabel);
+
+          const uniqueKey = `${currentMod.id}_quiz_${q.id}`;
+          if (!reportedWrongKeys.has(uniqueKey)) {
+            reportedWrongKeys.add(uniqueKey);
+            newWrongDetails.push({
+              questionRef: refLabel,
+              questionText: q.question,
+              studentChoice: q.options[chosen] || String(chosen),
+              correctChoice: q.options[q.correct] || String(q.correct)
+            });
+          }
+        }
+      });
     }
+
+    // 2. Doğru / Yanlış Kartı Yanlışları
+    if (typeof appState !== "undefined" && appState.tfAnswers && typeof TF_CARDS !== "undefined") {
+      TF_CARDS.forEach(function (card, idx) {
+        const chosen = appState.tfAnswers[card.id];
+        if (typeof chosen === "boolean" && chosen !== card.correctAnswer) {
+          const refLabel = `D/Y ${idx + 1} (${card.module})`;
+          wrongSummaryList.push(refLabel);
+
+          const uniqueKey = `${currentMod.id}_tf_${card.id}`;
+          if (!reportedWrongKeys.has(uniqueKey)) {
+            reportedWrongKeys.add(uniqueKey);
+            newWrongDetails.push({
+              questionRef: refLabel,
+              questionText: card.trText || card.enText,
+              studentChoice: chosen ? "DOĞRU" : "YANLIŞ",
+              correctChoice: card.correctAnswer ? "DOĞRU" : "YANLIŞ"
+            });
+          }
+        }
+      });
+    }
+
+    return {
+      wrongSummary: wrongSummaryList.length > 0 ? wrongSummaryList.join(", ") : "Yok",
+      newWrongDetails
+    };
   }
 
   function readLiveMetrics() {
@@ -87,15 +125,21 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     const scoreNum = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
     const tfStat = tfMatch ? tfMatch[1].replace(/\s+/g, "") : "0/3";
 
+    const successPct = totalQ > 0 ? Math.round((scoreNum / totalQ) * 100) : 0;
     const passStatus = answeredNum < totalQ
       ? `Devam Ediyor (${answeredNum}/${totalQ})`
       : (scoreNum >= 8 ? "Başarılı (Baraj Geçildi)" : "Tamamlandı (Baraj Altı)");
 
+    const analysis = analyzeDetailedAnswers();
+
     return {
       cardsStat,
       quizScore: `${scoreNum}/${totalQ}`,
+      successRate: `%${successPct}`,
       quizAnswered: `${answeredNum}/${totalQ}`,
       tfScore: tfStat,
+      wrongSummary: analysis.wrongSummary,
+      wrongDetails: analysis.newWrongDetails,
       passStatus,
       isComplete: answeredNum === totalQ
     };
@@ -106,7 +150,13 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
       const all = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}");
       if (!all[session.studentId]) all[session.studentId] = {};
       all[session.studentId][currentMod.id] = {
-        ...metrics,
+        cardsStat: metrics.cardsStat,
+        quizScore: metrics.quizScore,
+        successRate: metrics.successRate,
+        quizAnswered: metrics.quizAnswered,
+        tfScore: metrics.tfScore,
+        wrongSummary: metrics.wrongSummary,
+        passStatus: metrics.passStatus,
         updatedAt: new Date().toLocaleString("tr-TR")
       };
       localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(all));
@@ -115,8 +165,8 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
 
   async function syncToGoogleSheets(metrics, force) {
     if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("BURAYA_")) return;
-    const signature = `${metrics.cardsStat}|${metrics.quizScore}|${metrics.quizAnswered}|${metrics.tfScore}`;
-    if (!force && signature === lastSyncedSignature) return;
+    const signature = `${metrics.cardsStat}|${metrics.quizScore}|${metrics.quizAnswered}|${metrics.tfScore}|${metrics.wrongSummary}`;
+    if (!force && signature === lastSyncedSignature && metrics.wrongDetails.length === 0) return;
     lastSyncedSignature = signature;
 
     try {
@@ -131,8 +181,11 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
           moduleName: currentMod.label,
           cardsStat: metrics.cardsStat,
           quizScore: metrics.quizScore,
+          successRate: metrics.successRate,
           quizAnswered: metrics.quizAnswered,
           tfScore: metrics.tfScore,
+          wrongSummary: metrics.wrongSummary,
+          wrongDetails: metrics.wrongDetails,
           passStatus: metrics.passStatus
         })
       });
@@ -143,7 +196,8 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     setTimeout(function () {
       const metrics = readLiveMetrics();
       saveLocalSummary(metrics);
-      if (metrics.isComplete || metrics.tfScore === "3/3" || metrics.cardsStat === "7/7") {
+      // Yeni bir yanlış cevap verildiyse veya sınav/kartlar tamamlandıysa anında senkronize et
+      if (metrics.wrongDetails.length > 0 || metrics.isComplete || metrics.tfScore === "3/3" || metrics.cardsStat === "7/7") {
         syncToGoogleSheets(metrics, false);
       }
     }, 150);
