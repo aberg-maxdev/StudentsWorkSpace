@@ -103,9 +103,24 @@
         </span>
       </div>
 
-      <div id="portal-session-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-        <span id="session-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
-        <span id="portal-session-text">Oturum Açılmadı</span>
+      <div class="flex items-center gap-2">
+        <div id="portal-session-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+          <span id="session-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="portal-session-text">Oturum Açılmadı</span>
+        </div>
+
+        <!-- Üst Çubuk Çıkış Düğmesi (Sadece giriş yapıldığında görünür) -->
+        <button
+          type="button"
+          id="topbar-logout-btn"
+          hidden
+          style="display: none;"
+          onclick="logoutStudent()"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition-colors"
+        >
+          <i class="ti ti-logout text-sm"></i>
+          <span>Çıkış</span>
+        </button>
       </div>
     </div>
   </nav>
@@ -211,7 +226,7 @@
                   id="student-id-input"
                   type="text"
                   inputmode="numeric"
-                  placeholder="XXXXXXXXXX"
+                  placeholder="Örn. 1140410353"
                   required
                   autocomplete="off"
                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 mono-code text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-[#003b8e] transition-all"
@@ -279,7 +294,7 @@
     <!-- 2. ÖĞRENCİ ÇALIŞMA PANELİ (Sadece Oturum Açıldığında Görünür) -->
     <main id="dashboard-section" hidden style="display: none;" class="flex flex-col gap-6">
       
-      <!-- Karşılama ve Öğrenci Bilgisi Kartı (Logout düğmesi kaldırıldı) -->
+      <!-- Karşılama, Öğrenci Bilgisi ve Oturumu Kapat Kartı -->
       <div class="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-emerald-500">
         <div class="flex items-center gap-4">
           <img
@@ -298,9 +313,10 @@
           </div>
         </div>
 
-        <div class="text-xs text-slate-500 mono-code bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70 self-start sm:self-center">
-          Mesleki İngilizce I · Tekrar &amp; Alıştırma Modülleri
-        </div>
+        <button type="button" onclick="logoutStudent()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-xs font-semibold flex items-center gap-2 transition-colors self-start sm:self-center">
+          <i class="ti ti-logout text-base"></i>
+          <span>Oturumu Kapat</span>
+        </button>
       </div>
 
       <!-- Bölüm Kartları Grid (Kısa özetleri ile) -->
@@ -432,6 +448,7 @@
       const pill = document.getElementById("portal-session-pill");
       const pillText = document.getElementById("portal-session-text");
       const indicator = document.getElementById("session-indicator");
+      const topbarLogoutBtn = document.getElementById("topbar-logout-btn");
 
       if (session && session.studentId) {
         loginSec.hidden = true;
@@ -439,6 +456,11 @@
 
         dashSec.hidden = false;
         dashSec.style.display = "flex";
+
+        if (topbarLogoutBtn) {
+          topbarLogoutBtn.hidden = false;
+          topbarLogoutBtn.style.display = "inline-flex";
+        }
         
         pill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
         indicator.className = "w-2 h-2 rounded-full bg-emerald-500 status-dot";
@@ -464,6 +486,11 @@
 
         dashSec.hidden = true;
         dashSec.style.display = "none";
+
+        if (topbarLogoutBtn) {
+          topbarLogoutBtn.hidden = true;
+          topbarLogoutBtn.style.display = "none";
+        }
         
         pill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
         indicator.className = "w-2 h-2 rounded-full bg-slate-400";
@@ -511,6 +538,13 @@
         btn.disabled = false;
         btn.innerHTML = '<span>Portala Giriş Yap</span><i class="ti ti-arrow-right text-base"></i>';
       }
+    }
+
+    function logoutStudent() {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      const input = document.getElementById("student-id-input");
+      if (input) input.value = "";
+      renderPortal();
     }
 
     document.addEventListener("DOMContentLoaded", renderPortal);
