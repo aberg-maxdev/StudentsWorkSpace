@@ -1,6 +1,6 @@
 /**
  * Aviation English I — Ortak Oturum Doğrulama, Sınav Gönderimi ve İstatistik İzleyici (tracker.js)
- * Tüm Part 1-4 sayfalarındaki DOM yapısından doğrudan veri okur.
+ * GET isteği ile Google Apps Script'ten gerçek kayıt onayı alır.
  */
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
@@ -75,7 +75,6 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     const quizPanel = document.getElementById("panel-quiz");
     if (!quizPanel) return;
 
-    // 1. Üst Sınav Durum Çubuğuna "Sınavı Bitir ve Kaydet" Düğmesi Ekle
     if (!document.getElementById("btn-submit-quiz-top")) {
       const resetBtn = document.getElementById("quiz-reset-btn");
       if (resetBtn && resetBtn.parentNode) {
@@ -91,7 +90,6 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
       }
     }
 
-    // 2. Sınav Sorularının En Altına Büyük "Sınavı Bitir ve Kaydet" Kartı Ekle
     if (!document.getElementById("btn-submit-quiz-bottom")) {
       const bottomBox = document.createElement("div");
       bottomBox.className = "doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-4";
@@ -119,12 +117,10 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     }
   }
 
-  // DOM üzerinden yanlış cevaplanan soruları güvenli şekilde toplar
   function analyzeDOMWrongAnswers(includeAllForSubmit) {
     const wrongSummaryList = [];
     const newWrongDetails = [];
 
-    // 1. Çoktan Seçmeli Sınav Kartları (#quiz-container > article)
     const quizArticles = document.querySelectorAll("#quiz-container > article");
     quizArticles.forEach(function (art, idx) {
       const wrongOpt = art.querySelector(".quiz-option.is-wrong");
@@ -140,15 +136,14 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
           reportedWrongKeys.add(uniqueKey);
           newWrongDetails.push({
             questionRef: refLabel,
-            questionText: qTitle,
-            studentChoice: wrongOpt.textContent.trim(),
-            correctChoice: correctOpt ? correctOpt.textContent.trim() : "-"
+            questionText: qTitle.slice(0, 140),
+            studentChoice: wrongOpt.textContent.trim().slice(0, 100),
+            correctChoice: correctOpt ? correctOpt.textContent.trim().slice(0, 100) : "-"
           });
         }
       }
     });
 
-    // 2. Doğru / Yanlış Kartları (#tf-container > article)
     const tfArticles = document.querySelectorAll("#tf-container > article");
     tfArticles.forEach(function (art, idx) {
       const wrongOpt = art.querySelector(".quiz-option.is-wrong");
@@ -165,7 +160,7 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
           reportedWrongKeys.add(uniqueKey);
           newWrongDetails.push({
             questionRef: refLabel,
-            questionText: qText,
+            questionText: qText.slice(0, 140),
             studentChoice: wrongOpt.textContent.trim(),
             correctChoice: correctOpt ? correctOpt.textContent.trim() : "-"
           });
@@ -235,32 +230,38 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
   }
 
   async function syncToGoogleSheets(metrics, force) {
-    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("BURAYA_")) return;
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("BURAYA_")) {
+      return { status: "error", message: "Google Script URL tanımlı değil." };
+    }
+
     const signature = `${metrics.cardsStat}|${metrics.quizScore}|${metrics.quizAnswered}|${metrics.tfScore}|${metrics.wrongSummary}`;
-    if (!force && signature === lastSyncedSignature && metrics.wrongDetails.length === 0) return;
+    if (!force && signature === lastSyncedSignature && metrics.wrongDetails.length === 0) {
+      return { status: "skipped" };
+    }
     lastSyncedSignature = signature;
 
+    const queryParams = new URLSearchParams({
+      action: "saveResult",
+      studentId: session.studentId,
+      studentName: session.studentName,
+      moduleName: currentMod.label,
+      cardsStat: metrics.cardsStat,
+      quizScore: metrics.quizScore,
+      successRate: metrics.successRate,
+      quizAnswered: metrics.quizAnswered,
+      tfScore: metrics.tfScore,
+      wrongSummary: metrics.wrongSummary,
+      passStatus: metrics.passStatus,
+      wrongDetailsJson: JSON.stringify(metrics.wrongDetails || [])
+    });
+
     try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "saveResult",
-          studentId: session.studentId,
-          studentName: session.studentName,
-          moduleName: currentMod.label,
-          cardsStat: metrics.cardsStat,
-          quizScore: metrics.quizScore,
-          successRate: metrics.successRate,
-          quizAnswered: metrics.quizAnswered,
-          tfScore: metrics.tfScore,
-          wrongSummary: metrics.wrongSummary,
-          wrongDetails: metrics.wrongDetails,
-          passStatus: metrics.passStatus
-        })
-      });
-    } catch (err) {}
+      const response = await fetch(`${GOOGLE_SCRIPT_URL}?${queryParams.toString()}`);
+      const data = await response.json();
+      return data;
+    } catch (err) {
+      return { status: "error", message: err.message };
+    }
   }
 
   async function submitQuizManually() {
@@ -285,21 +286,35 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     });
 
     saveLocalSummary(metrics);
-    await syncToGoogleSheets(metrics, true);
+    const result = await syncToGoogleSheets(metrics, true);
 
     const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-    if (statusMsg) {
-      statusMsg.style.color = "var(--positive-text)";
-      statusMsg.style.fontWeight = "700";
-      statusMsg.textContent = `✓ Sonuçlarınız (${metrics.quizScore} · ${metrics.successRate}) saat ${nowStr} itibarıyla Google Sheets'e kaydedildi.`;
-    }
-
-    [topBtn, bottomBtn].forEach(function (b) {
-      if (b) {
-        b.disabled = false;
-        b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i><span>Kaydedildi (Tekrar Gönder)</span>';
+    if (result && result.status === "ok") {
+      if (statusMsg) {
+        statusMsg.style.color = "var(--positive-text)";
+        statusMsg.style.fontWeight = "700";
+        statusMsg.textContent = `✓ Sonuçlarınız (${metrics.quizScore} · ${metrics.successRate}) saat ${nowStr} itibarıyla Google Sheets'e kaydedildi.`;
       }
-    });
+      [topBtn, bottomBtn].forEach(function (b) {
+        if (b) {
+          b.disabled = false;
+          b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i><span>Kaydedildi</span>';
+        }
+      });
+    } else {
+      const errDetail = result && result.message ? result.message : "Sunucu yanıt vermedi.";
+      if (statusMsg) {
+        statusMsg.style.color = "var(--error-text)";
+        statusMsg.style.fontWeight = "700";
+        statusMsg.textContent = `✕ Kayıt başarısız: ${errDetail}`;
+      }
+      [topBtn, bottomBtn].forEach(function (b) {
+        if (b) {
+          b.disabled = false;
+          b.innerHTML = '<i class="ti ti-refresh" aria-hidden="true"></i><span>Tekrar Dene</span>';
+        }
+      });
+    }
   }
 
   function handleInteractionCheck() {
