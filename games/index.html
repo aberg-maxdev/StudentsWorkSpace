@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Boeing 737-800 — FAA Part-147 Component Location Challenge</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --hud-bg: rgba(15, 23, 42, 0.94);
+      --hud-border: rgba(56, 189, 248, 0.35);
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b1120;
+      color: var(--text);
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       INDEX (LANDING / BRIEFING) SCREEN OVERLAY
+       ========================================================= */
+    #index-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        linear-gradient(125deg, rgba(11, 17, 32, 0.95) 0%, rgba(15, 23, 42, 0.88) 55%, rgba(2, 132, 199, 0.25) 100%),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Boeing_737-800_Turkish_Airlines_TC-JFH.jpg/1280px-Boeing_737-800_Turkish_Airlines_TC-JFH.jpg") center/cover no-repeat,
+        radial-gradient(circle at top right, #1e293b, #090d16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 28px;
+      overflow-y: auto;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #index-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* TOP PORTAL & FACULTY HEADER BAR */
+    .index-topbar {
+      width: min(1180px, 100%);
+      margin: 0 auto 18px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .portal-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      transition: all 0.18s ease;
+    }
+
+    .portal-back-link:hover {
+      background: #0284c7;
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .faculty-header-info {
+      text-align: right;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .faculty-header-info .uni-name {
+      color: #f8fafc;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .faculty-header-info .inst-name {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* MAIN INDEX CONTENT GRID */
+    .landing-container {
+      width: min(1180px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .landing-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .landing-tag {
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 6px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .landing-tag.warn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .landing-title {
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .landing-title span {
+      color: #38bdf8;
+    }
+
+    .landing-subtitle {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      max-width: 580px;
+    }
+
+    .briefing-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 11px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .step-num {
+      background: #0284c7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-info h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .step-info p {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #94a3b8;
+    }
+
+    .launch-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .landing-select {
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .launch-btn {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.5);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.6);
+    }
+
+    /* RIGHT COLUMN: INTERACTIVE GAMEPLAY PREVIEW CARD */
+    .preview-showcase {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+    }
+
+    .preview-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .preview-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .preview-dots span:first-child { background: #ef4444; }
+    .preview-dots span:nth-child(2) { background: #f59e0b; }
+    .preview-dots span:nth-child(3) { background: #22c55e; }
+
+    .preview-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .preview-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mock-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 62%;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .mock-hud-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .mock-hud-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .mock-hud-desc {
+      font-size: 9.5px;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    .mock-circle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #0284c7;
+      background: rgba(2, 132, 199, 0.35);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    .mock-circle.hit {
+      border-color: #15803d;
+      background: rgba(34, 197, 94, 0.8);
+      animation: pulse 1s infinite;
+    }
+
+    .preview-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* INDEX FOOTER */
+    .index-footer {
+      width: min(1180px, 100%);
+      margin: 18px auto 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .index-footer strong {
+      color: #e2e8f0;
+    }
+
+    /* =========================================================
+       MAIN GAME VIEWPORT & ZERO-DRIFT RIG
+       ========================================================= */
+    main {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+    }
+
+    #camera-rig {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #aircraft-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #vector-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* ENLARGED TOP-LEFT HUD: QUESTION & RADIAL TIMER */
+    .hud-question-card {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: min(600px, calc(100vw - 32px));
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--hud-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      z-index: 30;
+      transition: border-color 0.3s ease;
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ata-pill {
+      background: #0284c7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .phase-pill {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--warn);
+    }
+
+    /* ENLARGED MODERN RADIAL SVG TIMER */
+    .radial-timer {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .radial-timer.urgent-pulse {
+      animation: timerBeepPulse 0.32s ease-out;
+    }
+
+    .radial-timer svg {
+      transform: rotate(-90deg);
+      width: 66px;
+      height: 66px;
+    }
+
+    .radial-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 5.5;
+    }
+
+    .radial-progress {
+      fill: none;
+      stroke: var(--warn);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 175.93;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.1s linear, stroke 0.25s ease;
+    }
+
+    .radial-text {
+      position: absolute;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .component-title {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 11px;
+    }
+
+    .location-desc {
+      font-size: 18.5px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.78);
+      padding: 12px 15px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .location-desc .kw {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .hidden-state {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 17px;
+      border-left-color: #475569;
+    }
+
+    .debrief-bar {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .debrief-note {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fca5a5;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+      white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    /* FLOATING TOP-RIGHT HUD: SCORE & STREAK */
+    .hud-score-card {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val.streak {
+      color: var(--warn);
+    }
+
+    /* FLOATING BOTTOM-RIGHT CONTROL DOCK */
+    .hud-controls-dock {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 32px);
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    select.hud-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dock-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      background: #475569;
+      transform: translateY(-1px);
+    }
+
+    .dock-btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .dock-btn.warn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .dock-btn.danger {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .dock-btn.danger:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .dock-btn.active {
+      background: var(--warn);
+      color: #0f172a;
+    }
+
+    /* 10 TARGET CIRCLES */
+    .target-circle {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(2, 132, 199, 0.3);
+      border: 3px solid #0284c7;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      z-index: 15;
+      transition: transform 0.15s ease, background-color 0.2s;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .target-circle:hover, .target-circle:active {
+      transform: translate(-50%, -50%) scale(1.26);
+      background: rgba(56, 189, 248, 0.6);
+    }
+
+    .target-circle.correct {
+      background: rgba(34, 197, 94, 0.78) !important;
+      border-color: #15803d !important;
+      transform: translate(-50%, -50%) scale(1.35);
+      animation: pulse 0.8s infinite;
+    }
+
+    .target-circle.wrong {
+      background: rgba(239, 68, 68, 0.78) !important;
+      border-color: #b91c1c !important;
+    }
+
+    .target-circle.dimmed {
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    /* END-OF-ROUND FAA PART-147 REPORT CARD MODAL */
+    #summary-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .summary-card {
+      width: min(540px, 100%);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.28s ease-out;
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .kpi-value.good { color: var(--success); }
+    .kpi-value.warn { color: var(--warn); }
+
+    .ata-breakdown-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .ata-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+      padding-right: 4px;
+    }
+
+    .ata-row {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .ata-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ata-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: #0f172a;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .ata-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* CALIBRATION MARKERS */
+    .editor-dot {
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(2, 132, 199, 0.95);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      z-index: 20;
+    }
+
+    #editor-drawer {
+      display: none;
+      position: absolute;
+      bottom: 64px;
+      right: 16px;
+      width: min(460px, calc(100vw - 32px));
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      padding: 12px;
+      z-index: 45;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    #editor-drawer select {
+      width: 100%;
+      margin: 6px 0;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    #editor-output {
+      width: 100%;
+      height: 64px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px;
+      font-family: monospace;
+      font-size: 11px;
+      user-select: text;
+      -webkit-user-select: text;
+      margin-bottom: 6px;
+    }
+
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1.18); }
+      50% { transform: translate(-50%, -50%) scale(1.44); }
+      100% { transform: translate(-50%, -50%) scale(1.18); }
+    }
+
+    @keyframes timerBeepPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.16); filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.85)); }
+      100% { transform: scale(1); }
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 920px) {
+      .landing-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      #index-screen {
+        padding: 16px;
+      }
+      .faculty-header-info {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .target-circle {
+        width: 22px;
+        height: 22px;
+        border-width: 2px;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
+      .editor-dot {
+        width: 15px;
+        height: 15px;
+        font-size: 7px;
+      }
+      .hud-question-card {
+        top: 8px;
+        left: 8px;
+        width: calc(100vw - 16px);
+        padding: 12px 14px;
+      }
+      .component-title { font-size: 19px; }
+      .location-desc { font-size: 14px; padding: 8px 10px; }
+      .radial-timer { width: 52px; height: 52px; }
+      .radial-timer svg { width: 52px; height: 52px; }
+      .radial-text { font-size: 13px; }
+      .hud-score-card {
+        top: auto;
+        bottom: 58px;
+        left: 8px;
+        right: auto;
+        padding: 6px 10px;
+        gap: 10px;
+      }
+      .hud-controls-dock {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       INDEX SCREEN (games/index.html)
+       ========================================================= -->
+  <section id="index-screen">
+    <!-- Top Bar: Back to Main Portal + Institutional Header -->
+    <header class="index-topbar">
+      <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/index.html" class="portal-back-link">
+        ← Back to StudentsWorkSpace Portal
+      </a>
+      <div class="faculty-header-info">
+        <div class="uni-name">Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi</div>
+        <div class="inst-name">Instructor Alper Burak Erginer</div>
+      </div>
+    </header>
+
+    <!-- Center: Mission Briefing & Live Preview -->
+    <div class="landing-container">
+      <div>
+        <div class="landing-badge-row">
+          <span class="landing-tag">FAA Part-147 / ATA-100</span>
+          <span class="landing-tag warn">70 Aircraft Systems & Structures</span>
+        </div>
+
+        <h1 class="landing-title">
+          How Well Do You Really Know the <span>Boeing 737-800</span>?
+        </h1>
+
+        <p class="landing-subtitle">
+          Test your aircraft structural literacy and spatial memory under real maintenance pressure. Read the technical location clue in <strong>5 seconds</strong>, then pinpoint the exact component on the cutaway before the clock runs out.
+        </p>
+
+        <div class="briefing-steps">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <div class="step-info">
+              <h3>Read & Locate (5 Seconds)</h3>
+              <p>Study the component name, ATA chapter, and <em>Simplified English</em> location clue before the prompt disappears.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <div class="step-info">
+              <h3>Select the Exact Target (5 Seconds)</h3>
+              <p>10 target circles appear across the fuselage, wings, empennage, and engines. Tap the single matching component.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <div class="step-info">
+              <h3>Beat the Clock & Review ATA Breakdown</h3>
+              <p>Score up to 200 pts per item with speed bonuses and streaks, then analyze your accuracy across ATA chapters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-bar">
+          <select id="landing-system-filter" class="landing-select" title="Select ATA System">
+            <option value="ALL">All Systems (70 Items)</option>
+            <option value="FLIGHT_CONTROLS">ATA 27 — Flight Controls (18)</option>
+            <option value="STRUCTURES_DOORS">ATA 52/53/55/57 — Structures & Doors (19)</option>
+            <option value="POWERPLANT_FUEL">ATA 28/49/71 — Engines, APU & Fuel (15)</option>
+            <option value="LANDING_GEAR">ATA 32 — Landing Gear (6)</option>
+            <option value="CABIN_AVIONICS">ATA 25/31/33/34 — Cabin & Avionics (12)</option>
+          </select>
+
+          <select id="landing-round-size" class="landing-select" title="Select Round Length">
+            <option value="10">10 Questions</option>
+            <option value="20">20 Questions</option>
+            <option value="40">40 Questions</option>
+            <option value="70">Full 70-Item Exam</option>
+          </select>
+
+          <button type="button" class="launch-btn" id="start-challenge-btn">
+            LAUNCH CHALLENGE →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Gameplay Screen Preview -->
+      <div class="preview-showcase">
+        <div class="preview-topbar">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span>LIVE TRAINER PREVIEW — B737-800 CUTAWAY</span>
+        </div>
+
+        <div class="preview-screen">
+          <img src="737_800.png" alt="Boeing 737-800 Cutaway Gameplay Preview" />
+          <div class="mock-hud">
+            <div class="mock-hud-tag">ATA 71 — POWER PLANT • 3.8s</div>
+            <div class="mock-hud-title">CFM56-7 turbofan engine</div>
+            <div class="mock-hud-desc">Suspended beneath the port wing forward leading edge on a structural pylon.</div>
+          </div>
+          <div class="mock-circle" style="left: 11.4%; top: 94%;"></div>
+          <div class="mock-circle hit" style="left: 42.5%; top: 80.5%;"></div>
+          <div class="mock-circle" style="left: 61.8%; top: 79.5%;"></div>
+          <div class="mock-circle" style="left: 82.2%; top: 9.5%;"></div>
+          <div class="mock-circle" style="left: 33.8%; top: 27.8%;"></div>
+        </div>
+
+        <div class="preview-caption">
+          <span><strong>5s</strong> Read + <strong>5s</strong> Target Selection</span>
+          <span style="color:#38bdf8; font-weight:700;">FAA Part-147 Standard</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Institutional Footer -->
+    <footer class="index-footer">
+      <div><strong>Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi</strong> — Aviation Maintenance & Avionics Training</div>
+      <div>Prepared by <strong>Instructor Alper Burak Erginer</strong></div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       MAIN INTERACTIVE TRAINER VIEWPORT
+       ========================================================= -->
+  <main id="viewport">
+    <div id="camera-rig">
+      <img id="aircraft-img" alt="Boeing 737-800 Technical Cutaway" />
+      <svg id="vector-layer"></svg>
+      <div id="markers-layer"></div>
+    </div>
+
+    <!-- ENLARGED TOP-LEFT FLOATING HUD: QUESTION & RADIAL TIMER -->
+    <section class="hud-question-card" id="question-hud">
+      <div class="hud-header">
+        <div class="hud-meta">
+          <div class="badges-row">
+            <span class="ata-pill" id="ata-label">ATA 53 — FUSELAGE</span>
+            <span class="phase-pill" id="phase-label">STANDBY</span>
+          </div>
+        </div>
+        <div class="radial-timer" id="radial-timer-box" title="Remaining Time">
+          <svg viewBox="0 0 66 66">
+            <circle class="radial-bg" cx="33" cy="33" r="28"></circle>
+            <circle class="radial-progress" id="radial-ring" cx="33" cy="33" r="28"></circle>
+          </svg>
+          <span class="radial-text" id="timer-text">5.0s</span>
+        </div>
+      </div>
+
+      <h1 class="component-title" id="question-text">Ready for Briefing</h1>
+      <div class="location-desc" id="location-text">
+        Click "Launch Challenge" on the index screen to begin.
+      </div>
+
+      <!-- PAUSED FEEDBACK BAR -->
+      <div class="debrief-bar" id="debrief-bar">
+        <span class="debrief-note" id="debrief-note">Review the highlighted green target before continuing.</span>
+        <button type="button" class="next-btn" id="next-question-btn">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- TOP-RIGHT FLOATING SCORE & STREAK HUD -->
+    <aside class="hud-score-card">
+      <div class="stat-box">
+        <span class="stat-label">Score</span>
+        <span class="stat-val" id="score">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Progress</span>
+        <span class="stat-val"><span id="q-index">1</span>/<span id="q-total">10</span></span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Streak</span>
+        <span class="stat-val streak" id="streak">0🔥</span>
+      </div>
+    </aside>
+
+    <!-- CLEAN BOTTOM-RIGHT FLOATING CONTROL DOCK WITH EXIT BUTTON -->
+    <nav class="hud-controls-dock">
+      <select id="system-filter" class="hud-select" title="Filter by ATA System">
+        <option value="ALL">All Systems (70)</option>
+        <option value="FLIGHT_CONTROLS">ATA 27 — Flight Controls (18)</option>
+        <option value="STRUCTURES_DOORS">ATA 52/53/55/57 — Structures & Doors (19)</option>
+        <option value="POWERPLANT_FUEL">ATA 28/49/71 — Engines, APU & Fuel (15)</option>
+        <option value="LANDING_GEAR">ATA 32 — Landing Gear (6)</option>
+        <option value="CABIN_AVIONICS">ATA 25/31/33/34 — Cabin & Avionics (12)</option>
+      </select>
+      <select id="round-size-select" class="hud-select" title="Questions per Round">
+        <option value="10">10 Qs</option>
+        <option value="20">20 Qs</option>
+        <option value="40">40 Qs</option>
+        <option value="70">70 Qs</option>
+      </select>
+      <button id="restart-btn" class="dock-btn primary" type="button">↻ New Round</button>
+      <button id="sound-toggle-btn" class="dock-btn" type="button" title="Toggle Audio Feedback">🔊 Sound</button>
+      <button id="editor-toggle-btn" class="dock-btn" type="button">🎯 Calibrate</button>
+      <button id="exit-game-btn" class="dock-btn danger" type="button" title="Exit Game and Return to Index Screen">✕ Exit Game</button>
+    </nav>
+
+    <!-- END-OF-ROUND FAA PART-147 REPORT CARD -->
+    <div id="summary-modal">
+      <div class="summary-card">
+        <div class="summary-header">
+          <h2>FAA Part-147 Assessment Report</h2>
+          <span class="ata-pill">B737-800</span>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Total Score</div>
+            <div class="kpi-value" id="sum-score">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Accuracy</div>
+            <div class="kpi-value good" id="sum-accuracy">0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Best Streak</div>
+            <div class="kpi-value warn" id="sum-streak">0</div>
+          </div>
+        </div>
+
+        <div class="ata-breakdown-title">Performance Breakdown by ATA System</div>
+        <div class="ata-list" id="ata-breakdown-list"></div>
+
+        <div class="summary-actions">
+          <button type="button" class="dock-btn danger" id="modal-exit-btn">
+            ✕ Exit Game
+          </button>
+          <button type="button" class="dock-btn warn" id="retry-missed-btn" style="display:none;">
+            ↻ Practice Missed Items (<span id="missed-count">0</span>)
+          </button>
+          <button type="button" class="dock-btn primary" id="modal-new-round-btn">
+            Start New Round
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALIBRATION DRAWER -->
+    <div id="editor-drawer">
+      <div style="font-size:12px; font-weight:700; color:#38bdf8;">Precision Alignment Mode</div>
+      <select id="part-selector"></select>
+      <textarea id="editor-output" readonly></textarea>
+      <button id="copy-json-btn" class="dock-btn primary" type="button" style="width:100%; justify-content:center;">Copy Updated Dataset</button>
+    </div>
+  </main>
+
+  <script>
+    const CATEGORY_LABELS = {
+      FLIGHT_CONTROLS: "ATA 27 — Flight Controls",
+      STRUCTURES_DOORS: "ATA 52/53/55/57 — Structures & Doors",
+      POWERPLANT_FUEL: "ATA 28/49/71 — Engines, APU & Fuel",
+      LANDING_GEAR: "ATA 32 — Landing Gear",
+      CABIN_AVIONICS: "ATA 25/31/33/34 — Cabin & Avionics"
+    };
+
+    // 70 VERIFIED, NON-OVERLAPPING FOREGROUND COMPONENTS CALIBRATED TO ACTUAL CUTAWAY BODIES ON 737_800.png
+    const partsDatabase = [
+      // === NOSE & FLIGHT DECK (13 ITEMS) ===
+      { id: 1, num: "1", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Radome with lightning conductor strips", location: "Mounted at the extreme forward end of the fuselage, forward of the weather radar scanner and pressure bulkhead.", x: 2.6, y: 89.2 },
+      { id: 2, num: "2", category: "CABIN_AVIONICS", ata: "ATA 34 — NAVIGATION", name: "Weather radar scanner", location: "Installed inside the nose radome, forward of the front pressure bulkhead on the aircraft centerline.", x: 3.8, y: 86.8 },
+      { id: 6, num: "6", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Rudder pedals", location: "Located on the flight deck floor below the instrument panel in front of each pilot station.", x: 6.2, y: 87.2 },
+      { id: 7, num: "7", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Control yoke", location: "Mounted on the control column in front of the pilot's seat in the flight deck.", x: 6.8, y: 86.0 },
+      { id: 8, num: "8", category: "CABIN_AVIONICS", ata: "ATA 31 — INDICATING/RECORDING", name: "Instrument panel, EFIS displays", location: "Located in the flight deck in front of the Captain's and First Officer's seats, below the windshield panels.", x: 7.4, y: 84.2 },
+      { id: 11, num: "11", category: "STRUCTURES_DOORS", ata: "ATA 56 — WINDOWS", name: "Windscreen panels", location: "Fitted into the forward flight deck frame ahead of the instrument panel shroud.", x: 6.4, y: 80.4 },
+      { id: 12, num: "12", category: "STRUCTURES_DOORS", ata: "ATA 56 — WINDOWS", name: "Cockpit eyebrow windows", location: "Installed in the upper forward flight deck structure above the main windshield panels.", x: 7.2, y: 80.2 },
+      { id: 13, num: "13", category: "CABIN_AVIONICS", ata: "ATA 31 — INDICATING/RECORDING", name: "Overhead systems control panel", location: "Installed in the flight deck ceiling above and between the Captain's and First Officer's stations.", x: 8.2, y: 81.0 },
+      { id: 15, num: "15", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Captain's seat", location: "Mounted on seat tracks on the left-hand side of the flight deck, aft of the control yoke.", x: 9.2, y: 85.8 },
+      { id: 17, num: "17", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Nose undercarriage wheel bay", location: "Located in the lower forward fuselage structure directly beneath the flight deck floor.", x: 9.8, y: 89.2 },
+      { id: 18, num: "18", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Nosewheel doors", location: "Hinged to the lower forward fuselage skin on either side of the nose undercarriage wheel bay.", x: 9.8, y: 92.2 },
+      { id: 19, num: "19", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Twin nosewheels, forward retracting", location: "Attached to the lower end of the nose landing gear strut, extending below the forward fuselage.", x: 11.4, y: 94.0 },
+      { id: 24, num: "24", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Cockpit bulkhead", location: "Separates the flight deck from the forward passenger entry lobby and galley area.", x: 10.6, y: 84.8 },
+
+      // === FORWARD & MID FUSELAGE (20 ITEMS) ===
+      { id: 27, num: "27", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Cockpit door", location: "Hinged within the cockpit bulkhead between the flight deck and the forward entry lobby.", x: 10.5, y: 82.8 },
+      { id: 29, num: "29", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Forward galley units", location: "Installed in the forward entry lobby area aft of the flight deck bulkhead.", x: 12.5, y: 80.5 },
+      { id: 33, num: "33", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Forward entry door (LH)", location: "Fitted on the forward port fuselage side immediately aft of the flight deck bulkhead.", x: 14.3, y: 81.8 },
+      { id: 34, num: "34", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Door-mounted escape chute/slide", location: "Installed on the lower inside face of the forward passenger entry door for emergency evacuation.", x: 15.1, y: 84.8 },
+      { id: 35, num: "35", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Airstairs", location: "Stowed beneath the forward entry lobby floor and deployed downwards below the forward left passenger door.", x: 18.2, y: 92.5 },
+      { id: 36, num: "36", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Folding handrail (airstairs)", location: "Attached along the upper side of the deployable airstairs structure.", x: 18.6, y: 89.5 },
+      { id: 37, num: "37", category: "CABIN_AVIONICS", ata: "ATA 34 — NAVIGATION", name: "Underfloor avionics equipment bay", location: "Located beneath the forward cabin floor aft of the nosewheel bay, housing electronic racks.", x: 17.8, y: 79.5 },
+      { id: 38, num: "38", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Fuselage lower lobe frame and stringer structure", location: "Forms the semi-monocoque lower fuselage structure below the main cabin floor.", x: 23.5, y: 71.0 },
+      { id: 41, num: "41", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Forward underfloor freight hold door", location: "Located on the lower fuselage side below the forward passenger cabin floor, forward of the wing root.", x: 20.6, y: 66.2 },
+      { id: 42, num: "42", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Cabin wall trim panelling", location: "Fitted along the inner fuselage frames around the passenger cabin windows.", x: 22.2, y: 62.5 },
+      { id: 43, num: "43", category: "POWERPLANT_FUEL", ata: "ATA 21 — AIR CONDITIONING", name: "Overhead conditioned-air distribution ducting", location: "Routed longitudinally along the upper cabin crown above the ceiling panels.", x: 25.8, y: 57.5 },
+      { id: 46, num: "46", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Six-abreast passenger seating", location: "Attached to continuous seat rails on the main cabin floor on either side of the center aisle.", x: 28.2, y: 60.5 },
+      { id: 47, num: "47", category: "STRUCTURES_DOORS", ata: "ATA 56 — WINDOWS", name: "Cabin window panels", location: "Installed sequentially along both sides of the fuselage sidewall between structural frames.", x: 31.2, y: 61.5 },
+      { id: 77, num: "77", category: "CABIN_AVIONICS", ata: "ATA 33 — LIGHTS", name: "Anti-collision beacon light", location: "Mounted along the upper fuselage centerline forward of the wing center section.", x: 38.2, y: 46.8 },
+      { id: 78, num: "78", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Overwing emergency exits (two per side)", location: "Fitted into the mid-cabin fuselage sidewall directly above the wing center section.", x: 43.2, y: 55.8 },
+      { id: 79, num: "79", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Fuselage centre section frame and stringer structure", location: "Reinforces the mid-fuselage section above the wing center box.", x: 40.2, y: 49.0 },
+      { id: 83, num: "83", category: "POWERPLANT_FUEL", ata: "ATA 28 — FUEL", name: "Centre section integral fuel tank", location: "Located within the wing center box structure beneath the mid-cabin floor between the two wing roots.", x: 41.2, y: 56.2 },
+      { id: 92, num: "92", category: "CABIN_AVIONICS", ata: "ATA 34 — NAVIGATION", name: "ADF antenna", location: "Mounted externally along the upper fuselage crown aft of the wing center section.", x: 49.5, y: 39.2 },
+      { id: 94, num: "94", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Overhead baggage lockers", location: "Attached to the upper cabin structure above the passenger seating rows along both sides of the ceiling.", x: 55.5, y: 38.2 },
+      { id: 97, num: "97", category: "CABIN_AVIONICS", ata: "ATA 31 — INDICATING/RECORDING", name: "Flight data recorder (FDR)", location: "Installed in the upper aft fuselage section forward of the rear pressure bulkhead.", x: 62.8, y: 33.8 },
+
+      // === AFT FUSELAGE & EMPENNAGE (11 ITEMS) ===
+      { id: 102, num: "102", category: "STRUCTURES_DOORS", ata: "ATA 55 — STABILIZERS", name: "Starboard trimming tailplane", location: "Mounted on the right-hand side of the empennage, forward of the starboard elevator.", x: 73.8, y: 12.2 },
+      { id: 103, num: "103", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Starboard elevator", location: "Hinged to the trailing edge of the starboard horizontal stabilizer.", x: 75.5, y: 9.8 },
+      { id: 104, num: "104", category: "STRUCTURES_DOORS", ata: "ATA 55 — STABILIZERS", name: "Two-spar fin torsion box", location: "Forms the primary vertical structural box of the vertical stabilizer.", x: 78.8, y: 4.5 },
+      { id: 107, num: "107", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Rudder", location: "Hinged to the rear spar of the vertical stabilizer at the empennage to control yaw.", x: 82.2, y: 9.5 },
+      { id: 111, num: "111", category: "POWERPLANT_FUEL", ata: "ATA 49 — AIRBORNE AUXILIARY POWER", name: "APU exhaust", location: "Located at the extreme aft end of the tailcone, aft of the auxiliary power unit compartment.", x: 83.2, y: 24.5 },
+      { id: 113, num: "113", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port elevator", location: "Hinged along the trailing edge of the left-hand horizontal stabilizer to provide pitch control.", x: 91.2, y: 25.0 },
+      { id: 115, num: "115", category: "STRUCTURES_DOORS", ata: "ATA 55 — STABILIZERS", name: "Port trimming tailplane", location: "Extends outward from the left-hand side of the empennage forward of the port elevator.", x: 86.2, y: 29.8 },
+      { id: 121, num: "121", category: "POWERPLANT_FUEL", ata: "ATA 49 — AIRBORNE AUXILIARY POWER", name: "Auxiliary power unit (APU)", location: "Installed inside the fireproof tailcone compartment, aft of the rear pressure bulkhead.", x: 77.6, y: 31.8 },
+      { id: 122, num: "122", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Shock absorbing tailskid", location: "Mounted on the lower aft fuselage centerline to protect the tailcone during high-pitch rotation.", x: 77.2, y: 37.8 },
+      { id: 123, num: "123", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Rear pressure bulkhead", location: "Fitted across the aft fuselage frame to seal the pressurized cabin from the unpressurized tailcone.", x: 74.8, y: 31.0 },
+      { id: 130, num: "130", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Aft fuselage frame and stringer structure", location: "Supports the tapering rear cabin section forward of the rear pressure bulkhead.", x: 60.2, y: 46.5 },
+
+      // === STARBOARD WING (8 ITEMS) ===
+      { id: 53, num: "53", category: "POWERPLANT_FUEL", ata: "ATA 54 — NACELLES/PYLONS", name: "Starboard engine nacelle", location: "Suspended beneath the right-hand wing forward leading edge, outboard of the forward fuselage.", x: 26.8, y: 56.5 },
+      { id: 57, num: "57", category: "POWERPLANT_FUEL", ata: "ATA 28 — FUEL", name: "Starboard wing integral fuel tank", location: "Located between the front and rear spars within the right-hand wing structure.", x: 32.2, y: 40.5 },
+      { id: 60, num: "60", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Starboard leading edge slat segments, extended", location: "Mounted along the outer leading edge of the starboard wing, outboard of the right engine pylon.", x: 29.0, y: 36.5 },
+      { id: 64, num: "64", category: "CABIN_AVIONICS", ata: "ATA 33 — LIGHTS", name: "Starboard navigation and strobe lights", location: "Installed at the outer wingtip fairing of the starboard (right-hand) wing.", x: 27.6, y: 19.5 },
+      { id: 66, num: "66", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Starboard aileron", location: "Hinged to the outboard trailing edge of the starboard wing, inboard of the wingtip fairing.", x: 33.8, y: 27.8 },
+      { id: 69, num: "69", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Outboard double-slotted flap segment (starboard)", location: "Mounted on the trailing edge of the starboard wing between the inboard flap and starboard aileron.", x: 38.2, y: 32.0 },
+      { id: 71, num: "71", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Outboard (flight) spoilers (starboard)", location: "Mounted on the upper rear surface of the starboard wing, forward of the outboard trailing edge flaps.", x: 39.2, y: 41.2 },
+      { id: 74, num: "74", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Inboard flap segment (starboard)", location: "Located along the inboard trailing edge of the starboard wing next to the fuselage root.", x: 41.8, y: 44.2 },
+
+      // === PORT WING, MAIN GEAR & POWERPLANT (18 ITEMS) ===
+      { id: 134, num: "134", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port inboard double-slotted flap segment", location: "Mounted along the inboard trailing edge of the port wing adjacent to the wing root fillet.", x: 53.8, y: 56.5 },
+      { id: 136, num: "136", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port inboard (ground) spoiler", location: "Installed on the upper aft surface of the port wing forward of the inboard flap.", x: 52.5, y: 61.5 },
+      { id: 141, num: "141", category: "STRUCTURES_DOORS", ata: "ATA 57 — WINGS", name: "Flap track fairings (port wing)", location: "Streamlined pods attached beneath the port wing trailing edge to house the flap carriage mechanisms.", x: 60.5, y: 60.2 },
+      { id: 142, num: "142", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port outboard (flight) spoiler panels", location: "Mounted on the upper surface of the port wing forward of the outboard trailing edge flaps.", x: 61.5, y: 64.5 },
+      { id: 143, num: "143", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Outboard double-slotted flap segment (port)", location: "Mounted along the trailing edge of the port wing between the inboard flap and the port aileron.", x: 64.5, y: 65.5 },
+      { id: 146, num: "146", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port aileron", location: "Hinged to the outboard trailing edge of the left-hand wing, inboard of the wingtip fairing.", x: 75.5, y: 74.5 },
+      { id: 148, num: "148", category: "CABIN_AVIONICS", ata: "ATA 23 — COMMUNICATIONS", name: "Static dischargers (port wing)", location: "Attached along the trailing edge of the port wingtip to dissipate static electricity in flight.", x: 77.8, y: 72.5 },
+      { id: 150, num: "150", category: "STRUCTURES_DOORS", ata: "ATA 57 — WINGS", name: "Wing tip fairing (port)", location: "Attached to the extreme outboard end of the port wing structure.", x: 79.8, y: 75.8 },
+      { id: 152, num: "152", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port leading edge slat segments, extended", location: "Mounted along the outer leading edge of the port wing, outboard of the engine pylon.", x: 61.8, y: 79.5 },
+      { id: 157, num: "157", category: "POWERPLANT_FUEL", ata: "ATA 28 — FUEL", name: "Port wing integral fuel tank", location: "Enclosed between the front and rear spars within the left-hand wing torsion box structure.", x: 61.5, y: 73.0 },
+      { id: 160, num: "160", category: "STRUCTURES_DOORS", ata: "ATA 57 — WINGS", name: "Two-spar wing torsion box structure", location: "Forms the main load-carrying structural core of the port wing between front and rear spars.", x: 57.5, y: 68.2 },
+      { id: 162, num: "162", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Port twin mainwheels", location: "Mounted on the port main landing gear axle, retracting inboard into the center fuselage wheel bay.", x: 51.8, y: 67.2 },
+      { id: 163, num: "163", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Main undercarriage leg strut (port)", location: "Attached to the wing rear spar trunnion, supporting the port main landing gear wheels.", x: 49.5, y: 63.0 },
+      { id: 171, num: "171", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Inboard Krueger flap, extended", location: "Hinged to the lower inboard leading edge of the port wing between the fuselage and the engine pylon.", x: 40.5, y: 72.5 },
+      { id: 173, num: "173", category: "POWERPLANT_FUEL", ata: "ATA 54 — NACELLES/PYLONS", name: "Nacelle pylon structure (port)", location: "Connects the CFM56-7 turbofan engine assembly to the forward port wing structure.", x: 45.2, y: 73.2 },
+      { id: 174, num: "174", category: "POWERPLANT_FUEL", ata: "ATA 30 — ICE AND RAIN PROTECTION", name: "Intake de-icing air duct", location: "Routed forward to the engine intake cowl lip to prevent ice formation.", x: 39.2, y: 75.5 },
+      { id: 176, num: "176", category: "POWERPLANT_FUEL", ata: "ATA 71 — POWER PLANT", name: "CFM56-7 turbofan engine with FADEC control", location: "Suspended beneath the port wing forward leading edge on a structural pylon.", x: 42.5, y: 80.5 },
+      { id: 179, num: "179", category: "POWERPLANT_FUEL", ata: "ATA 78 — EXHAUST", name: "Thrust reverser cascades (port engine)", location: "Installed around the aft fan duct section of the CFM56-7 engine nacelle to deflect fan air forward.", x: 46.5, y: 77.2 }
+    ];
+
+    // DOM Elements
+    const indexScreen = document.getElementById("index-screen");
+    const landingSystemFilter = document.getElementById("landing-system-filter");
+    const landingRoundSize = document.getElementById("landing-round-size");
+    const startChallengeBtn = document.getElementById("start-challenge-btn");
+    const exitGameBtn = document.getElementById("exit-game-btn");
+    const modalExitBtn = document.getElementById("modal-exit-btn");
+
+    const viewport = document.getElementById("viewport");
+    const cameraRig = document.getElementById("camera-rig");
+    const aircraftImg = document.getElementById("aircraft-img");
+    const markersLayer = document.getElementById("markers-layer");
+    const vectorLayer = document.getElementById("vector-layer");
+    const questionHud = document.getElementById("question-hud");
+    const radialTimerBox = document.getElementById("radial-timer-box");
+    const radialRing = document.getElementById("radial-ring");
+    const timerText = document.getElementById("timer-text");
+    const questionText = document.getElementById("question-text");
+    const locationText = document.getElementById("location-text");
+    const phaseLabel = document.getElementById("phase-label");
+    const ataLabel = document.getElementById("ata-label");
+    const debriefBar = document.getElementById("debrief-bar");
+    const debriefNote = document.getElementById("debrief-note");
+    const nextQuestionBtn = document.getElementById("next-question-btn");
+    const scoreEl = document.getElementById("score");
+    const streakEl = document.getElementById("streak");
+    const qIndexEl = document.getElementById("q-index");
+    const qTotalEl = document.getElementById("q-total");
+    const systemFilter = document.getElementById("system-filter");
+    const roundSizeSelect = document.getElementById("round-size-select");
+    const restartBtn = document.getElementById("restart-btn");
+    const soundToggleBtn = document.getElementById("sound-toggle-btn");
+    const editorToggleBtn = document.getElementById("editor-toggle-btn");
+    const editorDrawer = document.getElementById("editor-drawer");
+    const editorOutput = document.getElementById("editor-output");
+    const partSelector = document.getElementById("part-selector");
+    const copyJsonBtn = document.getElementById("copy-json-btn");
+
+    // Summary Modal Elements
+    const summaryModal = document.getElementById("summary-modal");
+    const sumScoreEl = document.getElementById("sum-score");
+    const sumAccuracyEl = document.getElementById("sum-accuracy");
+    const sumStreakEl = document.getElementById("sum-streak");
+    const ataBreakdownList = document.getElementById("ata-breakdown-list");
+    const retryMissedBtn = document.getElementById("retry-missed-btn");
+    const missedCountEl = document.getElementById("missed-count");
+    const modalNewRoundBtn = document.getElementById("modal-new-round-btn");
+
+    const RING_CIRCUMFERENCE = 175.93;
+    let activePool = [...partsDatabase];
+    let roundQuestions = [];
+    let roundResults = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let timerInterval = null;
+    let autoAdvanceTimeout = null;
+    let gamePhase = "IDLE";
+    let phaseTimeLeft = 0;
+    let lastBeepSecond = null;
+    let isEditorMode = false;
+    let imageLoaded = false;
+    let hasStartedOnce = false;
+    let soundEnabled = true;
+
+    // MINIMALIST WEB AUDIO COCKPIT & COUNTDOWN BEEP TONES
+    let audioCtx = null;
+    function playTone(freq, type = "sine", duration = 0.12, gainVal = 0.08) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playUrgentCountdownBeep(secRemaining) {
+      const pitch = secRemaining === 1 ? 1080 : 880;
+      playTone(pitch, "square", 0.09, 0.07);
+      radialTimerBox.classList.remove("urgent-pulse");
+      void radialTimerBox.offsetWidth;
+      radialTimerBox.classList.add("urgent-pulse");
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+    });
+
+    function highlightKeywords(text) {
+      const patterns = [
+        /\b(forward of|aft of|inboard of|outboard of|beneath|above|below|between|along|inside|within|around|behind|in front of|next to)\b/gi,
+        /\b(Mounted|Installed|Hinged|Attached|Fitted|Located|Suspended|Routed|Enclosed|Linked|Stowed|Connected)\b/g
+      ];
+      let formatted = text;
+      patterns.forEach(rx => {
+        formatted = formatted.replace(rx, '<span class="kw">$1</span>');
+      });
+      return formatted;
+    }
+
+    function updateRadialTimer(timeLeft, totalTime, colorVar) {
+      const ratio = Math.max(0, timeLeft / totalTime);
+      const offset = RING_CIRCUMFERENCE * (1 - ratio);
+      radialRing.style.strokeDashoffset = offset;
+      radialRing.style.stroke = colorVar;
+      timerText.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function getFilteredPool() {
+      const val = systemFilter.value;
+      if (val === "ALL") return [...partsDatabase];
+      const filtered = partsDatabase.filter(p => p.category === val);
+      return filtered.length >= 4 ? filtered : [...partsDatabase];
+    }
+
+    function fitRigToImage() {
+      if (!aircraftImg.naturalWidth || !aircraftImg.naturalHeight) return;
+      const vpW = viewport.clientWidth - 16;
+      const vpH = viewport.clientHeight - 16;
+      const imgRatio = aircraftImg.naturalWidth / aircraftImg.naturalHeight;
+      const vpRatio = vp
