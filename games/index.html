@@ -53,16 +53,13 @@
       justify-content: space-between;
       padding: 20px 28px;
       overflow-y: auto;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     #index-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      display: none !important;
     }
 
-    /* TOP PORTAL & FACULTY HEADER BAR */
     .index-topbar {
       width: min(1180px, 100%);
       margin: 0 auto 18px auto;
@@ -113,7 +110,6 @@
       font-weight: 700;
     }
 
-    /* MAIN INDEX CONTENT GRID */
     .landing-container {
       width: min(1180px, 100%);
       margin: auto;
@@ -251,7 +247,6 @@
       box-shadow: 0 14px 34px rgba(56, 189, 248, 0.6);
     }
 
-    /* RIGHT COLUMN: INTERACTIVE GAMEPLAY PREVIEW CARD */
     .preview-showcase {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -363,7 +358,6 @@
       color: #cbd5e1;
     }
 
-    /* INDEX FOOTER */
     .index-footer {
       width: min(1180px, 100%);
       margin: 18px auto 0 auto;
@@ -401,6 +395,8 @@
       box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
       border-radius: 8px;
       overflow: hidden;
+      width: 90vw;
+      height: 85vh;
     }
 
     #aircraft-img {
@@ -419,7 +415,6 @@
       z-index: 12;
     }
 
-    /* ENLARGED TOP-LEFT HUD: QUESTION & RADIAL TIMER */
     .hud-question-card {
       position: absolute;
       top: 16px;
@@ -469,7 +464,6 @@
       color: var(--warn);
     }
 
-    /* ENLARGED MODERN RADIAL SVG TIMER */
     .radial-timer {
       position: relative;
       width: 66px;
@@ -580,7 +574,6 @@
       filter: brightness(1.1);
     }
 
-    /* FLOATING TOP-RIGHT HUD: SCORE & STREAK */
     .hud-score-card {
       position: absolute;
       top: 16px;
@@ -622,7 +615,6 @@
       color: var(--warn);
     }
 
-    /* FLOATING BOTTOM-RIGHT CONTROL DOCK */
     .hud-controls-dock {
       position: absolute;
       bottom: 16px;
@@ -700,7 +692,6 @@
       color: #0f172a;
     }
 
-    /* 10 TARGET CIRCLES */
     .target-circle {
       position: absolute;
       width: 30px;
@@ -738,7 +729,6 @@
       pointer-events: none;
     }
 
-    /* END-OF-ROUND FAA PART-147 REPORT CARD MODAL */
     #summary-modal {
       display: none;
       position: fixed;
@@ -864,7 +854,6 @@
       flex-wrap: wrap;
     }
 
-    /* CALIBRATION MARKERS */
     .editor-dot {
       position: absolute;
       width: 19px;
@@ -942,7 +931,6 @@
       100% { transform: scale(1); }
     }
 
-    /* RESPONSIVE ADJUSTMENTS */
     @media (max-width: 920px) {
       .landing-container {
         grid-template-columns: 1fr;
@@ -1002,7 +990,6 @@
        INDEX SCREEN (games/index.html)
        ========================================================= -->
   <section id="index-screen">
-    <!-- Top Bar: Back to Main Portal + Institutional Header -->
     <header class="index-topbar">
       <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/index.html" class="portal-back-link">
         ← Back to StudentsWorkSpace Portal
@@ -1013,7 +1000,6 @@
       </div>
     </header>
 
-    <!-- Center: Mission Briefing & Live Preview -->
     <div class="landing-container">
       <div>
         <div class="landing-badge-row">
@@ -1076,7 +1062,6 @@
         </div>
       </div>
 
-      <!-- Right: Live Gameplay Screen Preview -->
       <div class="preview-showcase">
         <div class="preview-topbar">
           <div class="preview-dots">
@@ -1086,7 +1071,7 @@
         </div>
 
         <div class="preview-screen">
-          <img src="737_800.png" alt="Boeing 737-800 Cutaway Gameplay Preview" />
+          <img id="preview-img" src="737_800.png" alt="Boeing 737-800 Cutaway Gameplay Preview" />
           <div class="mock-hud">
             <div class="mock-hud-tag">ATA 71 — POWER PLANT • 3.8s</div>
             <div class="mock-hud-title">CFM56-7 turbofan engine</div>
@@ -1106,7 +1091,6 @@
       </div>
     </div>
 
-    <!-- Bottom Institutional Footer -->
     <footer class="index-footer">
       <div><strong>Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi</strong> — Aviation Maintenance & Avionics Training</div>
       <div>Prepared by <strong>Instructor Alper Burak Erginer</strong></div>
@@ -1123,7 +1107,6 @@
       <div id="markers-layer"></div>
     </div>
 
-    <!-- ENLARGED TOP-LEFT FLOATING HUD: QUESTION & RADIAL TIMER -->
     <section class="hud-question-card" id="question-hud">
       <div class="hud-header">
         <div class="hud-meta">
@@ -1146,14 +1129,12 @@
         Click "Launch Challenge" on the index screen to begin.
       </div>
 
-      <!-- PAUSED FEEDBACK BAR -->
       <div class="debrief-bar" id="debrief-bar">
         <span class="debrief-note" id="debrief-note">Review the highlighted green target before continuing.</span>
         <button type="button" class="next-btn" id="next-question-btn">Next Question →</button>
       </div>
     </section>
 
-    <!-- TOP-RIGHT FLOATING SCORE & STREAK HUD -->
     <aside class="hud-score-card">
       <div class="stat-box">
         <span class="stat-label">Score</span>
@@ -1169,7 +1150,6 @@
       </div>
     </aside>
 
-    <!-- CLEAN BOTTOM-RIGHT FLOATING CONTROL DOCK WITH EXIT BUTTON -->
     <nav class="hud-controls-dock">
       <select id="system-filter" class="hud-select" title="Filter by ATA System">
         <option value="ALL">All Systems (70)</option>
@@ -1191,7 +1171,6 @@
       <button id="exit-game-btn" class="dock-btn danger" type="button" title="Exit Game and Return to Index Screen">✕ Exit Game</button>
     </nav>
 
-    <!-- END-OF-ROUND FAA PART-147 REPORT CARD -->
     <div id="summary-modal">
       <div class="summary-card">
         <div class="summary-header">
@@ -1231,7 +1210,6 @@
       </div>
     </div>
 
-    <!-- CALIBRATION DRAWER -->
     <div id="editor-drawer">
       <div style="font-size:12px; font-weight:700; color:#38bdf8;">Precision Alignment Mode</div>
       <select id="part-selector"></select>
@@ -1251,7 +1229,6 @@
 
     // 70 VERIFIED, NON-OVERLAPPING FOREGROUND COMPONENTS CALIBRATED TO ACTUAL CUTAWAY BODIES ON 737_800.png
     const partsDatabase = [
-      // === NOSE & FLIGHT DECK (13 ITEMS) ===
       { id: 1, num: "1", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Radome with lightning conductor strips", location: "Mounted at the extreme forward end of the fuselage, forward of the weather radar scanner and pressure bulkhead.", x: 2.6, y: 89.2 },
       { id: 2, num: "2", category: "CABIN_AVIONICS", ata: "ATA 34 — NAVIGATION", name: "Weather radar scanner", location: "Installed inside the nose radome, forward of the front pressure bulkhead on the aircraft centerline.", x: 3.8, y: 86.8 },
       { id: 6, num: "6", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Rudder pedals", location: "Located on the flight deck floor below the instrument panel in front of each pilot station.", x: 6.2, y: 87.2 },
@@ -1265,8 +1242,6 @@
       { id: 18, num: "18", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Nosewheel doors", location: "Hinged to the lower forward fuselage skin on either side of the nose undercarriage wheel bay.", x: 9.8, y: 92.2 },
       { id: 19, num: "19", category: "LANDING_GEAR", ata: "ATA 32 — LANDING GEAR", name: "Twin nosewheels, forward retracting", location: "Attached to the lower end of the nose landing gear strut, extending below the forward fuselage.", x: 11.4, y: 94.0 },
       { id: 24, num: "24", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Cockpit bulkhead", location: "Separates the flight deck from the forward passenger entry lobby and galley area.", x: 10.6, y: 84.8 },
-
-      // === FORWARD & MID FUSELAGE (20 ITEMS) ===
       { id: 27, num: "27", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Cockpit door", location: "Hinged within the cockpit bulkhead between the flight deck and the forward entry lobby.", x: 10.5, y: 82.8 },
       { id: 29, num: "29", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Forward galley units", location: "Installed in the forward entry lobby area aft of the flight deck bulkhead.", x: 12.5, y: 80.5 },
       { id: 33, num: "33", category: "STRUCTURES_DOORS", ata: "ATA 52 — DOORS", name: "Forward entry door (LH)", location: "Fitted on the forward port fuselage side immediately aft of the flight deck bulkhead.", x: 14.3, y: 81.8 },
@@ -1287,8 +1262,6 @@
       { id: 92, num: "92", category: "CABIN_AVIONICS", ata: "ATA 34 — NAVIGATION", name: "ADF antenna", location: "Mounted externally along the upper fuselage crown aft of the wing center section.", x: 49.5, y: 39.2 },
       { id: 94, num: "94", category: "CABIN_AVIONICS", ata: "ATA 25 — EQUIPMENT/FURNISHINGS", name: "Overhead baggage lockers", location: "Attached to the upper cabin structure above the passenger seating rows along both sides of the ceiling.", x: 55.5, y: 38.2 },
       { id: 97, num: "97", category: "CABIN_AVIONICS", ata: "ATA 31 — INDICATING/RECORDING", name: "Flight data recorder (FDR)", location: "Installed in the upper aft fuselage section forward of the rear pressure bulkhead.", x: 62.8, y: 33.8 },
-
-      // === AFT FUSELAGE & EMPENNAGE (11 ITEMS) ===
       { id: 102, num: "102", category: "STRUCTURES_DOORS", ata: "ATA 55 — STABILIZERS", name: "Starboard trimming tailplane", location: "Mounted on the right-hand side of the empennage, forward of the starboard elevator.", x: 73.8, y: 12.2 },
       { id: 103, num: "103", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Starboard elevator", location: "Hinged to the trailing edge of the starboard horizontal stabilizer.", x: 75.5, y: 9.8 },
       { id: 104, num: "104", category: "STRUCTURES_DOORS", ata: "ATA 55 — STABILIZERS", name: "Two-spar fin torsion box", location: "Forms the primary vertical structural box of the vertical stabilizer.", x: 78.8, y: 4.5 },
@@ -1300,8 +1273,6 @@
       { id: 122, num: "122", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Shock absorbing tailskid", location: "Mounted on the lower aft fuselage centerline to protect the tailcone during high-pitch rotation.", x: 77.2, y: 37.8 },
       { id: 123, num: "123", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Rear pressure bulkhead", location: "Fitted across the aft fuselage frame to seal the pressurized cabin from the unpressurized tailcone.", x: 74.8, y: 31.0 },
       { id: 130, num: "130", category: "STRUCTURES_DOORS", ata: "ATA 53 — FUSELAGE", name: "Aft fuselage frame and stringer structure", location: "Supports the tapering rear cabin section forward of the rear pressure bulkhead.", x: 60.2, y: 46.5 },
-
-      // === STARBOARD WING (8 ITEMS) ===
       { id: 53, num: "53", category: "POWERPLANT_FUEL", ata: "ATA 54 — NACELLES/PYLONS", name: "Starboard engine nacelle", location: "Suspended beneath the right-hand wing forward leading edge, outboard of the forward fuselage.", x: 26.8, y: 56.5 },
       { id: 57, num: "57", category: "POWERPLANT_FUEL", ata: "ATA 28 — FUEL", name: "Starboard wing integral fuel tank", location: "Located between the front and rear spars within the right-hand wing structure.", x: 32.2, y: 40.5 },
       { id: 60, num: "60", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Starboard leading edge slat segments, extended", location: "Mounted along the outer leading edge of the starboard wing, outboard of the right engine pylon.", x: 29.0, y: 36.5 },
@@ -1310,8 +1281,6 @@
       { id: 69, num: "69", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Outboard double-slotted flap segment (starboard)", location: "Mounted on the trailing edge of the starboard wing between the inboard flap and starboard aileron.", x: 38.2, y: 32.0 },
       { id: 71, num: "71", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Outboard (flight) spoilers (starboard)", location: "Mounted on the upper rear surface of the starboard wing, forward of the outboard trailing edge flaps.", x: 39.2, y: 41.2 },
       { id: 74, num: "74", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Inboard flap segment (starboard)", location: "Located along the inboard trailing edge of the starboard wing next to the fuselage root.", x: 41.8, y: 44.2 },
-
-      // === PORT WING, MAIN GEAR & POWERPLANT (18 ITEMS) ===
       { id: 134, num: "134", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port inboard double-slotted flap segment", location: "Mounted along the inboard trailing edge of the port wing adjacent to the wing root fillet.", x: 53.8, y: 56.5 },
       { id: 136, num: "136", category: "FLIGHT_CONTROLS", ata: "ATA 27 — FLIGHT CONTROLS", name: "Port inboard (ground) spoiler", location: "Installed on the upper aft surface of the port wing forward of the inboard flap.", x: 52.5, y: 61.5 },
       { id: 141, num: "141", category: "STRUCTURES_DOORS", ata: "ATA 57 — WINGS", name: "Flap track fairings (port wing)", location: "Streamlined pods attached beneath the port wing trailing edge to house the flap carriage mechanisms.", x: 60.5, y: 60.2 },
@@ -1343,6 +1312,7 @@
     const viewport = document.getElementById("viewport");
     const cameraRig = document.getElementById("camera-rig");
     const aircraftImg = document.getElementById("aircraft-img");
+    const previewImg = document.getElementById("preview-img");
     const markersLayer = document.getElementById("markers-layer");
     const vectorLayer = document.getElementById("vector-layer");
     const questionHud = document.getElementById("question-hud");
@@ -1370,7 +1340,6 @@
     const partSelector = document.getElementById("part-selector");
     const copyJsonBtn = document.getElementById("copy-json-btn");
 
-    // Summary Modal Elements
     const summaryModal = document.getElementById("summary-modal");
     const sumScoreEl = document.getElementById("sum-score");
     const sumAccuracyEl = document.getElementById("sum-accuracy");
@@ -1394,26 +1363,30 @@
     let phaseTimeLeft = 0;
     let lastBeepSecond = null;
     let isEditorMode = false;
-    let imageLoaded = false;
-    let hasStartedOnce = false;
     let soundEnabled = true;
 
-    // MINIMALIST WEB AUDIO COCKPIT & COUNTDOWN BEEP TONES
+    // SAFE WEB AUDIO COCKPIT & COUNTDOWN BEEP TONES (NEVER BLOCKS GAMEPLAY)
     let audioCtx = null;
     function playTone(freq, type = "sine", duration = 0.12, gainVal = 0.08) {
       if (!soundEnabled) return;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {
+        // Ignore browser audio restrictions so game flow never stops
+      }
     }
 
     function playUrgentCountdownBeep(secRemaining) {
@@ -1461,8 +1434,487 @@
     }
 
     function fitRigToImage() {
-      if (!aircraftImg.naturalWidth || !aircraftImg.naturalHeight) return;
+      const natW = aircraftImg.naturalWidth || 1600;
+      const natH = aircraftImg.naturalHeight || 950;
       const vpW = viewport.clientWidth - 16;
       const vpH = viewport.clientHeight - 16;
-      const imgRatio = aircraftImg.naturalWidth / aircraftImg.naturalHeight;
-      const vpRatio = vp
+      const imgRatio = natW / natH;
+      const vpRatio = vpW / vpH;
+
+      let finalW, finalH;
+      if (imgRatio > vpRatio) {
+        finalW = vpW;
+        finalH = vpW / imgRatio;
+      } else {
+        finalH = vpH;
+        finalW = vpH * imgRatio;
+      }
+
+      cameraRig.style.width = `${finalW}px`;
+      cameraRig.style.height = `${finalH}px`;
+    }
+
+    window.addEventListener("resize", fitRigToImage);
+
+    // SMART CASE-INSENSITIVE IMAGE FALLBACK FOR GITHUB PAGES (LINUX)
+    const imageCandidates = ["737_800.png", "737_800.PNG", "737_800.jpg", "737_800.JPG"];
+    let imgAttemptIndex = 0;
+
+    aircraftImg.onload = () => {
+      fitRigToImage();
+      if (previewImg) previewImg.src = aircraftImg.src;
+    };
+
+    aircraftImg.onerror = () => {
+      imgAttemptIndex++;
+      if (imgAttemptIndex < imageCandidates.length) {
+        aircraftImg.src = imageCandidates[imgAttemptIndex];
+      } else {
+        fitRigToImage();
+        questionText.textContent = "Diagram file (737_800.png) missing in games/ folder";
+        locationText.textContent = "Upload 737_800.png into the same GitHub folder as games/index.html.";
+        phaseLabel.textContent = "IMAGE NOT FOUND";
+      }
+    };
+
+    aircraftImg.src = imageCandidates[0];
+
+    // LAUNCH CHALLENGE FROM INDEX SCREEN (UNCONDITIONAL START)
+    function launchGameFromIndex() {
+      systemFilter.value = landingSystemFilter.value;
+      roundSizeSelect.value = landingRoundSize.value;
+      indexScreen.classList.add("hidden");
+      fitRigToImage();
+      playTone(587.33, "triangle", 0.12, 0.08);
+      startRound();
+    }
+
+    startChallengeBtn.addEventListener("click", launchGameFromIndex);
+
+    // EXIT GAME AND RETURN TO INDEX SCREEN
+    function exitToIndexScreen() {
+      clearInterval(timerInterval);
+      clearTimeout(autoAdvanceTimeout);
+      if (isEditorMode) toggleEditor();
+      summaryModal.style.display = "none";
+      markersLayer.innerHTML = "";
+      vectorLayer.innerHTML = "";
+      debriefBar.style.display = "none";
+      gamePhase = "IDLE";
+      landingSystemFilter.value = systemFilter.value;
+      landingRoundSize.value = roundSizeSelect.value;
+      indexScreen.classList.remove("hidden");
+    }
+
+    exitGameBtn.addEventListener("click", exitToIndexScreen);
+    modalExitBtn.addEventListener("click", exitToIndexScreen);
+
+    systemFilter.addEventListener("change", () => {
+      if (isEditorMode) toggleEditor();
+      startRound();
+    });
+
+    roundSizeSelect.addEventListener("change", () => {
+      if (isEditorMode) toggleEditor();
+      startRound();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      if (isEditorMode) toggleEditor();
+      startRound();
+    });
+
+    modalNewRoundBtn.addEventListener("click", () => {
+      summaryModal.style.display = "none";
+      startRound();
+    });
+
+    retryMissedBtn.addEventListener("click", () => {
+      const missedParts = roundResults.filter(r => !r.isCorrect).map(r => r.part);
+      if (missedParts.length === 0) return;
+      summaryModal.style.display = "none";
+      startRound(missedParts);
+    });
+
+    nextQuestionBtn.addEventListener("click", () => {
+      clearTimeout(autoAdvanceTimeout);
+      currentIndex++;
+      startMemorizePhase();
+    });
+
+    function startRound(customQuestions = null) {
+      clearInterval(timerInterval);
+      clearTimeout(autoAdvanceTimeout);
+      summaryModal.style.display = "none";
+
+      if (customQuestions) {
+        roundQuestions = shuffle(customQuestions);
+      } else {
+        activePool = getFilteredPool();
+        const requestedSize = Number(roundSizeSelect.value);
+        roundQuestions = shuffle(activePool).slice(0, Math.min(requestedSize, activePool.length));
+      }
+
+      roundResults = [];
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      scoreEl.textContent = "0";
+      streakEl.textContent = "0🔥";
+      qTotalEl.textContent = roundQuestions.length;
+      startMemorizePhase();
+    }
+
+    // PHASE 1: SHOW LARGE ENGLISH PROMPT + LOCATION CLUE FOR 5 SECONDS
+    function startMemorizePhase() {
+      clearInterval(timerInterval);
+      clearTimeout(autoAdvanceTimeout);
+      markersLayer.innerHTML = "";
+      vectorLayer.innerHTML = "";
+      debriefBar.style.display = "none";
+      questionHud.style.borderColor = "var(--hud-border)";
+      lastBeepSecond = null;
+
+      if (currentIndex >= roundQuestions.length) {
+        showEndOfRoundReport();
+        return;
+      }
+
+      const target = roundQuestions[currentIndex];
+      qIndexEl.textContent = currentIndex + 1;
+
+      gamePhase = "MEMORIZE";
+      phaseTimeLeft = 5.0;
+      phaseLabel.textContent = "READ & LOCATE";
+      phaseLabel.style.color = "var(--warn)";
+      ataLabel.textContent = target.ata;
+
+      questionText.textContent = target.name;
+      locationText.classList.remove("hidden-state");
+      locationText.innerHTML = highlightKeywords(target.location);
+
+      updateRadialTimer(5.0, 5.0, "var(--warn)");
+
+      timerInterval = setInterval(() => {
+        phaseTimeLeft -= 0.1;
+        updateRadialTimer(phaseTimeLeft, 5.0, "var(--warn)");
+
+        if (phaseTimeLeft <= 0) {
+          clearInterval(timerInterval);
+          playTone(520, "sine", 0.09, 0.06);
+          startSelectionPhase();
+        }
+      }, 100);
+    }
+
+    // PHASE 2: HIDE PROMPT & SPAWN 10 TARGET CIRCLES ON AIRCRAFT (5 SECONDS + LAST-3s BEEP TENSION)
+    function startSelectionPhase() {
+      gamePhase = "SELECT";
+      phaseTimeLeft = 5.0;
+      lastBeepSecond = 4;
+
+      phaseLabel.textContent = "SELECT TARGET (5s)";
+      phaseLabel.style.color = "var(--accent)";
+
+      questionText.textContent = "Tap the matching component circle";
+      locationText.classList.add("hidden-state");
+      locationText.textContent = "Prompt hidden — 10 target circles appeared on the aircraft (1 correct).";
+
+      updateRadialTimer(5.0, 5.0, "var(--accent)");
+      spawnTenCircles();
+
+      timerInterval = setInterval(() => {
+        phaseTimeLeft -= 0.1;
+        const isCritical = phaseTimeLeft <= 3.05;
+        const color = isCritical ? "var(--danger)" : "var(--accent)";
+        updateRadialTimer(phaseTimeLeft, 5.0, color);
+
+        if (isCritical && phaseTimeLeft > 0.05) {
+          const currentSec = Math.ceil(phaseTimeLeft);
+          if (currentSec < lastBeepSecond && currentSec >= 1) {
+            lastBeepSecond = currentSec;
+            playUrgentCountdownBeep(currentSec);
+          }
+        }
+
+        if (phaseTimeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function spawnTenCircles() {
+      markersLayer.innerHTML = "";
+      const target = roundQuestions[currentIndex];
+      const distractors = shuffle(partsDatabase.filter(p => p.id !== target.id)).slice(0, 9);
+      const tenChoices = shuffle([target, ...distractors]);
+
+      tenChoices.forEach(part => {
+        const circle = document.createElement("div");
+        circle.className = "target-circle";
+        circle.style.left = `${part.x}%`;
+        circle.style.top = `${part.y}%`;
+        circle.dataset.partId = part.id;
+
+        circle.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          if (gamePhase !== "SELECT") return;
+          evaluateChoice(part, circle);
+        });
+
+        markersLayer.appendChild(circle);
+      });
+    }
+
+    function drawErrorVector(wrongPart, correctPart) {
+      vectorLayer.innerHTML = `
+        <line x1="${wrongPart.x}%" y1="${wrongPart.y}%" x2="${correctPart.x}%" y2="${correctPart.y}%"
+              stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6,4" />
+      `;
+    }
+
+    function evaluateChoice(selected, clickedEl) {
+      clearInterval(timerInterval);
+      gamePhase = "PAUSED_DEBRIEF";
+
+      const target = roundQuestions[currentIndex];
+      const isCorrect = selected.id === target.id;
+      roundResults.push({ part: target, isCorrect });
+
+      markersLayer.querySelectorAll(".target-circle").forEach(el => {
+        const id = Number(el.dataset.partId);
+        if (id === target.id) {
+          el.classList.add("correct");
+        } else if (el === clickedEl) {
+          el.classList.add("wrong");
+        } else {
+          el.classList.add("dimmed");
+        }
+      });
+
+      questionText.textContent = `${target.name} (#${target.num})`;
+      locationText.classList.remove("hidden-state");
+      locationText.innerHTML = highlightKeywords(target.location);
+
+      if (isCorrect) {
+        playTone(660, "triangle", 0.14, 0.09);
+        setTimeout(() => playTone(880, "triangle", 0.18, 0.09), 90);
+
+        const bonus = Math.round(phaseTimeLeft * 20);
+        const earned = 100 + bonus;
+        score += earned;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+
+        scoreEl.textContent = score;
+        streakEl.textContent = `${streak}🔥`;
+
+        phaseLabel.textContent = `VERIFIED CORRECT (+${earned} PTS)`;
+        phaseLabel.style.color = "var(--success)";
+        questionHud.style.borderColor = "var(--success)";
+
+        autoAdvanceTimeout = setTimeout(() => {
+          currentIndex++;
+          startMemorizePhase();
+        }, 1800);
+      } else {
+        playTone(220, "sawtooth", 0.25, 0.08);
+        streak = 0;
+        streakEl.textContent = "0🔥";
+
+        drawErrorVector(selected, target);
+        phaseLabel.textContent = "INCORRECT LOCATION";
+        phaseLabel.style.color = "var(--danger)";
+        questionHud.style.borderColor = "var(--danger)";
+        timerText.textContent = "PAUSE";
+
+        debriefNote.textContent = `You selected: ${selected.name} (#${selected.num})`;
+        debriefBar.style.display = "flex";
+      }
+    }
+
+    function handleTimeout() {
+      gamePhase = "PAUSED_DEBRIEF";
+      playTone(180, "sawtooth", 0.32, 0.1);
+      streak = 0;
+      streakEl.textContent = "0🔥";
+
+      const target = roundQuestions[currentIndex];
+      roundResults.push({ part: target, isCorrect: false });
+
+      markersLayer.querySelectorAll(".target-circle").forEach(el => {
+        if (Number(el.dataset.partId) === target.id) {
+          el.classList.add("correct");
+        } else {
+          el.classList.add("dimmed");
+        }
+      });
+
+      questionText.textContent = `${target.name} (#${target.num})`;
+      locationText.classList.remove("hidden-state");
+      locationText.innerHTML = highlightKeywords(target.location);
+      phaseLabel.textContent = "TIME EXPIRED";
+      phaseLabel.style.color = "var(--danger)";
+      questionHud.style.borderColor = "var(--danger)";
+      timerText.textContent = "0.0s";
+
+      debriefNote.textContent = "Review the green target location on the diagram.";
+      debriefBar.style.display = "flex";
+    }
+
+    function showEndOfRoundReport() {
+      gamePhase = "IDLE";
+      phaseLabel.textContent = "ASSESSMENT COMPLETE";
+      phaseLabel.style.color = "var(--success)";
+      updateRadialTimer(5, 5, "var(--success)");
+      timerText.textContent = "DONE";
+
+      const total = roundResults.length;
+      const correctCount = roundResults.filter(r => r.isCorrect).length;
+      const missedCount = total - correctCount;
+      const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      sumScoreEl.textContent = `${score} pts`;
+      sumAccuracyEl.textContent = `${accuracyPct}% (${correctCount}/${total})`;
+      sumAccuracyEl.className = `kpi-value ${accuracyPct >= 70 ? "good" : "warn"}`;
+      sumStreakEl.textContent = `${bestStreak}🔥`;
+
+      const breakdown = {};
+      roundResults.forEach(item => {
+        const cat = item.part.category;
+        if (!breakdown[cat]) breakdown[cat] = { correct: 0, total: 0 };
+        breakdown[cat].total++;
+        if (item.isCorrect) breakdown[cat].correct++;
+      });
+
+      ataBreakdownList.innerHTML = "";
+      Object.keys(breakdown).forEach(cat => {
+        const data = breakdown[cat];
+        const pct = Math.round((data.correct / data.total) * 100);
+        const barColor = pct >= 80 ? "#22c55e" : pct >= 50 ? "#f59e0b" : "#ef4444";
+
+        const row = document.createElement("div");
+        row.className = "ata-row";
+        row.innerHTML = `
+          <div class="ata-row-top">
+            <span>${CATEGORY_LABELS[cat] || cat}</span>
+            <span style="color:${barColor}">${data.correct}/${data.total} (${pct}%)</span>
+          </div>
+          <div class="ata-bar-bg">
+            <div class="ata-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+          </div>
+        `;
+        ataBreakdownList.appendChild(row);
+      });
+
+      if (missedCount > 0) {
+        missedCountEl.textContent = missedCount;
+        retryMissedBtn.style.display = "inline-flex";
+      } else {
+        retryMissedBtn.style.display = "none";
+      }
+
+      summaryModal.style.display = "flex";
+      playTone(587.33, "triangle", 0.15, 0.08);
+      setTimeout(() => playTone(880, "triangle", 0.25, 0.09), 120);
+    }
+
+    function populateSelector() {
+      partSelector.innerHTML = "";
+      partsDatabase.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `#${p.num} — ${p.name} (${p.ata})`;
+        partSelector.appendChild(opt);
+      });
+      editorOutput.value = "const partsDatabase = " + JSON.stringify(partsDatabase, null, 2) + ";";
+    }
+
+    function toggleEditor() {
+      isEditorMode = !isEditorMode;
+      editorToggleBtn.classList.toggle("active", isEditorMode);
+      editorDrawer.style.display = isEditorMode ? "block" : "none";
+
+      if (isEditorMode) {
+        clearInterval(timerInterval);
+        clearTimeout(autoAdvanceTimeout);
+        summaryModal.style.display = "none";
+        vectorLayer.innerHTML = "";
+        debriefBar.style.display = "none";
+        gamePhase = "IDLE";
+        phaseLabel.textContent = "CALIBRATION MODE (70 ITEMS)";
+        phaseLabel.style.color = "var(--accent)";
+        ataLabel.textContent = "PRECISION ALIGNMENT";
+        questionText.textContent = "Click drawing or drag blue markers to align";
+        locationText.classList.remove("hidden-state");
+        locationText.textContent = "Blue marker numbers correspond directly to the component bodies on 737_800.png.";
+        renderEditorMarkers();
+      } else {
+        startRound();
+      }
+    }
+
+    editorToggleBtn.addEventListener("click", toggleEditor);
+
+    cameraRig.addEventListener("pointerdown", (e) => {
+      if (!isEditorMode || e.target.classList.contains("editor-dot")) return;
+      const rect = cameraRig.getBoundingClientRect();
+      const x = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
+      const y = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
+
+      const idx = Number(partSelector.value);
+      partsDatabase[idx].x = Math.max(0, Math.min(100, x));
+      partsDatabase[idx].y = Math.max(0, Math.min(100, y));
+
+      renderEditorMarkers();
+      populateSelector();
+      partSelector.value = (idx + 1) % partsDatabase.length;
+    });
+
+    function renderEditorMarkers() {
+      markersLayer.innerHTML = "";
+      partsDatabase.forEach((p, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "editor-dot";
+        dot.style.left = `${p.x}%`;
+        dot.style.top = `${p.y}%`;
+        dot.textContent = p.num;
+
+        dot.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          partSelector.value = idx;
+          const onMove = (ev) => {
+            const rect = cameraRig.getBoundingClientRect();
+            const nx = Math.max(0, Math.min(100, ((ev.clientX - rect.left) / rect.width) * 100));
+            const ny = Math.max(0, Math.min(100, ((ev.clientY - rect.top) / rect.height) * 100));
+            p.x = Number(nx.toFixed(2));
+            p.y = Number(ny.toFixed(2));
+            dot.style.left = `${p.x}%`;
+            dot.style.top = `${p.y}%`;
+          };
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            populateSelector();
+            partSelector.value = idx;
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+
+        markersLayer.appendChild(dot);
+      });
+    }
+
+    copyJsonBtn.addEventListener("click", () => {
+      editorOutput.select();
+      document.execCommand("copy");
+      locationText.textContent = "Updated 70-item dataset copied to clipboard!";
+    });
+
+    populateSelector();
+  </script>
+</body>
+</html>
