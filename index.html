@@ -109,6 +109,19 @@
           <span id="portal-session-text">Oturum Açılmadı</span>
         </div>
 
+        <!-- Üst Çubuk Karne Düğmesi (Sadece giriş yapıldığında görünür) -->
+        <a
+          href="karne.html"
+          id="topbar-karne-btn"
+          hidden
+          style="display: none;"
+          onclick="openKarne(event)"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#003b8e] text-white hover:bg-sky-700 transition-colors"
+        >
+          <i class="ti ti-report-analytics text-sm"></i>
+          <span>Başarı Karnem</span>
+        </a>
+
         <!-- Üst Çubuk Çıkış Düğmesi (Sadece giriş yapıldığında görünür) -->
         <button
           type="button"
@@ -313,10 +326,16 @@
           </div>
         </div>
 
-        <button type="button" onclick="logoutStudent()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-xs font-semibold flex items-center gap-2 transition-colors self-start sm:self-center">
-          <i class="ti ti-logout text-base"></i>
-          <span>Oturumu Kapat</span>
-        </button>
+        <div class="flex items-center gap-2.5 flex-wrap self-start sm:self-center">
+          <a href="karne.html" onclick="openKarne(event)" class="px-4 py-2.5 rounded-xl bg-[#003b8e] hover:bg-sky-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-colors">
+            <i class="ti ti-report-analytics text-base"></i>
+            <span>Başarı Karnemi Gör</span>
+          </a>
+          <button type="button" onclick="logoutStudent()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-xs font-semibold flex items-center gap-2 transition-colors">
+            <i class="ti ti-logout text-base"></i>
+            <span>Oturumu Kapat</span>
+          </button>
+        </div>
       </div>
 
       <!-- Bölüm Kartları Grid (Kısa özetleri ile) -->
@@ -457,6 +476,11 @@
         dashSec.hidden = false;
         dashSec.style.display = "flex";
 
+        const topbarKarneBtn = document.getElementById("topbar-karne-btn");
+        if (topbarKarneBtn) {
+          topbarKarneBtn.hidden = false;
+          topbarKarneBtn.style.display = "inline-flex";
+        }
         if (topbarLogoutBtn) {
           topbarLogoutBtn.hidden = false;
           topbarLogoutBtn.style.display = "inline-flex";
@@ -487,6 +511,11 @@
         dashSec.hidden = true;
         dashSec.style.display = "none";
 
+        const topbarKarneBtn = document.getElementById("topbar-karne-btn");
+        if (topbarKarneBtn) {
+          topbarKarneBtn.hidden = true;
+          topbarKarneBtn.style.display = "none";
+        }
         if (topbarLogoutBtn) {
           topbarLogoutBtn.hidden = true;
           topbarLogoutBtn.style.display = "none";
@@ -545,6 +574,14 @@
       const input = document.getElementById("student-id-input");
       if (input) input.value = "";
       renderPortal();
+    }
+
+    function openKarne(e) {
+      const session = getSession();
+      if (session && session.studentId) {
+        e.preventDefault();
+        window.location.href = "karne.html?studentId=" + encodeURIComponent(session.studentId);
+      }
     }
 
     document.addEventListener("DOMContentLoaded", renderPortal);
