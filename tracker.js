@@ -1,14 +1,39 @@
 /**
- * Aviation English I — Ortak Oturum Doğrulama, Sınav Gönderimi ve İstatistik İzleyici (tracker.js)
- * GET isteği ile Google Apps Script'ten gerçek kayıt onayı alır.
+ * Aviation English I — Otomatik Öğrenci Takip, İlerleme Kayıt ve Yanlış Analizi Modülü
+ * Part 1–4 HTML sayfaları, index.html, karne.html ve googleappscript.txt (action=saveResult) ile tam uyumludur.
  */
-
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
-const SESSION_STORAGE_KEY = "ae1_student_session_v1";
-const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
-
 (function () {
-  function getActiveSession() {
+  "use strict";
+
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycby4ox92bkZEtvttlopOCVbmFAW3WPp3XE3HNc1JpuzLZEU6Qxf3d72NHeLtWAi_fVeO/exec";
+  const SESSION_STORAGE_KEY = "ae1_student_session_v1";
+  const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
+
+  let syncTimeout = null;
+  let lastSavedSignature = "";
+
+  function detectModuleInfo() {
+    const title = document.title || "";
+    const path = decodeURIComponent(window.location.pathname || "");
+    const combined = `${title} ${path}`;
+
+    if (/Part\s*1|Part_1|A[–-]G/i.test(combined)) {
+      return { key: "part1", name: "Part 1 (Modül A–G)" };
+    }
+    if (/Part\s*2|Part_2|H[–-]M/i.test(combined)) {
+      return { key: "part2", name: "Part 2 (Modül H–M)" };
+    }
+    if (/Part\s*3|Part_3|N[–-]S/i.test(combined)) {
+      return { key: "part3", name: "Part 3 (Modül N–S)" };
+    }
+    if (/Part\s*4|Part_4|T[–-]Y/i.test(combined)) {
+      return { key: "part4", name: "Part 4 (Modül T–Y)" };
+    }
+    return { key: "part1", name: "Part 1 (Modül A–G)" };
+  }
+
+  function getStudentSession() {
     try {
       const raw = localStorage.getItem(SESSION_STORAGE_KEY);
       if (!raw) return null;
@@ -19,332 +44,199 @@ const PROGRESS_STORAGE_KEY = "ae1_module_progress_v1";
     }
   }
 
-  const session = getActiveSession();
-  if (!session) {
-    window.location.replace("index.html");
-    return;
-  }
+  function updateSessionIndicator() {
+    const session = getStudentSession();
+    const statusText = document.getElementById("session-status-text");
+    if (!statusText) return;
 
-  function detectModuleKey() {
-    const path = decodeURIComponent(window.location.pathname || "");
-    if (path.includes("Part_1")) return { id: "part1", label: "Part 1 (Modül A–G)" };
-    if (path.includes("Part_2")) return { id: "part2", label: "Part 2 (Modül H–M)" };
-    if (path.includes("Part_3")) return { id: "part3", label: "Part 3 (Modül N–S)" };
-    if (path.includes("Part_4")) return { id: "part4", label: "Part 4 (Modül T–Y)" };
-    return { id: "unknown", label: document.title || "Modül" };
-  }
-
-  const currentMod = detectModuleKey();
-  let lastSyncedSignature = "";
-  const reportedWrongKeys = new Set();
-
-  function enhanceHeaderUI() {
-    const topbarLeft = document.querySelector(".topbar-left");
-    if (topbarLeft && !document.getElementById("btn-back-portal")) {
-      const portalLink = document.createElement("a");
-      portalLink.id = "btn-back-portal";
-      portalLink.className = "btn-portal";
-      portalLink.href = "index.html";
-      portalLink.innerHTML = '<i class="ti ti-home" aria-hidden="true"></i><span>Portal</span>';
-      topbarLeft.insertBefore(portalLink, topbarLeft.firstChild);
-    }
-
-    const statusEl = document.getElementById("session-status-text");
-    if (statusEl) {
-      statusEl.textContent = `${session.studentName} (${session.studentId})`;
-    }
-
-    const indicator = document.getElementById("session-indicator");
-    if (indicator && !document.getElementById("btn-student-logout")) {
-      const logoutBtn = document.createElement("button");
-      logoutBtn.id = "btn-student-logout";
-      logoutBtn.type = "button";
-      logoutBtn.className = "hb-btn hb-btn--secondary text-xs";
-      logoutBtn.style.minHeight = "34px";
-      logoutBtn.style.padding = "0 10px";
-      logoutBtn.innerHTML = '<i class="ti ti-logout" aria-hidden="true"></i><span>Çıkış</span>';
-      logoutBtn.onclick = function () {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-        window.location.href = "index.html";
-      };
-      indicator.parentNode.appendChild(logoutBtn);
+    if (session) {
+      statusText.textContent = `${session.studentName} (${session.studentId}) · Otomatik Kayıt Aktif`;
+    } else {
+      statusText.textContent = "Misafir Modu · Kayıt İçin Portala Giriş Yapın";
     }
   }
 
-  function injectSubmitQuizUI() {
-    const quizPanel = document.getElementById("panel-quiz");
-    if (!quizPanel) return;
+  function collectCurrentMetrics() {
+    const state = typeof appState !== "undefined" ? appState : {};
+    const cardsArr = typeof FLASHCARDS !== "undefined" ? FLASHCARDS : [];
+    const quizArr = typeof QUIZ_QUESTIONS !== "undefined" ? QUIZ_QUESTIONS : [];
+    const tfArr = typeof TF_CARDS !== "undefined" ? TF_CARDS : [];
 
-    if (!document.getElementById("btn-submit-quiz-top")) {
-      const resetBtn = document.getElementById("quiz-reset-btn");
-      if (resetBtn && resetBtn.parentNode) {
-        const submitTopBtn = document.createElement("button");
-        submitTopBtn.id = "btn-submit-quiz-top";
-        submitTopBtn.type = "button";
-        submitTopBtn.className = "hb-btn hb-btn--primary";
-        submitTopBtn.innerHTML = '<i class="ti ti-send" aria-hidden="true"></i><span>Sınavı Bitir ve Kaydet</span>';
-        submitTopBtn.onclick = function () {
-          submitQuizManually();
-        };
-        resetBtn.parentNode.insertBefore(submitTopBtn, resetBtn);
-      }
-    }
+    const masteredCount = Array.isArray(state.masteredIds) ? state.masteredIds.length : 0;
+    const totalCards = cardsArr.length || 7;
+    const cardsStat = `${masteredCount}/${totalCards}`;
 
-    if (!document.getElementById("btn-submit-quiz-bottom")) {
-      const bottomBox = document.createElement("div");
-      bottomBox.className = "doc-card flex flex-col sm:flex-row sm:items-center justify-between gap-4";
-      bottomBox.style.borderLeft = "6px solid var(--positive)";
-      bottomBox.innerHTML = `
-        <div>
-          <div class="font-bold text-base">Değerlendirme Sınavını Tamamla</div>
-          <p class="m-0 text-sm" id="quiz-submit-status-msg" style="color: var(--on-surface-variant);">
-            Yanıtlarınızı tamamladıktan sonra sonuçlarınızı ve yanlış analizini sisteme kaydetmek için gönderin.
-          </p>
-        </div>
-        <button type="button" id="btn-submit-quiz-bottom" class="hb-btn hb-btn--primary shrink-0">
-          <i class="ti ti-circle-check" aria-hidden="true"></i>
-          <span>Sınavı Bitir ve Kaydet</span>
-        </button>
-      `;
-      quizPanel.appendChild(bottomBox);
+    const quizAnswers = state.quizAnswers || {};
+    const totalQuiz = quizArr.length || 10;
+    let quizAnsweredCount = 0;
+    let quizCorrectCount = 0;
+    const wrongDetails = [];
+    const wrongRefs = [];
 
-      const bottomBtn = document.getElementById("btn-submit-quiz-bottom");
-      if (bottomBtn) {
-        bottomBtn.onclick = function () {
-          submitQuizManually();
-        };
-      }
-    }
-  }
-
-  function analyzeDOMWrongAnswers(includeAllForSubmit) {
-    const wrongSummaryList = [];
-    const newWrongDetails = [];
-
-    const quizArticles = document.querySelectorAll("#quiz-container > article");
-    quizArticles.forEach(function (art, idx) {
-      const wrongOpt = art.querySelector(".quiz-option.is-wrong");
-      const correctOpt = art.querySelector(".quiz-option.is-correct");
-      if (wrongOpt) {
-        const modBadge = art.querySelector(".amber-badge")?.textContent?.trim() || `Soru ${idx + 1}`;
-        const qTitle = art.querySelector("h3.card-title")?.textContent?.trim() || `Soru ${idx + 1}`;
-        const refLabel = `Soru ${idx + 1} (${modBadge})`;
-        wrongSummaryList.push(refLabel);
-
-        const uniqueKey = `${currentMod.id}_quiz_${idx + 1}`;
-        if (includeAllForSubmit || !reportedWrongKeys.has(uniqueKey)) {
-          reportedWrongKeys.add(uniqueKey);
-          newWrongDetails.push({
+    quizArr.forEach(function (q, idx) {
+      const chosen = quizAnswers[q.id];
+      if (typeof chosen === "number") {
+        quizAnsweredCount += 1;
+        if (chosen === q.correct) {
+          quizCorrectCount += 1;
+        } else {
+          const refLabel = `S${idx + 1} (${q.module || q.id})`;
+          wrongRefs.push(refLabel);
+          wrongDetails.push({
             questionRef: refLabel,
-            questionText: qTitle.slice(0, 140),
-            studentChoice: wrongOpt.textContent.trim().slice(0, 100),
-            correctChoice: correctOpt ? correctOpt.textContent.trim().slice(0, 100) : "-"
+            questionText: q.question || "-",
+            studentChoice: Array.isArray(q.options) ? q.options[chosen] || "-" : String(chosen),
+            correctChoice: Array.isArray(q.options) ? q.options[q.correct] || "-" : String(q.correct)
           });
         }
       }
     });
 
-    const tfArticles = document.querySelectorAll("#tf-container > article");
-    tfArticles.forEach(function (art, idx) {
-      const wrongOpt = art.querySelector(".quiz-option.is-wrong");
-      const correctOpt = art.querySelector(".quiz-option.is-correct");
-      if (wrongOpt) {
-        const modBadge = art.querySelector(".amber-badge")?.textContent?.trim() || `D/Y ${idx + 1}`;
-        const pTags = art.querySelectorAll("p");
-        const qText = pTags.length > 1 ? pTags[1].textContent.trim() : (pTags[0]?.textContent?.trim() || `D/Y ${idx + 1}`);
-        const refLabel = `D/Y ${idx + 1} (${modBadge})`;
-        wrongSummaryList.push(refLabel);
+    const tfAnswers = state.tfAnswers || {};
+    const totalTf = tfArr.length || 3;
+    let tfCorrectCount = 0;
 
-        const uniqueKey = `${currentMod.id}_tf_${idx + 1}`;
-        if (includeAllForSubmit || !reportedWrongKeys.has(uniqueKey)) {
-          reportedWrongKeys.add(uniqueKey);
-          newWrongDetails.push({
+    tfArr.forEach(function (card, idx) {
+      const chosen = tfAnswers[card.id];
+      if (typeof chosen === "boolean") {
+        if (chosen === card.correctAnswer) {
+          tfCorrectCount += 1;
+        } else {
+          const refLabel = `D/Y ${idx + 1} (${card.module || card.id})`;
+          wrongRefs.push(refLabel);
+          wrongDetails.push({
             questionRef: refLabel,
-            questionText: qText.slice(0, 140),
-            studentChoice: wrongOpt.textContent.trim(),
-            correctChoice: correctOpt ? correctOpt.textContent.trim() : "-"
+            questionText: card.trText || card.enText || "-",
+            studentChoice: chosen ? "DOĞRU" : "YANLIŞ",
+            correctChoice: card.correctAnswer ? "DOĞRU" : "YANLIŞ"
           });
         }
       }
     });
 
-    return {
-      wrongSummary: wrongSummaryList.length > 0 ? wrongSummaryList.join(", ") : "Yok",
-      newWrongDetails
-    };
-  }
-
-  function readLiveMetrics(includeAllWrong) {
-    const flashText = (document.getElementById("hdr-flash-stat")?.textContent || "0 / 7").trim();
-    const quizAnsweredText = (document.getElementById("hdr-quiz-stat")?.textContent || "0 / 10").trim();
-    const quizScoreText = (document.getElementById("quiz-score-main")?.textContent || "0 / 10").trim();
-    const tfText = (document.getElementById("hdr-tf-stat")?.textContent || "0 / 3").trim();
-
-    const cardsMatch = flashText.match(/(\d+\s*\/\s*\d+)/);
-    const ansMatch = quizAnsweredText.match(/(\d+)\s*\/\s*(\d+)/);
-    const scoreMatch = quizScoreText.match(/(\d+)\s*\/\s*(\d+)/);
-    const tfMatch = tfText.match(/(\d+\s*\/\s*\d+)/);
-
-    const cardsStat = cardsMatch ? cardsMatch[1].replace(/\s+/g, "") : "0/7";
-    const answeredNum = ansMatch ? parseInt(ansMatch[1], 10) : 0;
-    const totalQ = ansMatch ? parseInt(ansMatch[2], 10) : 10;
-    const scoreNum = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
-    const tfStat = tfMatch ? tfMatch[1].replace(/\s+/g, "") : "0/3";
-
-    const successPct = totalQ > 0 ? Math.round((scoreNum / totalQ) * 100) : 0;
-    const passStatus = answeredNum < totalQ
-      ? `Devam Ediyor (${answeredNum}/${totalQ})`
-      : (scoreNum >= 8 ? "Başarılı (Baraj Geçildi)" : "Tamamlandı (Baraj Altı)");
-
-    const analysis = analyzeDOMWrongAnswers(Boolean(includeAllWrong));
+    const successPct = totalQuiz > 0 ? Math.round((quizCorrectCount / totalQuiz) * 100) : 0;
+    const passStatus =
+      quizAnsweredCount < totalQuiz
+        ? "Devam Ediyor"
+        : quizCorrectCount >= 8
+          ? "Baraj Geçildi"
+          : "Baraj Altı";
 
     return {
-      cardsStat,
-      quizScore: `${scoreNum}/${totalQ}`,
+      cardsStat: cardsStat,
+      quizScore: `${quizCorrectCount}/${totalQuiz}`,
       successRate: `%${successPct}`,
-      quizAnswered: `${answeredNum}/${totalQ}`,
-      tfScore: tfStat,
-      wrongSummary: analysis.wrongSummary,
-      wrongDetails: analysis.newWrongDetails,
-      passStatus,
-      isComplete: answeredNum === totalQ
+      quizAnswered: `${quizAnsweredCount}/${totalQuiz}`,
+      tfScore: `${tfCorrectCount}/${totalTf}`,
+      wrongSummary: wrongRefs.length > 0 ? wrongRefs.join(", ") : "Yok",
+      passStatus: passStatus,
+      wrongDetails: wrongDetails,
+      hasAnyActivity: masteredCount > 0 || quizAnsweredCount > 0 || Object.keys(tfAnswers).length > 0
     };
   }
 
-  function saveLocalSummary(metrics) {
+  function saveLocalProgress(session, modInfo, metrics) {
     try {
-      const all = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}");
-      if (!all[session.studentId]) all[session.studentId] = {};
-      all[session.studentId][currentMod.id] = {
-        cardsStat: metrics.cardsStat,
+      const allProg = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}");
+      if (!allProg[session.studentId]) {
+        allProg[session.studentId] = {};
+      }
+      allProg[session.studentId][modInfo.key] = {
         quizScore: metrics.quizScore,
-        successRate: metrics.successRate,
-        quizAnswered: metrics.quizAnswered,
+        cardsStat: metrics.cardsStat,
         tfScore: metrics.tfScore,
-        wrongSummary: metrics.wrongSummary,
         passStatus: metrics.passStatus,
-        updatedAt: new Date().toLocaleString("tr-TR")
+        updatedAt: new Date().toISOString()
       };
-      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(all));
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(allProg));
     } catch (e) {}
   }
 
-  async function syncToGoogleSheets(metrics, force) {
-    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("BURAYA_")) {
-      return { status: "error", message: "Google Script URL tanımlı değil." };
-    }
+  async function syncProgressToServer() {
+    const session = getStudentSession();
+    if (!session) return;
 
-    const signature = `${metrics.cardsStat}|${metrics.quizScore}|${metrics.quizAnswered}|${metrics.tfScore}|${metrics.wrongSummary}`;
-    if (!force && signature === lastSyncedSignature && metrics.wrongDetails.length === 0) {
-      return { status: "skipped" };
-    }
-    lastSyncedSignature = signature;
+    const modInfo = detectModuleInfo();
+    const metrics = collectCurrentMetrics();
+    if (!metrics.hasAnyActivity) return;
 
-    const queryParams = new URLSearchParams({
-      action: "saveResult",
-      studentId: session.studentId,
-      studentName: session.studentName,
-      moduleName: currentMod.label,
-      cardsStat: metrics.cardsStat,
-      quizScore: metrics.quizScore,
-      successRate: metrics.successRate,
-      quizAnswered: metrics.quizAnswered,
-      tfScore: metrics.tfScore,
-      wrongSummary: metrics.wrongSummary,
-      passStatus: metrics.passStatus,
-      wrongDetailsJson: JSON.stringify(metrics.wrongDetails || [])
+    saveLocalProgress(session, modInfo, metrics);
+
+    const signature = JSON.stringify({
+      id: session.studentId,
+      mod: modInfo.name,
+      cards: metrics.cardsStat,
+      quiz: metrics.quizScore,
+      ans: metrics.quizAnswered,
+      tf: metrics.tfScore,
+      wrong: metrics.wrongSummary
     });
+
+    if (signature === lastSavedSignature) return;
+    lastSavedSignature = signature;
+
+    const statusText = document.getElementById("session-status-text");
+    if (statusText) {
+      statusText.textContent = `${session.studentName} (${session.studentId}) · Kaydediliyor...`;
+    }
 
     try {
-      const response = await fetch(`${GOOGLE_SCRIPT_URL}?${queryParams.toString()}`);
-      const data = await response.json();
-      return data;
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "saveResult",
+          studentId: session.studentId,
+          studentName: session.studentName,
+          moduleName: modInfo.name,
+          cardsStat: metrics.cardsStat,
+          quizScore: metrics.quizScore,
+          successRate: metrics.successRate,
+          quizAnswered: metrics.quizAnswered,
+          tfScore: metrics.tfScore,
+          wrongSummary: metrics.wrongSummary,
+          passStatus: metrics.passStatus,
+          wrongDetails: metrics.wrongDetails
+        })
+      });
+
+      if (statusText) {
+        statusText.textContent = `${session.studentName} (${session.studentId}) · Sonuçlar Kaydedildi ✓`;
+      }
     } catch (err) {
-      return { status: "error", message: err.message };
+      lastSavedSignature = "";
+      if (statusText) {
+        statusText.textContent = `${session.studentName} (${session.studentId}) · Yerel Kayıt Aktif`;
+      }
     }
   }
 
-  async function submitQuizManually() {
-    const metrics = readLiveMetrics(true);
-    const statusMsg = document.getElementById("quiz-submit-status-msg");
-    const topBtn = document.getElementById("btn-submit-quiz-top");
-    const bottomBtn = document.getElementById("btn-submit-quiz-bottom");
+  function scheduleSync() {
+    clearTimeout(syncTimeout);
+    syncTimeout = setTimeout(syncProgressToServer, 800);
+  }
 
-    const [ansNum, totNum] = metrics.quizAnswered.split("/").map(Number);
-    if (ansNum < totNum) {
-      const proceed = window.confirm(
-        `Henüz ${totNum} sorudan ${ansNum} tanesini yanıtladınız. Mevcut yanıtlarınızı Google Sheets'e kaydetmek istiyor musunuz?`
-      );
-      if (!proceed) return;
-    }
-
-    [topBtn, bottomBtn].forEach(function (b) {
-      if (b) {
-        b.disabled = true;
-        b.innerHTML = '<i class="ti ti-loader animate-spin" aria-hidden="true"></i><span>Gönderiliyor...</span>';
-      }
-    });
-
-    saveLocalSummary(metrics);
-    const result = await syncToGoogleSheets(metrics, true);
-
-    const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-    if (result && result.status === "ok") {
-      if (statusMsg) {
-        statusMsg.style.color = "var(--positive-text)";
-        statusMsg.style.fontWeight = "700";
-        statusMsg.textContent = `✓ Sonuçlarınız (${metrics.quizScore} · ${metrics.successRate}) saat ${nowStr} itibarıyla Google Sheets'e kaydedildi.`;
-      }
-      [topBtn, bottomBtn].forEach(function (b) {
-        if (b) {
-          b.disabled = false;
-          b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i><span>Kaydedildi</span>';
-        }
-      });
-    } else {
-      const errDetail = result && result.message ? result.message : "Sunucu yanıt vermedi.";
-      if (statusMsg) {
-        statusMsg.style.color = "var(--error-text)";
-        statusMsg.style.fontWeight = "700";
-        statusMsg.textContent = `✕ Kayıt başarısız: ${errDetail}`;
-      }
-      [topBtn, bottomBtn].forEach(function (b) {
-        if (b) {
-          b.disabled = false;
-          b.innerHTML = '<i class="ti ti-refresh" aria-hidden="true"></i><span>Tekrar Dene</span>';
-        }
-      });
+  function hookSavePersistedState() {
+    if (typeof window.savePersistedState === "function" && !window.savePersistedState.__ae1Hooked) {
+      const originalSave = window.savePersistedState;
+      window.savePersistedState = async function () {
+        const res = await originalSave.apply(this, arguments);
+        scheduleSync();
+        return res;
+      };
+      window.savePersistedState.__ae1Hooked = true;
     }
   }
 
-  function handleInteractionCheck() {
-    setTimeout(function () {
-      injectSubmitQuizUI();
-      const metrics = readLiveMetrics(false);
-      saveLocalSummary(metrics);
-      if (metrics.isComplete || metrics.tfScore === "3/3" || metrics.cardsStat === "7/7") {
-        syncToGoogleSheets(metrics, false);
-      }
-    }, 200);
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    updateSessionIndicator();
+    hookSavePersistedState();
+  });
 
-  function bootTracker() {
-    enhanceHeaderUI();
-    injectSubmitQuizUI();
-    setTimeout(injectSubmitQuizUI, 400);
-    const initialMetrics = readLiveMetrics(false);
-    saveLocalSummary(initialMetrics);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootTracker);
-  } else {
-    bootTracker();
-  }
-
-  document.addEventListener("click", function (e) {
-    if (e.target && e.target.closest("button")) {
-      handleInteractionCheck();
+  window.addEventListener("storage", function (e) {
+    if (e.key === SESSION_STORAGE_KEY) {
+      updateSessionIndicator();
     }
   });
 })();

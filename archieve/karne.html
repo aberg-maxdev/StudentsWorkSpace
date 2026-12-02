@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesleki İngilizce I — Öğrenci Başarı Karnesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #003b8e;
+      --ink: #0f172a;
+      --accent: #0284c7;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #be123c;
+      --danger-bg: #fff1f2;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 14px 44px;
+    }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #003b8e 0%, #0f172a 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px -10px rgba(0, 59, 142, 0.35);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .header h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
+    .header p { font-size: 0.82rem; opacity: 0.85; margin-top: 2px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .btn-primary { background: linear-gradient(135deg, #003b8e 0%, #0f172a 100%); color: #fff; }
+
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 440px;
+      margin: 40px auto;
+      text-align: center;
+      box-shadow: 0 10px 30px -10px rgba(0, 59, 142, 0.08);
+    }
+    .login-box h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .login-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .input-group { display: flex; gap: 8px; }
+    .input-group input {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-family: 'IBM Plex Mono', monospace;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #fecdd3;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    #reportSection { display: none; }
+
+    .student-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+    }
+    .student-name { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+    .student-meta { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
+    .rank-badge {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .rank-badge strong { font-size: 1.05rem; font-weight: 800; color: var(--primary); display: block; }
+    .rank-badge span { font-size: 0.76rem; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi-title { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .advice-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .card h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 640px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-pass { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .pill-none { background: #f1f5f9; color: var(--muted); border: 1px solid #e2e8f0; }
+
+    .bar-wrap {
+      width: 100%;
+      background: #e2e8f0;
+      height: 7px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #003b8e, #0284c7); }
+
+    .ans-wrong { color: var(--danger); font-weight: 600; }
+    .ans-right { color: var(--success); font-weight: 600; }
+
+    .loader {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+      font-weight: 600;
+      display: none;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .header-actions, .login-box, .no-print { display: none !important; }
+      .header { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; }
+      .card, .kpi-card, .student-banner { border: 1px solid #94a3b8; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <img src="logo.jpg" alt="ERÜ Logo" class="header-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>Mesleki İngilizce I — Öğrenci Başarı Karnesi</h1>
+          <p>Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi · UGMB 313</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <a href="index.html" class="btn btn-light"><i class="ti ti-arrow-left"></i><span>Portala Dön</span></a>
+        <button id="printBtn" class="btn btn-light" style="display:none;" onclick="window.print()"><i class="ti ti-printer"></i><span>Yazdır / PDF</span></button>
+        <button id="logoutBtn" class="btn btn-light" style="display:none;" onclick="logoutStudent()"><i class="ti ti-logout"></i><span>Çıkış</span></button>
+      </div>
+    </div>
+
+    <div id="loginSection" class="login-box">
+      <h2>Öğrenci Karne Sorgulama</h2>
+      <p>Modül puanlarınızı, yanlış yaptığınız soruları ve sınıf içi sıralamanızı görmek için öğrenci numaranızı girin.</p>
+      <div class="input-group">
+        <input type="text" id="studentIdInput" placeholder="Örn: 1140410353" maxlength="12" inputmode="numeric" />
+        <button class="btn btn-primary" onclick="fetchReport()">Görüntüle</button>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+
+    <div id="loader" class="loader">Verileriniz ve sınıf sıralamanız hesaplanıyor, lütfen bekleyin...</div>
+
+    <div id="reportSection">
+      <div class="student-banner">
+        <div>
+          <div class="student-name" id="stName">—</div>
+          <div class="student-meta">Öğrenci No: <strong class="mono" id="stNo">—</strong> &bull; Son İşlem: <span class="mono" id="stLastDate">—</span></div>
+        </div>
+        <div class="rank-badge">
+          <strong id="stRankText">—</strong>
+          <span id="stRankSub">—</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Toplam Başarı Puanı</div>
+          <div class="kpi-value" id="kpiTotalScore">0</div>
+          <div class="kpi-sub" id="kpiMaxScore">Maksimum 40 puan üzerinden</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Tamamlanan Modül</div>
+          <div class="kpi-value" id="kpiModules">0 / 4</div>
+          <div class="kpi-sub" id="kpiPassed">0 modülde baraj geçildi (≥8/10)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Genel Doğru Oranı</div>
+          <div class="kpi-value" id="kpiAccuracy">%0</div>
+          <div class="kpi-sub" id="kpiDY">D/Y Ek Skor: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Sınıf Yüzdelik Dilimi</div>
+          <div class="kpi-value" id="kpiPercentile">—</div>
+          <div class="kpi-sub" id="kpiActiveCount">Aktif katılımcılar arasında</div>
+        </div>
+      </div>
+
+      <div id="adviceBox" class="advice-box"></div>
+
+      <div class="card">
+        <h3>Modül Bazlı Performans Özeti (En İyi Skorlarınız)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Modül</th>
+              <th>En İyi Sınav Skoru</th>
+              <th>Bilgi Kartları</th>
+              <th>D/Y Skoru</th>
+              <th>Deneme</th>
+              <th>Sınıf Ort.</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody id="moduleTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="mistakesCard" style="display:none;">
+        <h3>Gelişim Alanları — Son Yanlış Yapılan Sorular</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Modül / Konu</th>
+              <th>Soru</th>
+              <th>Sizin Cevabınız</th>
+              <th>Doğru Cevap</th>
+            </tr>
+          </thead>
+          <tbody id="mistakesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTV2s9SPTluC92RB8WRCOyPFF04QvqUifZoCiEH0k5J_Y-Ll0_ibebJCH-KBxNQ2j-/exec";
+    const SESSION_STORAGE_KEY = "ae1_student_session_v1";
+
+    function getSavedSessionId() {
+      const urlParam = new URLSearchParams(window.location.search).get("studentId") ||
+                       new URLSearchParams(window.location.search).get("no");
+      if (urlParam) return urlParam.trim();
+
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.studentId) return String(parsed.studentId).trim();
+        }
+      } catch (e) {}
+
+      return "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedId = getSavedSessionId();
+      if (savedId) {
+        document.getElementById("studentIdInput").value = savedId;
+        fetchReport();
+      }
+    });
+
+    document.getElementById("studentIdInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") fetchReport();
+    });
+
+    async function fetchReport() {
+      const rawId = document.getElementById("studentIdInput").value.trim();
+      const errEl = document.getElementById("errorMsg");
+      errEl.style.display = "none";
+
+      if (!rawId) {
+        errEl.textContent = "Lütfen öğrenci numaranızı girin.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("reportSection").style.display = "none";
+      document.getElementById("loader").style.display = "block";
+
+      try {
+        const url = `${GOOGLE_SCRIPT_URL}?action=getReport&studentId=${encodeURIComponent(rawId)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        document.getElementById("loader").style.display = "none";
+
+        if (data.status !== "ok") {
+          document.getElementById("loginSection").style.display = "block";
+          errEl.textContent = data.message || "Öğrenci numarası bulunamadı.";
+          errEl.style.display = "block";
+          return;
+        }
+
+        try {
+          const existing = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+          if (!existing || existing.studentId !== data.student.studentId) {
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+              studentId: data.student.studentId,
+              studentName: data.student.studentName,
+              loginAt: new Date().toISOString()
+            }));
+          }
+        } catch (e) {}
+
+        renderReport(data);
+      } catch (err) {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("loginSection").style.display = "block";
+        errEl.textContent = "Sunucuya bağlanırken bir hata oluştu. Lütfen tekrar deneyin.";
+        errEl.style.display = "block";
+      }
+    }
+
+    function renderReport(data) {
+      document.getElementById("reportSection").style.display = "block";
+      document.getElementById("printBtn").style.display = "inline-flex";
+      document.getElementById("logoutBtn").style.display = "inline-flex";
+
+      document.getElementById("stName").textContent = data.student.studentName;
+      document.getElementById("stNo").textContent = data.student.studentId;
+      document.getElementById("stLastDate").textContent = data.summary.lastActivity || "Henüz aktivite yok";
+
+      if (data.ranking.totalScore > 0) {
+        document.getElementById("stRankText").textContent = `${data.ranking.totalRegistered} Öğrenci İçinde ${data.ranking.rankAll}. Sıra`;
+        document.getElementById("stRankSub").textContent = `Sınava giren ${data.ranking.totalActive} aktif öğrenci içinde ${data.ranking.rankActive}.`;
+        document.getElementById("kpiPercentile").textContent = `İlk %${data.ranking.percentile}`;
+      } else {
+        document.getElementById("stRankText").textContent = "Henüz Sıralamaya Girmedi";
+        document.getElementById("stRankSub").textContent = `Kayıtlı ${data.ranking.totalRegistered} öğrenci mevcut`;
+        document.getElementById("kpiPercentile").textContent = "—";
+      }
+
+      document.getElementById("kpiTotalScore").textContent = `${data.summary.totalScore} Puan`;
+      document.getElementById("kpiMaxScore").textContent = `${data.modules.length * 10} tam puan üzerinden`;
+      document.getElementById("kpiModules").textContent = `${data.summary.completedModules} / ${data.modules.length}`;
+      document.getElementById("kpiPassed").textContent = `${data.summary.passedModules} modülde baraj geçildi (≥8/10)`;
+      document.getElementById("kpiAccuracy").textContent = `%${data.summary.accuracyPercent}`;
+      document.getElementById("kpiDY").textContent = `Toplam D/Y Skoru: ${data.summary.totalDY}`;
+      document.getElementById("kpiActiveCount").textContent = `${data.ranking.totalActive} aktif katılımcı baz alındı`;
+
+      const adviceBox = document.getElementById("adviceBox");
+      const weakOrMissing = data.modules.find(m => !m.attempted || !m.passed);
+      const skippedCards = data.modules.find(m => m.attempted && !m.passed && m.cardsDone < m.cardsTotal);
+
+      if (skippedCards) {
+        adviceBox.innerHTML = `<strong>Çalışma Önerisi:</strong> <em>${skippedCards.name}</em> modülünde bilgi kartlarının yalnızca <strong>${skippedCards.cardsDone}/${skippedCards.cardsTotal}</strong> kadarını incelemişsiniz. Sınavı tekrar çözmeden önce tüm bilgi kartlarını tamamlamanız barajı geçmenizi kolaylaştıracaktır.`;
+      } else if (weakOrMissing) {
+        const msg = weakOrMissing.attempted
+          ? `<em>${weakOrMissing.name}</em> modülünde en iyi skorunuz <strong>${weakOrMissing.bestScore}/10</strong>. Barajı (8/10) geçmek için bu modülü tekrar çözebilirsiniz.`
+          : `Henüz <em>${weakOrMissing.name}</em> modülünü tamamlamadınız. Çoklu modül tamamlayarak sınıf sıralamanızda üst basamaklara çıkabilirsiniz.`;
+        adviceBox.innerHTML = `<strong>Öncelikli Hedef:</strong> ${msg}`;
+      } else {
+        adviceBox.innerHTML = `<strong>Tebrikler!</strong> Tüm modülleri incelediniz ve baraj puanının üzerinde tamamladınız.`;
+      }
+
+      const tbody = document.getElementById("moduleTableBody");
+      tbody.innerHTML = "";
+
+      data.modules.forEach(m => {
+        const tr = document.createElement("tr");
+        let statusHtml = `<span class="pill pill-none">Henüz Çözülmedi</span>`;
+        if (m.attempted) {
+          statusHtml = m.passed
+            ? `<span class="pill pill-pass">Baraj Geçildi</span>`
+            : `<span class="pill pill-warn">Baraj Altı (&lt;8)</span>`;
+        }
+
+        const pct = m.attempted ? Math.round((m.bestScore / 10) * 100) : 0;
+
+        tr.innerHTML = `
+          <td><strong>${m.name}</strong></td>
+          <td class="mono">
+            ${m.attempted ? `<strong>${m.bestScore} / 10</strong> (%${pct})` : "—"}
+            <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </td>
+          <td class="mono">${m.attempted ? `${m.cardsDone} / ${m.cardsTotal}` : "0 / 7"}</td>
+          <td class="mono">${m.attempted ? `${m.bestDY} / ${m.dyTotal}` : "—"}</td>
+          <td class="mono">${m.attempts} kez</td>
+          <td class="mono">${m.classAvg !== null ? `${m.classAvg} / 10` : "—"}</td>
+          <td>${statusHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const mistakesCard = document.getElementById("mistakesCard");
+      const mBody = document.getElementById("mistakesTableBody");
+      mBody.innerHTML = "";
+
+      if (Array.isArray(data.recentMistakes) && data.recentMistakes.length > 0) {
+        mistakesCard.style.display = "block";
+        data.recentMistakes.forEach(item => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${escapeHtml(item.moduleName)}</strong><br><small class="mono" style="color:var(--muted)">${escapeHtml(item.questionRef)}</small></td>
+            <td>${escapeHtml(item.questionText)}</td>
+            <td class="ans-wrong">${escapeHtml(item.studentChoice)}</td>
+            <td class="ans-right">${escapeHtml(item.correctChoice)}</td>
+          `;
+          mBody.appendChild(tr);
+        });
+      } else {
+        mistakesCard.style.display = "none";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function logoutStudent() {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      document.getElementById("reportSection").style.display = "none";
+      document.getElementById("printBtn").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("studentIdInput").value = "";
+      document.getElementById("loginSection").style.display = "block";
+    }
+  </script>
+</body>
+</html>
