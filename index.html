@@ -72,6 +72,40 @@
       cursor: not-allowed;
     }
 
+    /* B737-800 Game Challenge Banner */
+    .game-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #003b8e 58%, #0284c7 100%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
+    .game-banner:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 38px -10px rgba(0, 59, 142, 0.32);
+    }
+
+    .game-banner-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes radar-ping {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .radar-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #38bdf8;
+      animation: radar-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
     @keyframes pulse-ring {
       0% { transform: scale(0.85); opacity: 0.8; }
       100% { transform: scale(1.8); opacity: 0; }
@@ -104,6 +138,16 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <!-- Herkese Açık Oyun Hızlı Erişim Düğmesi -->
+        <a
+          href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#003b8e] border border-sky-200 hover:bg-[#003b8e] hover:text-white transition-colors"
+          title="Oturum açmadan B737-800 Parça Konum Oyununu Başlat"
+        >
+          <i class="ti ti-plane-tilt text-sm"></i>
+          <span>B737-800 Oyunu</span>
+        </a>
+
         <div id="portal-session-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
           <span id="session-indicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="portal-session-text">Oturum Açılmadı</span>
@@ -239,7 +283,7 @@
                   id="student-id-input"
                   type="text"
                   inputmode="numeric"
-                  placeholder="XXXXXXXXXX"
+                  placeholder="Örn. 1140410353"
                   required
                   autocomplete="off"
                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 mono-code text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-[#003b8e] transition-all"
@@ -260,7 +304,7 @@
           </div>
 
           <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-            <span></span>
+            <span>Erciyes Üni. Kayıt Sistemi</span>
             <span class="mono-code">TLS Güvenli Bağlantı</span>
           </div>
         </div>
@@ -302,6 +346,57 @@
           </div>
         </div>
       </div>
+
+      <!-- İNTERAKTİF UÇAK KESİTİ OYUN BANNERI (Giriş Yapmadan Doğrudan Erişilebilir) -->
+      <div class="lg:col-span-12">
+        <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html" class="game-banner block rounded-2xl border border-sky-400/30 shadow-lg group">
+          <div class="game-banner-grid p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            
+            <!-- Sol İçerik -->
+            <div class="flex flex-col gap-2.5 max-w-2xl z-10">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 shadow-sm">
+                  <i class="ti ti-lock-open text-xs"></i>
+                  <span>Giriş Gerekmez · Herkese Açık</span>
+                </span>
+                <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
+                  FAA Part-147 · ATA-100 · Module B &amp; T
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                Boeing 737-800’ü Ne Kadar İyi Tanıyorsun? <span class="text-sky-300">Component Location Challenge</span>
+              </h3>
+
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <strong>Öğrenci girişi yapmanıza gerek yok!</strong> Teknik konum tarifini <strong>5 saniyede</strong> okuyun, ipucu kaybolmadan 737-800 kesiti üzerindeki <strong>70 gerçek uçak bileşeninden</strong> doğru noktayı zamana karşı yakalayın.
+              </p>
+
+              <div class="flex items-center gap-4 pt-1 text-[11px] mono-code text-sky-200/90 flex-wrap">
+                <span class="inline-flex items-center gap-1"><i class="ti ti-clock-bolt text-amber-300 text-sm"></i> 5s Oku + 5s Hedef Seç</span>
+                <span class="inline-flex items-center gap-1"><i class="ti ti-plane-tilt text-sky-300 text-sm"></i> 70 FAA Part-147 Bileşeni</span>
+                <span class="inline-flex items-center gap-1"><i class="ti ti-trophy text-emerald-300 text-sm"></i> ATA Sistem Karnesi</span>
+              </div>
+            </div>
+
+            <!-- Sağ Dekoratif Radar & Aksiyon Butonu -->
+            <div class="flex items-center gap-4 self-stretch lg:self-center justify-between lg:justify-end z-10 shrink-0">
+              <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm relative">
+                <i class="ti ti-plane text-3xl text-white -rotate-12"></i>
+                <span class="radar-dot absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              </div>
+
+              <span class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-white text-[#003b8e] group-hover:bg-amber-400 group-hover:text-slate-950 font-extrabold text-sm shadow-md transition-all">
+                <i class="ti ti-device-gamepad-2 text-lg"></i>
+                <span>Hemen Oyna (Girişsiz)</span>
+                <i class="ti ti-arrow-up-right text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </span>
+            </div>
+
+          </div>
+        </a>
+      </div>
+
     </section>
 
     <!-- 2. ÖĞRENCİ ÇALIŞMA PANELİ (Sadece Oturum Açıldığında Görünür) -->
@@ -430,28 +525,70 @@
         </article>
 
       </div>
+
+      <!-- İNTERAKTİF UÇAK KESİTİ OYUN BANNERI (Öğrenci Paneli Altı) -->
+      <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html" class="game-banner block rounded-2xl border border-sky-400/30 shadow-lg group mt-1">
+        <div class="game-banner-grid p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          
+          <!-- Sol İçerik -->
+          <div class="flex flex-col gap-2.5 max-w-2xl z-10">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 shadow-sm">
+                <i class="ti ti-lock-open text-xs"></i>
+                <span>Açık Erişim · Uygulamalı Aktivite</span>
+              </span>
+              <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
+                FAA Part-147 · ATA-100 · Module B &amp; T
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+              Boeing 737-800’ü Ne Kadar İyi Tanıyorsun? <span class="text-sky-300">Component Location Challenge</span>
+            </h3>
+
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Modül B (Location) ve Modül T (Connections) kalıplarını gerçek uçak kesiti üzerinde test edin! Konum tarifini <strong>5 saniyede</strong> okuyun, 70 parça arasından doğru hedefi yakalayın.
+            </p>
+
+            <div class="flex items-center gap-4 pt-1 text-[11px] mono-code text-sky-200/90 flex-wrap">
+              <span class="inline-flex items-center gap-1"><i class="ti ti-clock-bolt text-amber-300 text-sm"></i> 5s Oku + 5s Hedef Seç</span>
+              <span class="inline-flex items-center gap-1"><i class="ti ti-plane-tilt text-sky-300 text-sm"></i> 70 FAA Part-147 Bileşeni</span>
+              <span class="inline-flex items-center gap-1"><i class="ti ti-trophy text-emerald-300 text-sm"></i> ATA Sistem Karnesi</span>
+            </div>
+          </div>
+
+          <!-- Sağ Dekoratif Radar & Aksiyon Butonu -->
+          <div class="flex items-center gap-4 self-stretch lg:self-center justify-between lg:justify-end z-10 shrink-0">
+            <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm relative">
+              <i class="ti ti-plane text-3xl text-white -rotate-12"></i>
+              <span class="radar-dot absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            </div>
+
+            <span class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-white text-[#003b8e] group-hover:bg-amber-400 group-hover:text-slate-950 font-extrabold text-sm shadow-md transition-all">
+              <i class="ti ti-device-gamepad-2 text-lg"></i>
+              <span>Simülasyonu Başlat</span>
+              <i class="ti ti-arrow-up-right text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </span>
+          </div>
+
+        </div>
+      </a>
+
     </main>
 
   </div>
 
-   <!-- ALT BİLGİ -->
+  <!-- ALT BİLGİ -->
   <footer class="border-t border-slate-200/80 bg-white/60 py-5 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
-      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
-        <span>
-          <strong class="text-slate-700 font-semibold">Developer:</strong> Instructor Alper Burak Erginer
-        </span>
-        <span class="text-slate-300 hidden sm:inline">•</span>
-        <span>
-          <strong class="text-slate-700 font-semibold">Junior Tester:</strong> Ceylin Alper <span class="text-slate-400">(3rd Year Student)</span>
-        </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <div>
+        <span class="font-semibold text-slate-700">Öğr. Gör. Alper B. Erginer</span> · Mesleki İngilizce I Çalışma Sistemi
       </div>
-      <div class="mono-code text-[11px] text-slate-400">
-        Mesleki İngilizce I Çalışma Portalı
+      <div class="mono-code text-[11px]">
+        Öğrenci doğrulaması ve sınav kayıtları güvenli sunucu bağlantısı ile işlenir.
       </div>
     </div>
   </footer>
-
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4ox92bkZEtvttlopOCVbmFAW3WPp3XE3HNc1JpuzLZEU6Qxf3d72NHeLtWAi_fVeO/exec";
