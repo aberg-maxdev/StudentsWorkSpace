@@ -87,8 +87,16 @@
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
     }
 
+    .game-banner-green {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #065f46 100%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
     .game-banner:hover,
-    .game-banner-alt:hover {
+    .game-banner-alt:hover,
+    .game-banner-green:hover {
       transform: translateY(-4px);
       box-shadow: 0 22px 38px -10px rgba(0, 59, 142, 0.35);
     }
@@ -98,20 +106,6 @@
         linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
       background-size: 28px 28px;
-    }
-
-    @keyframes radar-ping {
-      0% { transform: scale(0.8); opacity: 0.85; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .radar-dot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 2px solid #38bdf8;
-      animation: radar-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
     @keyframes pulse-ring {
@@ -146,23 +140,28 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Herkese Açık Simülasyon Hızlı Erişimleri -->
         <a
           href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#003b8e] border border-sky-200 hover:bg-[#003b8e] hover:text-white transition-colors"
-          title="Oturum açmadan B737-800 Parça Konum Oyununu Başlat"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#003b8e] border border-sky-200 hover:bg-[#003b8e] hover:text-white transition-colors"
         >
           <i class="ti ti-plane-tilt text-sm"></i>
-          <span>B737-800 Oyunu</span>
+          <span>B737-800</span>
         </a>
 
         <a
           href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/mel-dispatch.html"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-500 hover:text-slate-950 transition-colors"
-          title="Oturum açmadan MEL & Dispatch Roulette Simülatörünü Başlat"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-500 hover:text-slate-950 transition-colors"
         >
           <i class="ti ti-clipboard-check text-sm"></i>
           <span>MEL Roulette</span>
+        </a>
+
+        <a
+          href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/amm-sequencer.html"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors"
+        >
+          <i class="ti ti-list-check text-sm"></i>
+          <span>AMM Sequencer</span>
         </a>
 
         <div id="portal-session-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
@@ -170,7 +169,6 @@
           <span id="portal-session-text">Oturum Açılmadı</span>
         </div>
 
-        <!-- Üst Çubuk Karne Düğmesi (Sadece giriş yapıldığında görünür) -->
         <a
           href="karne.html"
           id="topbar-karne-btn"
@@ -183,7 +181,6 @@
           <span>Başarı Karnem</span>
         </a>
 
-        <!-- Üst Çubuk Çıkış Düğmesi (Sadece giriş yapıldığında görünür) -->
         <button
           type="button"
           id="topbar-logout-btn"
@@ -207,8 +204,6 @@
       
       <!-- Sol Kolon: Fakülte Logosu, Ders Tanımı & Vizyon -->
       <div class="lg:col-span-7 flex flex-col gap-6">
-        
-        <!-- Kurumsal Logo ve Fakülte Kimliği -->
         <div class="flex items-center gap-4">
           <img
             src="logo.jpg"
@@ -240,7 +235,6 @@
           <strong>Mesleki İngilizce I (Aviation English I)</strong> dersi kapsamında işlenen konuları pekiştirmeniz, bakım el kitaplarını (AMM/SRM) doğru yorumlamanız ve terim bilginizi kendi hızınızda test etmeniz için hazırlanmış bireysel tekrar ve alıştırma platformudur.
         </p>
 
-        <!-- Minimalist Özellik Rozetleri -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3">
             <i class="ti ti-books text-[#003b8e] text-xl mt-0.5"></i>
@@ -300,7 +294,7 @@
                   id="student-id-input"
                   type="text"
                   inputmode="numeric"
-                  placeholder="Örn. 1140410353"
+                  placeholder="XXXXXXXXXXX"
                   required
                   autocomplete="off"
                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 mono-code text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-[#003b8e] transition-all"
@@ -314,7 +308,6 @@
             </button>
           </form>
 
-          <!-- Hata Geri Bildirimi -->
           <div id="login-feedback" hidden role="alert" style="display: none;" class="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-start gap-2.5">
             <i class="ti ti-alert-circle text-base shrink-0 mt-0.5"></i>
             <span id="login-feedback-text">Hata mesajı</span>
@@ -364,7 +357,7 @@
         </div>
       </div>
 
-      <!-- İNTERAKTİF UYGULAMA KARTLARI (Giriş Yapmadan Doğrudan Erişilebilir — Yan Yana 2 Kart) -->
+      <!-- İNTERAKTİF UYGULAMA KARTLARI (3 Simülasyon — Giriş Gerekmez) -->
       <div class="lg:col-span-12 flex flex-col gap-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
@@ -373,43 +366,37 @@
               Açık Erişim Teknik Simülasyonlar · Giriş Gerekmez
             </span>
           </div>
-          <span class="mono-code text-[11px] text-slate-500">FAA Part-147 / SHT-66 Line &amp; Base Maintenance</span>
+          <span class="mono-code text-[11px] text-slate-500">SHY-66 / FAA Part-147 Line &amp; Base Maintenance</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- KART 1: B737-800 COMPONENT LOCATION CHALLENGE -->
           <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html" class="game-banner flex flex-col justify-between rounded-2xl border border-sky-400/35 shadow-lg group">
-            <div class="game-banner-grid p-6 flex-1 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-2.5">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 shadow-sm">
-                    <i class="ti ti-lock-open text-xs"></i>
-                    <span>Girişsiz · Görsel Konum</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-sky-400 text-slate-950">
+                    <span>Görsel Konum</span>
                   </span>
-                  <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                    Module B &amp; T · ATA-100
+                  <span class="mono-code text-[10.5px] font-semibold text-sky-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module B &amp; T
                   </span>
                 </div>
 
-                <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug">
-                  Boeing 737-800 <span class="text-sky-300">Component Location Challenge</span>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  Boeing 737-800 <span class="text-sky-300">Component Location</span>
                 </h3>
 
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  Teknik konum tarifini <strong>5 saniyede</strong> okuyun, ipucu gizlenmeden B737-800 kesiti üzerindeki <strong>70 gerçek bileşenden</strong> doğru hedefi zamana karşı yakalayın.
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  Konum tarifini <strong>5 saniyede</strong> okuyun, ipucu gizlenmeden B737-800 kesiti üzerindeki <strong>70 bileşenden</strong> doğru noktayı yakalayın.
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/15 flex-wrap">
-                <div class="flex items-center gap-3 text-[11px] mono-code text-sky-200/90">
-                  <span><i class="ti ti-clock-bolt text-amber-300"></i> 5s+5s</span>
-                  <span><i class="ti ti-plane-tilt text-sky-300"></i> 70 Parça</span>
-                </div>
-
-                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#003b8e] group-hover:bg-amber-400 group-hover:text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all">
-                  <i class="ti ti-device-gamepad-2 text-base"></i>
-                  <span>Hemen Oyna</span>
-                  <i class="ti ti-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-sky-200">70 Parça · ATA-100</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#003b8e] group-hover:bg-sky-300 group-hover:text-slate-950 font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
                 </span>
               </div>
             </div>
@@ -417,37 +404,63 @@
 
           <!-- KART 2: MEL & DISPATCH ROULETTE -->
           <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/mel-dispatch.html" class="game-banner-alt flex flex-col justify-between rounded-2xl border border-amber-400/35 shadow-lg group">
-            <div class="game-banner-grid p-6 flex-1 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-2.5">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
-                    <i class="ti ti-clipboard-check text-xs"></i>
-                    <span>Yeni · Hat Bakım Karar Simülatörü</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950">
+                    <span>Hat Bakım Kararı</span>
                   </span>
-                  <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                    Module M, S &amp; Y · MMEL / CDL
+                  <span class="mono-code text-[10.5px] font-semibold text-sky-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module M, S &amp; Y
                   </span>
                 </div>
 
-                <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug">
-                  MEL &amp; Dispatch Roulette: <span class="text-amber-300">Go or No-Go?</span>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  MEL &amp; Dispatch Roulette: <span class="text-amber-300">Go / No-Go?</span>
                 </h3>
 
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  Tech Log (ATL) arızalarını inceleyin, kapalı <strong>B737-800 MMEL/CDL</strong> kitabını açıp <strong>(M)/(O)</strong> şartlarını doğrulayın ve uçakları pist veya AOG hangarına yönlendirin!
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  ATL arızalarını inceleyin, kapalı <strong>B737-800 MMEL/CDL</strong> kitabını açıp <strong>(M)/(O)</strong> şartlarını doğrulayın ve uçakları yönlendirin.
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/15 flex-wrap">
-                <div class="flex items-center gap-3 text-[11px] mono-code text-sky-200/90">
-                  <span><i class="ti ti-book-2 text-amber-300"></i> 30 MMEL Vakası</span>
-                  <span><i class="ti ti-stopwatch text-emerald-300"></i> Turnaround Süresi</span>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-amber-200">30 MMEL / CDL Vakası</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 group-hover:bg-white group-hover:text-[#003b8e] font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- KART 3: AMM PROCEDURE SEQUENCER -->
+          <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/amm-sequencer.html" class="game-banner-green flex flex-col justify-between rounded-2xl border border-emerald-400/35 shadow-lg group">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950">
+                    <span>Kolay &amp; Zor Mod</span>
+                  </span>
+                  <span class="mono-code text-[10.5px] font-semibold text-emerald-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module D, L &amp; P
+                  </span>
                 </div>
 
-                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 group-hover:bg-white group-hover:text-[#003b8e] font-extrabold text-xs sm:text-sm shadow-md transition-all">
-                  <i class="ti ti-shield-check text-base"></i>
-                  <span>Vardiyayı Başlat</span>
-                  <i class="ti ti-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  AMM Procedure Sequencer: <span class="text-emerald-300">Safety Lock</span>
+                </h3>
+
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  <strong>SHY-66 Türkçe ipuçlu</strong> Kolay veya saf İngilizce Zor modda AMM adımlarını sıraya dizin; emniyeti atlarsanız <strong>Safety Interlock</strong> tetiklenir!
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-emerald-200">SHY-66 / AMM Görevleri</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 group-hover:bg-white group-hover:text-[#065f46] font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
                 </span>
               </div>
             </div>
@@ -460,7 +473,6 @@
     <!-- 2. ÖĞRENCİ ÇALIŞMA PANELİ (Sadece Oturum Açıldığında Görünür) -->
     <main id="dashboard-section" hidden style="display: none;" class="flex flex-col gap-6">
       
-      <!-- Karşılama, Öğrenci Bilgisi ve Oturumu Kapat Kartı -->
       <div class="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-emerald-500">
         <div class="flex items-center gap-4">
           <img
@@ -491,10 +503,8 @@
         </div>
       </div>
 
-      <!-- Bölüm Kartları Grid (Kısa özetleri ile) -->
+      <!-- Bölüm Kartları Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        
-        <!-- Part 1 -->
         <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
@@ -516,7 +526,6 @@
           </a>
         </article>
 
-        <!-- Part 2 -->
         <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
@@ -538,7 +547,6 @@
           </a>
         </article>
 
-        <!-- Part 3 -->
         <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
@@ -560,7 +568,6 @@
           </a>
         </article>
 
-        <!-- Part 4 -->
         <article class="module-card rounded-2xl p-6 flex flex-col justify-between gap-6">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
@@ -581,90 +588,109 @@
             <i class="ti ti-arrow-right text-base transition-transform group-hover:translate-x-1"></i>
           </a>
         </article>
-
       </div>
 
-      <!-- İNTERAKTİF UYGULAMA KARTLARI (Öğrenci Paneli Altı — Yan Yana 2 Kart) -->
+      <!-- İNTERAKTİF UYGULAMA KARTLARI (Öğrenci Paneli Altı — 3 Simülasyon) -->
       <div class="flex flex-col gap-3 mt-1">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="mono-code text-xs font-extrabold uppercase tracking-wider text-slate-700">
             Uygulamalı Havacılık İngilizcesi Simülasyonları
           </span>
-          <span class="mono-code text-[11px] text-slate-500">FAA Part-147 / SHT-66 Line &amp; Base Maintenance</span>
+          <span class="mono-code text-[11px] text-slate-500">SHY-66 / FAA Part-147 Line &amp; Base Maintenance</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- KART 1: B737-800 COMPONENT LOCATION CHALLENGE -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- KART 1 -->
           <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/index.html" class="game-banner flex flex-col justify-between rounded-2xl border border-sky-400/35 shadow-lg group">
-            <div class="game-banner-grid p-6 flex-1 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-2.5">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 shadow-sm">
-                    <i class="ti ti-lock-open text-xs"></i>
-                    <span>Açık Erişim · Görsel Konum</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-sky-400 text-slate-950">
+                    <span>Görsel Konum</span>
                   </span>
-                  <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                    Module B &amp; T · ATA-100
+                  <span class="mono-code text-[10.5px] font-semibold text-sky-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module B &amp; T
                   </span>
                 </div>
 
-                <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug">
-                  Boeing 737-800 <span class="text-sky-300">Component Location Challenge</span>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  Boeing 737-800 <span class="text-sky-300">Component Location</span>
                 </h3>
 
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  Modül B (Location) ve Modül T (Connections) kalıplarını gerçek uçak kesiti üzerinde test edin! Konum tarifini <strong>5 saniyede</strong> okuyup 70 parça arasından hedefi yakalayın.
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  Konum tarifini <strong>5 saniyede</strong> okuyun, ipucu gizlenmeden B737-800 kesiti üzerindeki <strong>70 bileşenden</strong> doğru noktayı yakalayın.
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/15 flex-wrap">
-                <div class="flex items-center gap-3 text-[11px] mono-code text-sky-200/90">
-                  <span><i class="ti ti-clock-bolt text-amber-300"></i> 5s+5s</span>
-                  <span><i class="ti ti-plane-tilt text-sky-300"></i> 70 Parça</span>
-                </div>
-
-                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#003b8e] group-hover:bg-amber-400 group-hover:text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all">
-                  <i class="ti ti-device-gamepad-2 text-base"></i>
-                  <span>Simülasyonu Başlat</span>
-                  <i class="ti ti-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-sky-200">70 Parça · ATA-100</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#003b8e] group-hover:bg-sky-300 group-hover:text-slate-950 font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
                 </span>
               </div>
             </div>
           </a>
 
-          <!-- KART 2: MEL & DISPATCH ROULETTE -->
+          <!-- KART 2 -->
           <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/mel-dispatch.html" class="game-banner-alt flex flex-col justify-between rounded-2xl border border-amber-400/35 shadow-lg group">
-            <div class="game-banner-grid p-6 flex-1 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-2.5">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
-                    <i class="ti ti-clipboard-check text-xs"></i>
-                    <span>Hat Bakım Karar Simülatörü</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950">
+                    <span>Hat Bakım Kararı</span>
                   </span>
-                  <span class="mono-code text-[11px] font-semibold text-sky-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
-                    Module M, S &amp; Y · MMEL / CDL
+                  <span class="mono-code text-[10.5px] font-semibold text-sky-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module M, S &amp; Y
                   </span>
                 </div>
 
-                <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug">
-                  MEL &amp; Dispatch Roulette: <span class="text-amber-300">Go or No-Go?</span>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  MEL &amp; Dispatch Roulette: <span class="text-amber-300">Go / No-Go?</span>
                 </h3>
 
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  Tech Log (ATL) arızalarını inceleyin, kapalı <strong>B737-800 MMEL/CDL</strong> kitabını açıp <strong>(M)/(O)</strong> şartlarını doğrulayın ve uçakları pist veya AOG hangarına yönlendirin!
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  ATL arızalarını inceleyin, kapalı <strong>B737-800 MMEL/CDL</strong> kitabını açıp <strong>(M)/(O)</strong> şartlarını doğrulayın ve uçakları yönlendirin.
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/15 flex-wrap">
-                <div class="flex items-center gap-3 text-[11px] mono-code text-sky-200/90">
-                  <span><i class="ti ti-book-2 text-amber-300"></i> 30 MMEL Vakası</span>
-                  <span><i class="ti ti-stopwatch text-emerald-300"></i> Turnaround Süresi</span>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-amber-200">30 MMEL / CDL Vakası</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 group-hover:bg-white group-hover:text-[#003b8e] font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- KART 3 -->
+          <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/games/amm-sequencer.html" class="game-banner-green flex flex-col justify-between rounded-2xl border border-emerald-400/35 shadow-lg group">
+            <div class="game-banner-grid p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950">
+                    <span>Kolay &amp; Zor Mod</span>
+                  </span>
+                  <span class="mono-code text-[10.5px] font-semibold text-emerald-200 bg-white/10 px-2 py-0.5 rounded-full">
+                    Module D, L &amp; P
+                  </span>
                 </div>
 
-                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 group-hover:bg-white group-hover:text-[#003b8e] font-extrabold text-xs sm:text-sm shadow-md transition-all">
-                  <i class="ti ti-shield-check text-base"></i>
-                  <span>Vardiyayı Başlat</span>
-                  <i class="ti ti-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                <h3 class="text-lg font-extrabold text-white tracking-tight leading-snug">
+                  AMM Procedure Sequencer: <span class="text-emerald-300">Safety Lock</span>
+                </h3>
+
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  <strong>SHY-66 Türkçe ipuçlu</strong> Kolay veya saf İngilizce Zor modda AMM adımlarını sıraya dizin; emniyeti atlarsanız <strong>Safety Interlock</strong> tetiklenir!
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/15">
+                <span class="mono-code text-[11px] text-emerald-200">SHY-66 / AMM Görevleri</span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 group-hover:bg-white group-hover:text-[#065f46] font-extrabold text-xs shadow transition-all">
+                  <span>Başlat</span>
+                  <i class="ti ti-arrow-up-right text-sm"></i>
                 </span>
               </div>
             </div>

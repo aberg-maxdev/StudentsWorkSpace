@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AMM Procedure Sequencer — B737-800 Safety Interlock Trainer</title>
+  <style>
+    :root {
+      --bg: #060a11;
+      --panel: #0f172a;
+      --panel-light: #1e293b;
+      --border: rgba(56, 189, 248, 0.3);
+      --accent: #38bdf8;
+      --navy: #003b8e;
+      --safe: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 12% 92%, rgba(0, 59, 142, 0.3) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px),
+        #060a11;
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP INSTITUTIONAL BAR */
+    .topbar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(2, 132, 199, 0.18);
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transition: all 0.15s ease;
+    }
+
+    .portal-link:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .uni-badge {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .uni-badge strong {
+      display: block;
+      color: #f8fafc;
+    }
+
+    .uni-badge span {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      flex: 1;
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* BRIEFING SCREEN */
+    #briefing-screen {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #briefing-screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #22c55e,
+        #22c55e 12px,
+        #0f172a 12px,
+        #0f172a 24px
+      );
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .tag.safe {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+
+    .tag.warn {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #4ade80;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .rule-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .rule-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-card p {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.48;
+    }
+
+    .setup-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .setup-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* ACTIVE WORKBENCH */
+    #workbench {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* HUD */
+    .shift-hud {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-val.timer {
+      color: var(--accent);
+    }
+
+    .exit-btn {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exit-btn:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* TASK JOB CARD HEADER */
+    .job-card-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 6px solid #38bdf8;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .job-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ata-badge {
+      background: #0284c7;
+      color: #fff;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .zone-badge {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .difficulty-pill {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .difficulty-pill.hard {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .job-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .job-warning {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    /* SHY-66 TURKISH MAINTENANCE HINT BOX (EASY MODE ONLY) */
+    .shy66-hint-box {
+      margin-top: 4px;
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e0f2fe;
+    }
+
+    .shy66-hint-box strong {
+      color: #38bdf8;
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .interlock-status-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #090d16;
+      border: 1px solid #334155;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .interlock-led {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .interlock-led.tripped {
+      background: #ef4444;
+      box-shadow: 0 0 12px #ef4444;
+      animation: pulse 0.5s infinite;
+    }
+
+    /* TWO-COLUMN SEQUENCING BOARD */
+    .seq-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .board-col {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 360px;
+    }
+
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    /* STEP CARDS */
+    .step-card {
+      background: #1e293b;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .step-card:hover {
+      transform: translateX(3px);
+      border-color: #38bdf8;
+      background: #243247;
+    }
+
+    .step-card.safety-hint {
+      border-left: 4px solid #f59e0b;
+    }
+
+    .step-card.placed {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: #22c55e;
+      cursor: default;
+      animation: slideIn 0.2s ease-out;
+    }
+
+    .step-card.placed:hover {
+      transform: none;
+    }
+
+    .step-card.tripped-shake {
+      border-color: #ef4444 !important;
+      background: rgba(239, 68, 68, 0.22) !important;
+      animation: shake 0.35s ease;
+    }
+
+    .step-num-badge {
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #38bdf8;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-card.placed .step-num-badge {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .verb-kw {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    /* SAFETY INTERLOCK ALERT BANNER */
+    #interlock-alert {
+      display: none;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1.5px solid #ef4444;
+      border-radius: 12px;
+      padding: 13px 18px;
+      color: #fecaca;
+      font-size: 13.5px;
+      line-height: 1.48;
+      flex-direction: column;
+      gap: 6px;
+      animation: slideIn 0.2s ease-out;
+    }
+
+    .study-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* TASK COMPLETE BAR */
+    #complete-bar {
+      display: none;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1.5px solid #22c55e;
+      border-radius: 12px;
+      padding: 13px 18px;
+      color: #bbf7d0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .next-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .next-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* END MODAL */
+    #end-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .end-card {
+      width: min(740px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .end-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .end-kpi {
+      background: #1e293b;
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      text-align: center;
+    }
+
+    .end-kpi small {
+      display: block;
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .end-kpi strong {
+      font-size: 17px;
+      color: #4ade80;
+    }
+
+    .time-analysis-box {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+    }
+
+    .sum-row {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #334155;
+      border-left: 4px solid #22c55e;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .sum-row.had-trip {
+      border-left-color: #f59e0b;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 820px) {
+      .seq-board {
+        grid-template-columns: 1fr;
+      }
+      .end-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .uni-badge {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <header class="topbar">
+    <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/index.html" class="portal-link">
+      ← Back to StudentsWorkSpace Portal
+    </a>
+    <div class="uni-badge">
+      <strong>Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi</strong>
+      <span>Instructor Alper Burak Erginer · Aviation English I (Module D, L, P &amp; X)</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. BRIEFING SCREEN -->
+    <section id="briefing-screen">
+      <div class="tag-row">
+        <span class="tag">SHY-66 / FAA Part-147</span>
+        <span class="tag safe">B737-800 AMM Task Cards</span>
+        <span class="tag warn">Safety Interlock Enforcement</span>
+      </div>
+
+      <h1 class="hero-title">
+        AMM Procedure Sequencer: <span>Safety Interlock</span>
+      </h1>
+
+      <p class="hero-desc">
+        Boeing 737-800 Uçak Bakım El Kitabı (AMM) prosedürlerini doğru teknik ve emniyet sırasıyla uygulayın. Sol taraftaki karışık bakım kartlarına dokunarak sağ tarafta <strong>Yetkili Uygulama Sırasını</strong> oluşturun. Emniyet tedbirlerini (basınç tahliyesi, devre kesici emniyeti, iniş takımı kilit pimleri) atlarsanız <strong>Safety Interlock</strong> devreye girer!
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3 style="color:#4ade80;">🟢 Kolay Mod (SHY-66 Türkçe İpuçlu)</h3>
+          <p>Her bakım görevi için <strong>SHY-66 terminolojisine</strong> uygun Türkçe teknik bakım ipuçları verilir; emniyet adımları ve bakım fiilleri vurgulanır.</p>
+        </div>
+        <div class="rule-card">
+          <h3 style="color:#f87171;">🔴 Zor Mod (Saf Teknik İngilizce)</h3>
+          <p>Türkçe bakım ipuçları ve renkli emniyet vurguları gizlenir. Gerçek hangardaki gibi yalnızca İngilizce AMM metnini okuyarak sırayı kurarsınız (+%25 Puan).</p>
+        </div>
+        <div class="rule-card">
+          <h3 style="color:#fbbf24;">⚠ Emniyet Kilidi (Safety Interlock)</h3>
+          <p>Basınç tahliyesi veya devre kesici (C/B) emniyeti alınmadan söküm adımına geçilirse emniyet uyarısı tetiklenir ve ilgili ders kitabının modülüne yönlendirilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="setup-bar">
+        <select id="mode-select" class="setup-select" title="Zorluk Seviyesi Seçin">
+          <option value="EASY">Kolay Mod (SHY-66 Türkçe Bakım İpuçlu · 40s Hedef)</option>
+          <option value="HARD">Zor Mod (Saf İngilizce AMM · İpuçsuz · 30s Hedef)</option>
+        </select>
+
+        <select id="count-select" class="setup-select" title="Görev Sayısı Seçin">
+          <option value="4">4 AMM Görevi (Hızlı Tekrar)</option>
+          <option value="8">8 AMM Görevi (Tam Part-147 / SHY-66 Testi)</option>
+        </select>
+
+        <button type="button" class="start-btn" id="start-btn">
+          AMM ÇALIŞMA TEZGAHINI BAŞLAT →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE WORKBENCH -->
+    <section id="workbench">
+      <div class="shift-hud">
+        <div class="hud-stats">
+          <div class="hud-item">
+            <span class="hud-label">Case Elapsed</span>
+            <span class="hud-val timer" id="task-clock">0.0s</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Total Time</span>
+            <span class="hud-val" id="total-clock">00:00</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-val" id="score-val">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">AMM Task</span>
+            <span class="hud-val" id="task-progress">1 / 8</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Zero-Trip Streak</span>
+            <span class="hud-val" style="color:#4ade80;" id="streak-val">0🛡️</span>
+          </div>
+        </div>
+
+        <button type="button" class="exit-btn" id="exit-btn">✕ Exit Workbench</button>
+      </div>
+
+      <!-- AMM JOB CARD HEADER -->
+      <div class="job-card-header">
+        <div class="job-meta">
+          <div class="job-badges">
+            <span class="ata-badge" id="job-ata">ATA 29-11-04</span>
+            <span class="zone-badge" id="job-zone">ZONE 195 · LH MLG WHEEL WELL</span>
+            <span class="difficulty-pill" id="mode-pill">KOLAY MOD · SHY-66 İPUCU</span>
+          </div>
+          <h2 class="job-title" id="job-title">System A Hydraulic Pressure Module Filter Replacement</h2>
+          <p class="job-warning" id="job-caution">WARNING: System A operates at 3,000 PSI. Depressurize reservoir before loosening filter bowl.</p>
+
+          <!-- SHY-66 TURKISH MAINTENANCE HINT (ONLY IN EASY MODE) -->
+          <div class="shy66-hint-box" id="shy66-hint-box">
+            <strong>🔧 SHY-66 Teknik Bakım İpucu (Uygulama Sırası Rehberi)</strong>
+            <span id="shy66-hint-text">İpucu yükleniyor...</span>
+          </div>
+        </div>
+
+        <div class="interlock-status-box">
+          <span class="interlock-led" id="interlock-led"></span>
+          <div>
+            <div style="font-size:10px; color:#94a3b8;">SAFETY INTERLOCK</div>
+            <strong id="interlock-text" style="color:#4ade80;">ARMED · NOMINAL</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN SEQUENCING BOARD -->
+      <div class="seq-board">
+        <!-- LEFT: SHUFFLED PROCEDURE STEPS -->
+        <div class="board-col">
+          <div class="col-header">
+            <span>Unordered AMM Task Steps</span>
+            <span id="remaining-count" style="color:#38bdf8;">6 Remaining</span>
+          </div>
+          <div class="cards-stack" id="pool-stack"></div>
+        </div>
+
+        <!-- RIGHT: ORDERED SIGN-OFF SEQUENCE -->
+        <div class="board-col" style="border-color: rgba(34, 197, 94, 0.35);">
+          <div class="col-header">
+            <span style="color:#4ade80;">Authorized Execution Sequence</span>
+            <span id="placed-count" style="color:#4ade80;">0 / 6 Placed</span>
+          </div>
+          <div class="cards-stack" id="ordered-stack"></div>
+        </div>
+      </div>
+
+      <!-- SAFETY INTERLOCK TRIPPED ALERT -->
+      <div id="interlock-alert">
+        <div id="interlock-msg"></div>
+        <div id="interlock-tr-note" style="font-size:12.5px; color:#fde68a;"></div>
+        <div class="study-ref-pill" id="interlock-ref">📘 English for Aircraft 1 Review: Module D &amp; L</div>
+      </div>
+
+      <!-- TASK COMPLETE BANNER -->
+      <div id="complete-bar">
+        <div id="complete-msg" style="font-size:13.5px; line-height:1.45;"></div>
+        <button type="button" class="next-btn" id="next-task-btn">Next AMM Task →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- END OF ASSESSMENT MODAL -->
+  <div id="end-modal">
+    <div class="end-card">
+      <div style="text-align:center;">
+        <span class="tag safe">SHY-66 / Part-145 Bakım Değerlendirmesi</span>
+        <h2 style="font-size:22px; font-weight:900; margin-top:8px;">AMM Prosedür Sıralama Raporu</h2>
+        <p style="font-size:13px; color:#94a3b8; margin-top:4px;" id="end-rank">Onaylayıcı Personel Değerlendirmesi</p>
+      </div>
+
+      <div class="end-kpis">
+        <div class="end-kpi"><small>Toplam Puan</small><strong id="end-score">0</strong></div>
+        <div class="end-kpi"><small>Hatasız Prosedür</small><strong id="end-clean">0 / 0</strong></div>
+        <div class="end-kpi"><small>Hedef / Gerçek Süre</small><strong id="end-time" style="color:#38bdf8;">0s / 0s</strong></div>
+        <div class="end-kpi"><small>Emniyet Kilidi İhlali</small><strong id="end-trips" style="color:#fbbf24;">0</strong></div>
+      </div>
+
+      <div class="time-analysis-box" id="time-commentary"></div>
+
+      <div class="summary-list" id="summary-list"></div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="exit-btn" id="modal-briefing-btn" style="padding:11px 16px;">Giriş Ekranına Dön</button>
+        <button type="button" class="start-btn" id="modal-restart-btn" style="padding:11px 20px; font-size:14px;">Yeni Değerlendirme →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 8 REALISTIC B737-800 AMM TASKS WITH SHY-66 TURKISH MAINTENANCE GUIDANCE
+    const ammTasks = [
+      {
+        ata: "ATA 29-11-04",
+        zone: "ZONE 195 · LH MLG WHEEL WELL",
+        title: "Hydraulic System A Pressure Module Filter Replacement",
+        caution: "WARNING: System A operates at 3,000 PSI. Depressurize reservoir before loosening filter bowl.",
+        shy66Hint: "1) Önce elektrik beslemesini kesmek için ilgili devre kesiciyi (circuit breaker) açıp emniyet kelepçesi (collar) takın. 2) Hidrolik rezervuar hava basıncını tahliye edip (depressurize) göstergenin 0 PSI olduğunu doğrulayın. 3) Filtre haznesini söküp eski elemanı çıkarın, yeni O-ring contaları hidrolik sıvısı ile yağlayıp yeni elemanı takın. 4) Hazneyi torklayıp emniyet teli (lockwire) çekin ve son olarak sisteme basınç verip kaçak kontrolü yapın.",
+        bookRef: "Part 1 · Module D (Safety Warnings & Sequence, pp. 26–33) & Part 2 · Module L (Verbs: depressurize, torque, pp. 82–87)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Open and collar the System A Electric Motor-Driven Pump (EMDP) circuit breaker on P6 panel.",
+            hazard: "ELECTRICAL HAZARD: You attempted to service a live hydraulic pump circuit before isolating and collaring the circuit breaker!",
+            trNote: "SHY-66 Kuralı: Hidrolik pompa devresine müdahale etmeden önce ilgili devre kesici (C/B) açılmalı ve emniyet kelepçesi (collar) takılmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Release air pressure from Hydraulic System A reservoir and verify pressure gauge reads 0 PSI.",
+            hazard: "HIGH-PRESSURE FLUID INJURY: Never loosen a hydraulic filter bowl while the reservoir and manifold remain pressurized at 3,000 PSI!",
+            trNote: "SHY-66 Kuralı: 3.000 PSI basınç altındaki hidrolik hat tahliye edilmeden (0 PSI doğrulanmadan) filtre haznesi kesinlikle gevşetilmez."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Place a drip pan beneath the pressure module, unscrew the filter bowl, and remove the used filter element.",
+            hazard: "SEQUENCE ERROR: Complete electrical isolation and system depressurization before removing the filter bowl.",
+            trNote: "Sıra Hatası: Filtre haznesini sökmeden önce elektrik izolasyonu ve basınç tahliyesi tamamlanmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Lubricate new O-ring packings with clean BMS 3-11 hydraulic fluid and install the new filter element.",
+            hazard: "SEQUENCE ERROR: Remove the old element and prepare the housing before installing the new filter and lubricated seals.",
+            trNote: "Sıra Hatası: Yeni filtre elemanını ve yağlanmış O-ring contaları takmadan önce eski eleman çıkarılmalıdır."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Install the filter bowl, torque to 450 in-lbs, and secure with corrosion-resistant lockwire.",
+            hazard: "SEQUENCE ERROR: Install the filter element and seals before torquing and lockwiring the filter bowl.",
+            trNote: "Sıra Hatası: Hazne torklanıp emniyet teli (lockwire) çekilmeden önce filtre elemanı yerine takılmalıdır."
+          },
+          {
+            order: 6, isSafety: false,
+            text: "Remove the circuit breaker collar, pressurize System A, and check the module for external leaks.",
+            hazard: "PREMATURE PRESSURIZATION: Do not restore electrical power or pressurize the system until the bowl is torqued and lockwired!",
+            trNote: "Erken Basınçlandırma: Hazne torklanıp emniyet teli çekilmeden devre kesici kelepçesi çıkarılmaz ve sisteme basınç verilmez."
+          }
+        ]
+      },
+      {
+        ata: "ATA 32-41-01",
+        zone: "ZONE 730 · RH MAIN LANDING GEAR",
+        title: "Main Landing Gear Wheel & Tire Assembly Replacement",
+        caution: "WARNING: Install gear downlock pins and deflate tire prior to removing axle nut.",
+        shy66Hint: "1) İniş takımlarının kazara katlanmasını önlemek için önce yer emniyet pimlerini (ground lock pins) takın ve karşı tekerleklere takoz (chock) koyun. 2) Aks krikosu (axle jack) ile tekerleği yerden kesin. 3) Aks somununu sökmeden önce lastik havasını tamamen indirin (deflate). 4) Somunu söküp tekerleği çıkarın, yeni tekerleği takıp torklayın ve kilitleyin. 5) Krikoyu indirip lastiği 205 PSI değerine şişirin.",
+        bookRef: "Part 1 · Module D (Imperative Instructions, pp. 26–33) & Part 4 · Module X (Simplified Technical English, pp. 198–205)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Install landing gear ground lock pins in nose and main gear downlock mechanisms and chock opposite wheels.",
+            hazard: "COLLAPSE HAZARD: Always install downlock pins and chock opposite wheels before jacking or working on landing gear!",
+            trNote: "SHY-66 Kuralı: İniş takımı krikoya alınmadan önce burun ve ana iniş takımı yer emniyet pimleri takılmalı, karşı tekerlekler takozlanmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Place axle jack under the RH main gear jacking pad and raise the wheel clear of the ramp surface.",
+            hazard: "SEQUENCE ERROR: Install ground lock pins and chocks before jacking the landing gear.",
+            trNote: "Sıra Hatası: Uçağı krikoya kaldırmadan önce emniyet pimleri ve tekerlek takozları yerleştirilmelidir."
+          },
+          {
+            order: 3, isSafety: true,
+            text: "Deflate the tire completely using a valve core depressor tool before loosening the axle nut.",
+            hazard: "EXPLOSIVE SEPARATION HAZARD: Never remove an axle nut or wheel tie-bolts while the tire is inflated to 200 PSI!",
+            trNote: "SHY-66 Kuralı: Lastik basıncı tamamen boşaltılmadan (deflate) aks somunu kesinlikle gevşetilmez; jant yarılarının fırlama tehlikesi vardır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Remove the axle nut locking bolt, unscrew the axle nut, and slide the wheel assembly off the axle.",
+            hazard: "SEQUENCE ERROR: Jack the gear and deflate the tire completely before removing the axle nut.",
+            trNote: "Sıra Hatası: Aks somununu sökmeden önce iniş takımı krikoya alınmalı ve lastik havası tamamen indirilmelidir."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Clean and inspect the axle journal, install the serviceable wheel assembly, and torque the axle nut.",
+            hazard: "SEQUENCE ERROR: Remove the unserviceable wheel assembly before installing and torquing the replacement wheel.",
+            trNote: "Sıra Hatası: Faal tekerleği takıp torklamadan önce gayrifaal tekerlek akstan çıkarılmalıdır."
+          },
+          {
+            order: 6, isSafety: false,
+            text: "Install the axle nut locking bolt, lower the aircraft off the axle jack, and inflate tire to 205 PSI.",
+            hazard: "SEQUENCE ERROR: Torque and lock the axle nut before lowering the aircraft from the jack.",
+            trNote: "Sıra Hatası: Uçağı krikodan indirmeden önce aks somunu torklanmalı ve emniyet cıvatası takılmalıdır."
+          }
+        ]
+      },
+      {
+        ata: "ATA 28-22-02",
+        zone: "ZONE 145 · CENTER WING TANK",
+        title: "Center Tank Fuel Boost Pump Cartridge Replacement",
+        caution: "WARNING: De-energize fuel pump C/B and verify center tank is defueled before opening sump.",
+        shy66Hint: "1) Kıvılcım riskini önlemek için önce yakıt besleme pompası devre kesicisini (C/B) çekip 'ÇALIŞTIRMAYIN' ikaz etiketi (placard) asın. 2) Merkez yakıt tankını tamamen boşaltın (defuel) ve uçağa statik topraklama kablosu (grounding cable) bağlayın. 3) Elektrik fişini ve bağlantı cıvatalarını söküp arızalı pompa kartuşunu çıkarın. 4) Yeni contalarla faal kartuşu takıp torklayın, ardından yakıt ikmali yapıp kaçak ve çalışma testi uygulayın.",
+        bookRef: "Part 2 · Module L (Maintenance Verbs: defuel, purge, disconnect, pp. 82–87) & Part 3 · Module P (Passive Voice, pp. 120–129)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Pull and tag the Center Tank Fuel Boost Pump circuit breaker and attach a DO NOT OPERATE placard.",
+            hazard: "SPARK / IGNITION HAZARD: Isolate and tag the boost pump circuit breaker before draining or opening any fuel tank component!",
+            trNote: "SHY-66 Kuralı: Yakıt tankı komponentlerine müdahale etmeden önce ilgili devre kesici çekilmeli ve ikaz etiketi (tag/placard) takılmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Defuel the center wing tank completely and connect an approved electrostatic grounding cable to the aircraft.",
+            hazard: "FUEL SPILL & STATIC HAZARD: Defuel the tank and bond/ground the aircraft before removing the pump cartridge!",
+            trNote: "SHY-66 Kuralı: Pompa kartuşunu sökmeden önce tank yakıtı tamamen boşaltılmalı ve uçağa statik topraklama kablosu bağlanmalıdır."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Disconnect the electrical cannon plug and remove the mounting bolts securing the pump cartridge.",
+            hazard: "SEQUENCE ERROR: Complete C/B isolation and tank defueling before disconnecting the pump cartridge.",
+            trNote: "Sıra Hatası: Pompa elektrik konnektörünü ve cıvatalarını sökmeden önce C/B izolasyonu ve yakıt tahliyesi tamamlanmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Withdraw the defective cartridge from the canister housing and inspect the O-ring sealing surface.",
+            hazard: "SEQUENCE ERROR: Disconnect the cannon plug and mounting bolts before withdrawing the cartridge.",
+            trNote: "Sıra Hatası: Kartuşu yuvasından çekmeden önce elektrik fişi ve bağlantı cıvataları sökülmelidir."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Install the serviceable boost pump cartridge with new packing seals, torque bolts, and reconnect plug.",
+            hazard: "SEQUENCE ERROR: Remove the old cartridge and inspect the housing before installing the replacement unit.",
+            trNote: "Sıra Hatası: Yeni kartuşu takmadan önce arızalı kartuş çıkarılmalı ve O-ring sızdırmazlık yüzeyi kontrol edilmelidir."
+          },
+          {
+            order: 6, isSafety: false,
+            text: "Remove C/B tag, refuel tank, run boost pump operational check, and verify zero fuel seepage.",
+            hazard: "PREMATURE FUELING: Install and torque the replacement pump cartridge before refueling or energizing the pump!",
+            trNote: "Erken Yakıt İkmali: Yeni pompa kartuşu yerine takılıp torklanmadan tanka yakıt alınmaz ve pompaya enerji verilmez."
+          }
+        ]
+      },
+      {
+        ata: "ATA 36-11-05",
+        zone: "ZONE 412 · NO. 1 ENGINE STRUT",
+        title: "Engine Bleed Air Pressure Regulating & Shutoff Valve (PRSOV) Removal",
+        caution: "WARNING: Hot high-pressure bleed air (450°F / 45 PSI). Isolate APU and crossbleed air before disconnecting ducts.",
+        shy66Hint: "1) Yüksek sıcaklık ve basınç yanıklarını önlemek için önce APU'yu kapatın, pnömatik izolasyon valfini (Isolation Valve) kapatın ve kanal basınç göstergelerinin 0 PSI olduğunu doğrulayın. 2) Motor 1 Bleed Air kontrol devre kesicisini açıp kelepçeleyin. 3) Elektrik konnektörlerini ve algılama hatlarını (sense lines) ayırın. 4) V-band kelepçeleri gevşetip PRSOV valfini sökün ve yabancı madde girişini (FOD) önlemek için açık kanallara hemen körleme kapağı (blanking cap) takın.",
+        bookRef: "Part 1 · Module D (Sequential Warnings, pp. 26–33) & Part 2 · Module G (Prefixes: depressurize, disconnect, pp. 42–47)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Shut down APU, close the Pneumatic Isolation Valve, and verify 0 PSI on both duct pressure indicators.",
+            hazard: "THERMAL & PRESSURE BURN HAZARD: Never open a pneumatic V-band clamp while APU or ground bleed air is pressurizing the manifold!",
+            trNote: "SHY-66 Kuralı: Pnömatik hat basıncı 0 PSI olmadan V-band kelepçeleri açmak ciddi yanık ve basınç yaralanmasına yol açar."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Open and collar the Engine 1 Bleed Air Control circuit breaker on the P18 panel.",
+            hazard: "ELECTRICAL HAZARD: Isolate and collar the bleed control circuit breaker before disconnecting valve wiring!",
+            trNote: "SHY-66 Kuralı: Valf elektrik tesisatını sökmeden önce P18 panelindeki ilgili devre kesici açılıp kelepçelenmelidir."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Disconnect the electrical harness connectors and sense lines from the PRSOV actuator.",
+            hazard: "SEQUENCE ERROR: Isolate pneumatic pressure and electrical power before disconnecting sense lines and connectors.",
+            trNote: "Sıra Hatası: Elektrik soketleri ve basınç algılama hatları sökülmeden önce pnömatik ve elektriksel izolasyon sağlanmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Loosen the upstream and downstream V-band duct clamps and remove the PRSOV from the pylon.",
+            hazard: "SEQUENCE ERROR: Disconnect electrical connectors and sense lines before loosening the V-band duct clamps.",
+            trNote: "Sıra Hatası: V-band kanal kelepçelerini gevşetmeden önce elektrik bağlantıları ve algılama hatları ayrılmalıdır."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Install protective blanking caps on open pneumatic ducts immediately to prevent FOD entry.",
+            hazard: "FOD CONTAMINATION HAZARD: Cap open engine bleed ducts immediately after removing the valve!",
+            trNote: "FOD Önleme Kuralı: Valf söküldükten hemen sonra açıkta kalan pnömatik kanallara koruyucu körleme kapakları (blanking caps) takılmalıdır."
+          }
+        ]
+      },
+      {
+        ata: "ATA 35-11-01",
+        zone: "ZONE 112 · FWD E&E COMPARTMENT",
+        title: "Crew Oxygen Cylinder Replacement",
+        caution: "WARNING: Keep oil, grease, and hydrocarbon solvents strictly away from high-pressure oxygen fittings (1,850 PSI).",
+        shy66Hint: "1) Önce oksijen tüpü kesme valfini (shutoff valve) tamamen kapatın ve hat basıncını yavaşça tahliye edin. 2) Saf oksijen yağ ve gresle temas ettiğinde patlayıcı yanma oluşturduğu için ellerinizin ve takımların tamamen yağsız olduğunu doğrulayın. 3) Yüksek basınç besleme hattını söküp portları tapalayın. 4) Tüp bağlama kayışlarını açıp boş tüpü çıkarın, dolu tüpü takıp özel kaçak tespit sıvısıyla kontrol edin.",
+        bookRef: "Part 4 · Module X (Simplified Technical English Safety Rules, pp. 198–205) & Part 1 · Module D (pp. 26–33)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Close the crew oxygen cylinder shutoff valve completely and bleed residual line pressure slowly.",
+            hazard: "EXPLOSIVE FIRE HAZARD: Close the cylinder valve and bleed line pressure before loosening any high-pressure oxygen fitting!",
+            trNote: "SHY-66 Kuralı: 1.850 PSI oksijen rakorları gevşetilmeden önce tüp valfi kapatılmalı ve hat basıncı yavaşça boşaltılmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Verify tools and hands are completely free of oil, grease, or hydraulic fluid.",
+            hazard: "COMBUSTION HAZARD: Hydrocarbons react violently with pure oxygen—verify oil-free cleanliness before disconnecting lines!",
+            trNote: "SHY-66 Kuralı: Hidrokarbon (yağ, gres, hidrolik) kalıntıları saf oksijenle şiddetli patlama yaratır; söküm öncesi mutlak temizlik doğrulanmalıdır."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Disconnect the high-pressure supply line and overboard discharge indicator line, then cap all ports.",
+            hazard: "SEQUENCE ERROR: Close the cylinder valve and verify oil-free cleanliness before disconnecting oxygen lines.",
+            trNote: "Sıra Hatası: Oksijen hatlarını sökmeden önce tüp valfi kapatılmalı ve yağsızlık kontrolü yapılmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Release the quick-disconnect mounting straps and remove the empty oxygen cylinder from the rack.",
+            hazard: "SEQUENCE ERROR: Disconnect and cap the supply lines before unstrapping the cylinder from its rack.",
+            trNote: "Sıra Hatası: Tüpü rafından çıkarmadan önce besleme hatları sökülüp ağızları kapatılmalıdır."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Install the serviced oxygen cylinder (1,850 PSI), reconnect lines, open valve slowly, and leak-test with MIL-PRF-25567 solution.",
+            hazard: "SEQUENCE ERROR: Remove the depleted cylinder before installing and leak-testing the replacement cylinder.",
+            trNote: "Sıra Hatası: Yeni tüpü takıp onaylı kaçak tespit solüsyonuyla test etmeden önce boş tüp yerinden çıkarılmalıdır."
+          }
+        ]
+      },
+      {
+        ata: "ATA 27-51-03",
+        zone: "ZONE 540 · LH WING TRAILING EDGE",
+        title: "Trailing Edge Flap Ballscrew Actuator Lubrication & Rigging Check",
+        caution: "WARNING: Install flap control lever lock and clear all personnel from trailing edge surfaces before moving flaps.",
+        shy66Hint: "1) Firar kenarı (trailing edge) flap mekanizmasında ezilme riskini önlemek için önce Hidrolik Sistem B basıncını tahliye edin ve kokpit flap koluna 'FLAPLARI ÇALIŞTIRMAYIN' ikaz etiketi asın. 2) Erişim panellerini açıp vidalı mil (ballscrew) üzerindeki eski gresi temizleyin. 3) Mil dişlerini aşınma ve korozyona karşı kontrol edin. 4) Onaylı BMS 3-33 gresi uygulayın, son olarak ikaz etiketini kaldırıp flapları 0°–40° arası çalıştırarak test edin.",
+        bookRef: "Part 1 · Module D (Maintenance Instructions, pp. 26–33) & Part 2 · Module L (Verbs: inspect, lubricate, cycle, pp. 82–87)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Verify hydraulic System B is depressurized and attach a DO NOT OPERATE FLAPS tag to the cockpit flap lever.",
+            hazard: "CRUSHING HAZARD: Never work near flap ballscrews or tracks without locking/tagging the cockpit flap lever!",
+            trNote: "SHY-66 Kuralı: Flap vidalı milleri (ballscrew) üzerinde çalışmadan önce Sistem B basıncı alınmalı ve kokpit koluna ikaz etiketi asılmalıdır."
+          },
+          {
+            order: 2, isSafety: false,
+            text: "Open the trailing edge flap drive access panels and clean old grease from the ballscrew threads.",
+            hazard: "SEQUENCE ERROR: Secure and tag the cockpit flap control lever before opening drive access panels.",
+            trNote: "Sıra Hatası: Erişim panellerini açmadan önce kokpit flap kolu emniyete alınmalıdır."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Inspect the ballscrew raceways for pitting, corrosion, or excessive backlash.",
+            hazard: "SEQUENCE ERROR: Clean old grease from the ballscrew threads before inspecting the raceways.",
+            trNote: "Sıra Hatası: Korozyon ve boşluk kontrolü yapmadan önce eski gres temizlenmelidir."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Apply approved BMS 3-33 grease evenly along the full travel length of the ballscrew.",
+            hazard: "SEQUENCE ERROR: Clean and inspect the ballscrew threads before applying new BMS 3-33 grease.",
+            trNote: "Sıra Hatası: Yeni gres uygulamadan önce vidalı mil temizlenip gözle muayene edilmelidir."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Clear the wing area, remove the cockpit tag, pressurize System B, and cycle flaps 0° to 40° to verify smooth travel.",
+            hazard: "PREMATURE OPERATION: Complete cleaning, inspection, and lubrication before removing the tag and cycling the flaps!",
+            trNote: "Erken Çalıştırma: Temizlik, kontrol ve yağlama tamamlanmadan etiket çıkarılmaz ve flaplar hareket ettirilmez."
+          }
+        ]
+      },
+      {
+        ata: "ATA 24-31-02",
+        zone: "ZONE 115 · MAIN E&E BAY",
+        title: "Transformer Rectifier Unit (TR-1) Replacement",
+        caution: "WARNING: 115V AC 3-phase input power. Remove external power and battery power before disconnecting TR busbars.",
+        shy66Hint: "1) Elektrik çarpmasını önlemek için önce harici yer gücünü (external power) ayırın, batarya anahtarını OFF konumuna alın ve TR-1 giriş devre kesicilerini açın. 2) Multimetre ile TR-1 terminallerinde 0V AC ve 0V DC olduğunu ölçerek doğrulayın. 3) AC giriş fişini ve DC çıkış barasını (busbar) sökün. 4) Arızalı üniteyi kızaktan çıkarıp faal TR-1 ünitesini takın, baraları torklayın ve enerji verip 28V DC çıkışını kontrol edin.",
+        bookRef: "Part 1 · Module D (Electrical Safety Instructions, pp. 26–33) & Part 2 · Module M (Obligation 'must', pp. 88–97)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Disconnect external ground AC power, place the Battery Switch to OFF, and open the TR-1 input circuit breakers.",
+            hazard: "ELECTROCUTION HAZARD: Disconnect external AC power and open input C/Bs before touching TR-1 terminal busbars!",
+            trNote: "SHY-66 Kuralı: TR ünitesi baralarına dokunmadan önce harici AC güç ayrılmalı, batarya kapatılmalı ve giriş devre kesicileri açılmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Verify 0V AC and 0V DC at the TR-1 input/output terminals using a calibrated multimeter.",
+            hazard: "LIVE VOLTAGE HAZARD: Always verify zero voltage with a multimeter before unbolting electrical busbars!",
+            trNote: "SHY-66 Kuralı: Elektriksel baraları sökmeden önce kalibre edilmiş bir multimetre ile terminallerde 0 Volt olduğu mutlaka doğrulanmalıdır."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Disconnect the AC input connector and unbolt the DC output busbar from the TR-1 front panel.",
+            hazard: "SEQUENCE ERROR: Isolate power and verify 0V with a multimeter before disconnecting the busbars.",
+            trNote: "Sıra Hatası: Baraları sökmeden önce güç kesilmeli ve multimetre ile 0V ölçümü yapılmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Release the base hold-down clamps and slide the defective TR-1 unit out of the E&E shelf.",
+            hazard: "SEQUENCE ERROR: Disconnect the AC connector and DC busbar before releasing the hold-down clamps.",
+            trNote: "Sıra Hatası: Sabitleme kelepçelerini açmadan önce AC fişi ve DC barası ayrılmalıdır."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Install the serviceable TR-1, torque busbar nuts, restore power, and verify 28V ± 1V DC on the flight deck meter.",
+            hazard: "SEQUENCE ERROR: Remove the faulty TR-1 unit before installing and energizing the replacement unit.",
+            trNote: "Sıra Hatası: Faal TR-1 ünitesini takıp enerji vermeden önce arızalı ünite raftan çıkarılmalıdır."
+          }
+        ]
+      },
+      {
+        ata: "ATA 73-21-01",
+        zone: "ZONE 415 · NO. 1 ENGINE FAN CASE",
+        title: "EEC (Electronic Engine Control) Channel A/B Operational Bite Test",
+        caution: "CAUTION: Establish clear interphone communication with ground observer and ensure engine intake danger zone is clear.",
+        shy66Hint: "1) Motor hava alığı (intake) ve egzoz tehlike bölgelerinin personel ve FOD açısından temiz olduğunu doğrulayın, yer gözlemcisiyle kulaklık (interphone) bağlantısı kurun. 2) Yakıt kontrol anahtarının (fuel control switch) CUTOFF konumunda olduğunu kontrol edin. 3) Baş üstü paneldeki EEC bakım test anahtarına basarak kanallara enerji verin. 4) CDU üzerinden yer self-testini başlatın ve 'NO FAULTS' mesajını gördükten sonra test anahtarını NORMAL konumuna döndürün.",
+        bookRef: "Part 2 · Module L (Testing & Monitoring Verbs, pp. 82–87) & Part 3 · Module Q (Processes, pp. 130–137)",
+        steps: [
+          {
+            order: 1, isSafety: true,
+            text: "Verify engine intake and exhaust danger zones are clear of personnel and FOD, and establish headset interphone contact.",
+            hazard: "INGESTION / BLAST HAZARD: Clear intake/exhaust zones and establish ground communication before energizing engine control systems!",
+            trNote: "SHY-66 Kuralı: Motor kontrol sistemlerine enerji vermeden önce motor emiş/egzoz tehlike sahası kontrol edilmeli ve yer ekibiyle interphone teması kurulmalıdır."
+          },
+          {
+            order: 2, isSafety: true,
+            text: "Confirm fuel control switch is in CUTOFF and engine start switch is OFF.",
+            hazard: "UNCOMMANDED START HAZARD: Verify the fuel control switch is in CUTOFF before energizing the EEC!",
+            trNote: "SHY-66 Kuralı: EEC sistemine bakım enerjisi verilmeden önce yakıt kontrol anahtarının CUTOFF konumunda olduğu doğrulanmalıdır."
+          },
+          {
+            order: 3, isSafety: false,
+            text: "Press the EEC Maintenance Test switch on the aft overhead panel to supply power to both EEC channels.",
+            hazard: "SEQUENCE ERROR: Verify intake clearance and fuel CUTOFF position before energizing the EEC test switch.",
+            trNote: "Sıra Hatası: EEC test anahtarına basmadan önce saha emniyeti ve yakıt CUTOFF konumu doğrulanmalıdır."
+          },
+          {
+            order: 4, isSafety: false,
+            text: "Access the CDU Engine Maintenance pages and initiate the EEC Ground Self-Test sequence.",
+            hazard: "SEQUENCE ERROR: Energize the EEC channels first before initiating the CDU self-test.",
+            trNote: "Sıra Hatası: CDU üzerinden self-test başlatmadan önce EEC kanallarına enerji verilmelidir."
+          },
+          {
+            order: 5, isSafety: false,
+            text: "Confirm 'NO FAULTS' message on CDU, exit maintenance mode, and return the EEC test switch to NORMAL.",
+            hazard: "SEQUENCE ERROR: Run the CDU self-test before exiting maintenance mode and resetting the test switch.",
+            trNote: "Sıra Hatası: Bakım modundan çıkıp test anahtarını NORMAL konumuna almadan önce CDU testi tamamlanmalıdır."
+          }
+        ]
+      }
+    ];
+
+    // DOM Elements
+    const briefingScreen = document.getElementById("briefing-screen");
+    const workbench = document.getElementById("workbench");
+    const modeSelect = document.getElementById("mode-select");
+    const countSelect = document.getElementById("count-select");
+    const startBtn = document.getElementById("start-btn");
+    const exitBtn = document.getElementById("exit-btn");
+
+    const taskClockEl = document.getElementById("task-clock");
+    const totalClockEl = document.getElementById("total-clock");
+    const scoreValEl = document.getElementById("score-val");
+    const taskProgressEl = document.getElementById("task-progress");
+    const streakValEl = document.getElementById("streak-val");
+
+    const jobAtaEl = document.getElementById("job-ata");
+    const jobZoneEl = document.getElementById("job-zone");
+    const modePillEl = document.getElementById("mode-pill");
+    const jobTitleEl = document.getElementById("job-title");
+    const jobCautionEl = document.getElementById("job-caution");
+    const shy66HintBox = document.getElementById("shy66-hint-box");
+    const shy66HintText = document.getElementById("shy66-hint-text");
+    const interlockLed = document.getElementById("interlock-led");
+    const interlockText = document.getElementById("interlock-text");
+
+    const poolStack = document.getElementById("pool-stack");
+    const orderedStack = document.getElementById("ordered-stack");
+    const remainingCountEl = document.getElementById("remaining-count");
+    const placedCountEl = document.getElementById("placed-count");
+
+    const interlockAlert = document.getElementById("interlock-alert");
+    const interlockMsg = document.getElementById("interlock-msg");
+    const interlockTrNote = document.getElementById("interlock-tr-note");
+    const interlockRef = document.getElementById("interlock-ref");
+
+    const completeBar = document.getElementById("complete-bar");
+    const completeMsg = document.getElementById("complete-msg");
+    const nextTaskBtn = document.getElementById("next-task-btn");
+
+    const endModal = document.getElementById("end-modal");
+    const endScoreEl = document.getElementById("end-score");
+    const endCleanEl = document.getElementById("end-clean");
+    const endTimeEl = document.getElementById("end-time");
+    const endTripsEl = document.getElementById("end-trips");
+    const endRankEl = document.getElementById("end-rank");
+    const timeCommentaryEl = document.getElementById("time-commentary");
+    const summaryListEl = document.getElementById("summary-list");
+    const modalBriefingBtn = document.getElementById("modal-briefing-btn");
+    const modalRestartBtn = document.getElementById("modal-restart-btn");
+
+    let taskDeck = [];
+    let taskHistory = [];
+    let taskIdx = 0;
+    let nextExpectedOrder = 1;
+    let score = 0;
+    let zeroTripStreak = 0;
+    let totalInterlockTrips = 0;
+    let currentTaskTrips = 0;
+    let taskElapsed = 0;
+    let totalElapsed = 0;
+    let timerHandle = null;
+    let isTaskFinished = false;
+
+    // CLEAN TACTILE AUDIO: CLICK SFX & HAZARD BUZZ ONLY
+    let audioCtx = null;
+    function ensureAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playClick() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    function playHazardAlert() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, now);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } catch (e) {}
+    }
+
+    function isEasyMode() {
+      return modeSelect.value === "EASY";
+    }
+
+    function highlightVerbs(text) {
+      if (!isEasyMode()) return text;
+      return text.replace(
+        /\b(Open|Collar|Release|Verify|Place|Unscrew|Remove|Lubricate|Install|Torque|Secure|Pressurize|Check|Chock|Deflate|Clean|Inspect|Lower|Inflate|Pull|Tag|Attach|Defuel|Connect|Disconnect|Withdraw|Refuel|Run|Shut down|Close|Loosen|Cap|Bleed|Apply|Cycle|Confirm|Access|Initiate)\b/g,
+        '<span class="verb-kw">$1</span>'
+      );
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getBenchmarkPerTask() {
+      return isEasyMode() ? 40 : 30;
+    }
+
+    function startAssessment() {
+      clearInterval(timerHandle);
+      playClick();
+
+      const count = Number(countSelect.value);
+      taskDeck = shuffle(ammTasks).slice(0, Math.min(count, ammTasks.length));
+      taskHistory = [];
+      taskIdx = 0;
+      score = 0;
+      zeroTripStreak = 0;
+      totalInterlockTrips = 0;
+      totalElapsed = 0;
+
+      scoreValEl.textContent = "0";
+      streakValEl.textContent = "0🛡️";
+      totalClockEl.textContent = "00:00";
+
+      endModal.style.display = "none";
+      briefingScreen.style.display = "none";
+      workbench.style.display = "flex";
+
+      loadTask();
+
+      timerHandle = setInterval(() => {
+        if (isTaskFinished) return;
+        taskElapsed += 0.1;
+        totalElapsed += 0.1;
+        taskClockEl.textContent = `${taskElapsed.toFixed(1)}s`;
+        totalClockEl.textContent = formatMMSS(totalElapsed);
+      }, 100);
+    }
+
+    function loadTask() {
+      if (taskIdx >= taskDeck.length) {
+        finishAssessment();
+        return;
+      }
+
+      isTaskFinished = false;
+      nextExpectedOrder = 1;
+      currentTaskTrips = 0;
+      taskElapsed = 0;
+      taskClockEl.textContent = "0.0s";
+
+      interlockAlert.style.display = "none";
+      completeBar.style.display = "none";
+      interlockLed.classList.remove("tripped");
+      interlockText.textContent = "ARMED · NOMINAL";
+      interlockText.style.color = "#4ade80";
+
+      const task = taskDeck[taskIdx];
+      const easy = isEasyMode();
+
+      taskProgressEl.textContent = `${taskIdx + 1} / ${taskDeck.length}`;
+      jobAtaEl.textContent = task.ata;
+      jobZoneEl.textContent = task.zone;
+      jobTitleEl.textContent = task.title;
+      jobCautionEl.textContent = task.caution;
+
+      if (easy) {
+        modePillEl.textContent = "KOLAY MOD · SHY-66 İPUCU";
+        modePillEl.className = "difficulty-pill";
+        shy66HintText.textContent = task.shy66Hint;
+        shy66HintBox.style.display = "block";
+      } else {
+        modePillEl.textContent = "ZOR MOD · SAF İNGİLİZCE AMM";
+        modePillEl.className = "difficulty-pill hard";
+        shy66HintBox.style.display = "none";
+      }
+
+      orderedStack.innerHTML = "";
+      poolStack.innerHTML = "";
+
+      const shuffledSteps = shuffle(task.steps);
+      shuffledSteps.forEach(step => {
+        const card = document.createElement("div");
+        const showSafetyBorder = easy && step.isSafety;
+        card.className = `step-card ${showSafetyBorder ? "safety-hint" : ""}`;
+        card.dataset.order = step.order;
+        card.innerHTML = `
+          <span class="step-num-badge">STEP ?</span>
+          <div>${highlightVerbs(step.text)}</div>
+        `;
+
+        card.addEventListener("click", () => handleStepSelection(step, card));
+        poolStack.appendChild(card);
+      });
+
+      updateCounters();
+    }
+
+    function updateCounters() {
+      const total = taskDeck[taskIdx].steps.length;
+      const placed = nextExpectedOrder - 1;
+      remainingCountEl.textContent = `${total - placed} Remaining`;
+      placedCountEl.textContent = `${placed} / ${total} Placed`;
+    }
+
+    function handleStepSelection(step, cardEl) {
+      if (isTaskFinished) return;
+
+      if (step.order === nextExpectedOrder) {
+        playClick();
+        interlockAlert.style.display = "none";
+        interlockLed.classList.remove("tripped");
+        interlockText.textContent = "ARMED · NOMINAL";
+        interlockText.style.color = "#4ade80";
+
+        cardEl.remove();
+
+        const placedCard = document.createElement("div");
+        placedCard.className = "step-card placed";
+        placedCard.innerHTML = `
+          <span class="step-num-badge">0${step.order}</span>
+          <div>${highlightVerbs(step.text)}</div>
+        `;
+        orderedStack.appendChild(placedCard);
+
+        nextExpectedOrder++;
+        updateCounters();
+
+        if (nextExpectedOrder > taskDeck[taskIdx].steps.length) {
+          completeCurrentTask();
+        }
+      } else {
+        playHazardAlert();
+        currentTaskTrips++;
+        totalInterlockTrips++;
+        zeroTripStreak = 0;
+        streakValEl.textContent = "0🛡️";
+
+        score = Math.max(0, score - 60);
+        scoreValEl.textContent = score;
+
+        interlockLed.classList.add("tripped");
+        interlockText.textContent = "INTERLOCK TRIPPED!";
+        interlockText.style.color = "#f87171";
+
+        cardEl.classList.remove("tripped-shake");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("tripped-shake");
+
+        const task = taskDeck[taskIdx];
+        interlockMsg.innerHTML = `<strong>⚠ SAFETY INTERLOCK TRIPPED (-60 PTS):</strong> ${step.hazard}`;
+        interlockTrNote.textContent = isEasyMode() ? `🔧 ${step.trNote}` : "";
+        interlockRef.textContent = `📘 English for Aircraft 1 Review: ${task.bookRef}`;
+        interlockAlert.style.display = "flex";
+      }
+    }
+
+    function completeCurrentTask() {
+      isTaskFinished = true;
+      const task = taskDeck[taskIdx];
+      const durationSec = Number(taskElapsed.toFixed(1));
+      const mult = isEasyMode() ? 1.0 : 1.25;
+
+      let earned = Math.round(200 * mult);
+      if (currentTaskTrips === 0) {
+        zeroTripStreak++;
+        earned += zeroTripStreak * 30;
+      }
+      score += earned;
+
+      scoreValEl.textContent = score;
+      streakValEl.textContent = `${zeroTripStreak}🛡️`;
+
+      interlockLed.classList.remove("tripped");
+      interlockText.textContent = "VERIFIED · CRS READY";
+      interlockText.style.color = "#4ade80";
+
+      taskHistory.push({
+        task,
+        durationSec,
+        trips: currentTaskTrips
+      });
+
+      const tripNote = currentTaskTrips === 0
+        ? "Emniyet kilidi ihlali olmadan tamamlandı!"
+        : `${currentTaskTrips} emniyet kilidi uyarısı ile tamamlandı.`;
+
+      completeMsg.innerHTML = `<strong>✓ AMM PROSEDÜRÜ ONAYLANDI (+${earned} PUAN · ${durationSec}s):</strong> ${tripNote}`;
+      completeBar.style.display = "flex";
+    }
+
+    nextTaskBtn.addEventListener("click", () => {
+      playClick();
+      taskIdx++;
+      loadTask();
+    });
+
+    function finishAssessment() {
+      clearInterval(timerHandle);
+      isTaskFinished = true;
+
+      const totalTasks = taskHistory.length;
+      const cleanCount = taskHistory.filter(t => t.trips === 0).length;
+      const expectedSec = totalTasks * getBenchmarkPerTask();
+      const actualSec = Math.round(totalElapsed);
+
+      let timeBonus = 0;
+      let timeComment = "";
+
+      if (actualSec <= expectedSec) {
+        timeBonus = Math.min(250, Math.round((expectedSec - actualSec) * 2));
+        timeComment = `<strong>⏱ Hangar Bakım Süresi Analizi:</strong> ${totalTasks} AMM görevi için öngörülen gerçekçi süre <strong>${expectedSec}s</strong> iken siz <strong>${actualSec}s</strong> sürede tamamladınız. <strong>+${timeBonus} puan</strong> Zaman Verimliliği Bonusu kazandınız!`;
+      } else {
+        timeComment = `<strong>⏱ Hangar Bakım Süresi Analizi:</strong> Öngörülen hedef süre <strong>${expectedSec}s</strong>; tamamlama süreniz <strong>${actualSec}s</strong> (+${actualSec - expectedSec}s). Emniyet adımlarını dikkatle okumak hangarda kazaları önler; pratik yaptıkça hızınız da artacaktır.`;
+      }
+
+      const finalScore = score + timeBonus;
+      endScoreEl.textContent = `${finalScore} pts`;
+      endCleanEl.textContent = `${cleanCount} / ${totalTasks}`;
+      endTimeEl.textContent = `${expectedSec}s / ${actualSec}s`;
+      endTripsEl.textContent = totalInterlockTrips;
+      timeCommentaryEl.innerHTML = timeComment;
+
+      endRankEl.textContent = totalInterlockTrips === 0
+        ? "Unvan: Baş Teknisyen / B1-B2 Onaylayıcı Personel (Sıfır Emniyet İhlali)"
+        : cleanCount >= Math.ceil(totalTasks / 2)
+          ? "Unvan: Hat Bakım Teknisyeni"
+          : "Unvan: Stajyer Teknisyen — AMM Emniyet Önceliklerini Tekrar Edin (Modül D & L)";
+
+      summaryListEl.innerHTML = "";
+      taskHistory.forEach(entry => {
+        const row = document.createElement("div");
+        row.className = `sum-row ${entry.trips > 0 ? "had-trip" : ""}`;
+        const statusText = entry.trips === 0
+          ? `<span style="color:#4ade80; font-weight:800;">✓ Hatasız Onay (${entry.durationSec}s)</span>`
+          : `<span style="color:#fbbf24; font-weight:800;">⚠ ${entry.trips} Emniyet Kilidi İhlali (${entry.durationSec}s)</span>`;
+
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-family:monospace; margin-bottom:3px;">
+            <strong>${entry.task.ata} · ${entry.task.title}</strong>
+            ${statusText}
+          </div>
+          <div style="font-size:11.5px; color:#94a3b8;">📘 Kaynak: ${entry.task.bookRef}</div>
+        `;
+        summaryListEl.appendChild(row);
+      });
+
+      endModal.style.display = "flex";
+    }
+
+    function exitToBriefing() {
+      clearInterval(timerHandle);
+      playClick();
+      endModal.style.display = "none";
+      workbench.style.display = "none";
+      briefingScreen.style.display = "block";
+    }
+
+    startBtn.addEventListener("click", startAssessment);
+    exitBtn.addEventListener("click", exitToBriefing);
+    modalBriefingBtn.addEventListener("click", exitToBriefing);
+    modalRestartBtn.addEventListener("click", startAssessment);
+  </script>
+</body>
+</html>
