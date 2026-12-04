@@ -192,6 +192,66 @@
     }
     .card h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
 
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .card-header-flex h3 { margin-bottom: 0; }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .game-stat-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .game-stat-card.played {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .game-stat-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .game-stat-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .game-stat-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(203, 213, 225, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .game-score-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .game-play-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .game-play-link:hover { text-decoration: underline; }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -248,7 +308,7 @@
       body { background: #fff; padding: 0; }
       .header-actions, .login-box, .no-print { display: none !important; }
       .header { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; }
-      .card, .kpi-card, .student-banner { border: 1px solid #94a3b8; box-shadow: none; }
+      .card, .kpi-card, .student-banner, .game-stat-card { border: 1px solid #94a3b8; box-shadow: none; }
     }
   </style>
 </head>
@@ -336,6 +396,15 @@
         </table>
       </div>
 
+      <!-- UYGULAMALI TEKNİK SİMÜLASYONLAR & LİDERLİK SIRALAMASI -->
+      <div class="card" id="gamesCard">
+        <div class="card-header-flex">
+          <h3><i class="ti ti-trophy" style="color:#b45309; margin-right:6px;"></i>Uygulamalı Teknik Simülasyon Skorları &amp; Sınıf Sıralaması</h3>
+          <span class="mono" id="gamesSummaryBadge" style="font-size:0.78rem; color:var(--muted);">Simülasyon verileri yükleniyor...</span>
+        </div>
+        <div class="games-grid" id="gamesGridBody"></div>
+      </div>
+
       <div class="card" id="mistakesCard" style="display:none;">
         <h3>Gelişim Alanları — Son Yanlış Yapılan Sorular</h3>
         <table>
@@ -401,8 +470,8 @@
       document.getElementById("loader").style.display = "block";
 
       try {
-        const url = `${GOOGLE_SCRIPT_URL}?action=getReport&studentId=${encodeURIComponent(rawId)}`;
-        const response = await fetch(url);
+        const url = `${GOOGLE_SCRIPT_URL}?action=getReport&studentId=${encodeURIComponent(rawId)}&_t=${Date.now()}`;
+        const response = await fetch(url, { method: "GET", redirect: "follow" });
         const data = await response.json();
 
         document.getElementById("loader").style.display = "none";
@@ -426,11 +495,95 @@
         } catch (e) {}
 
         renderReport(data);
+        loadStudentGameStats(data.student.studentId);
       } catch (err) {
         document.getElementById("loader").style.display = "none";
         document.getElementById("loginSection").style.display = "block";
         errEl.textContent = "Sunucuya bağlanırken bir hata oluştu. Lütfen tekrar deneyin.";
         errEl.style.display = "block";
+      }
+    }
+
+    async function loadStudentGameStats(studentId) {
+      const badgeEl = document.getElementById("gamesSummaryBadge");
+      const gridEl = document.getElementById("gamesGridBody");
+      if (!gridEl || !studentId) return;
+
+      const gamesMeta = [
+        {
+          id: "b737_location",
+          title: "B737-800 Component Location",
+          sub: "70 Parça Konum Simülasyonu (Module B & T)",
+          href: "games/index.html"
+        },
+        {
+          id: "mel_dispatch",
+          title: "MEL & Dispatch Roulette",
+          sub: "Go / No-Go Hat Bakım Kararı (Module M, S & Y)",
+          href: "games/mel-dispatch.html"
+        },
+        {
+          id: "amm_sequencer",
+          title: "AMM Procedure Sequencer",
+          sub: "Safety Interlock Sıralama (Module D, L & P)",
+          href: "games/amm-sequencer.html"
+        }
+      ];
+
+      try {
+        const url = `${GOOGLE_SCRIPT_URL}?action=getLeaderboard&gameId=ALL&studentId=${encodeURIComponent(studentId)}&_t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", redirect: "follow" });
+        const data = await res.json();
+
+        if (data.status !== "ok" || !data.boards) {
+          if (badgeEl) badgeEl.textContent = "Simülasyon verisi alınamadı";
+          return;
+        }
+
+        let playedCount = 0;
+
+        gridEl.innerHTML = gamesMeta.map(g => {
+          const board = data.boards[g.id] || { rank: null, totalPlayers: 0, topList: [] };
+          const myEntry = (board.topList || []).find(item => item.isCurrentUser);
+          const hasPlayed = board.rank !== null;
+          if (hasPlayed) playedCount++;
+
+          const rankPill = hasPlayed
+            ? `<span class="pill pill-pass mono">Sıra: #${board.rank} / ${board.totalPlayers}</span>`
+            : `<span class="pill pill-none mono">Henüz Oynanmadı</span>`;
+
+          const footerHtml = myEntry
+            ? `<div class="game-stat-footer mono">
+                 <span class="game-score-num">${myEntry.score} pts</span>
+                 <span style="font-size:0.76rem; color:var(--muted);">Doğruluk: ${myEntry.accuracy} · ${myEntry.durationSec}s</span>
+               </div>`
+            : hasPlayed
+              ? `<div class="game-stat-footer mono">
+                   <span style="font-size:0.8rem; font-weight:700; color:var(--success);">✓ Kayıtlı Derece (#${board.rank})</span>
+                   <a href="${g.href}" class="game-play-link no-print">Rekoru Geliştir →</a>
+                 </div>`
+              : `<div class="game-stat-footer">
+                   <span style="font-size:0.78rem; color:var(--muted);">Skor kaydı yok</span>
+                   <a href="${g.href}" class="game-play-link no-print">Simülasyonu Aç →</a>
+                 </div>`;
+
+          return `
+            <div class="game-stat-card ${hasPlayed ? "played" : ""}">
+              <div>
+                <div style="margin-bottom:8px;">${rankPill}</div>
+                <div class="game-stat-title">${g.title}</div>
+                <div class="game-stat-sub">${g.sub}</div>
+              </div>
+              ${footerHtml}
+            </div>
+          `;
+        }).join("");
+
+        if (badgeEl) {
+          badgeEl.textContent = `${playedCount} / 3 Simülasyonda Kayıtlı Skor`;
+        }
+      } catch (e) {
+        if (badgeEl) badgeEl.textContent = "Simülasyon tablosuna ulaşılamadı";
       }
     }
 
