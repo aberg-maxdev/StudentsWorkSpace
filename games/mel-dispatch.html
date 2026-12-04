@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MEL & Dispatch Roulette PRO — B737-800 Line Maintenance Command</title>
+  <style>
+    :root {
+      --bg: #060a11;
+      --panel: #0f172a;
+      --panel-light: #1e293b;
+      --border: rgba(56, 189, 248, 0.3);
+      --accent: #38bdf8;
+      --navy: #003b8e;
+      --go: #22c55e;
+      --cond: #f59e0b;
+      --nogo: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --paper: #f8fafc;
+      --ink: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 12% 92%, rgba(0, 59, 142, 0.3) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px),
+        #060a11;
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP INSTITUTIONAL BAR */
+    .topbar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(2, 132, 199, 0.18);
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transition: all 0.15s ease;
+    }
+
+    .portal-link:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .uni-badge {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .uni-badge strong {
+      display: block;
+      color: #f8fafc;
+    }
+
+    .uni-badge span {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      flex: 1;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* BRIEFING SCREEN */
+    #briefing-screen {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #briefing-screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 12px,
+        #0f172a 12px,
+        #0f172a 24px
+      );
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .tag.warn {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .tag.pro {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #38bdf8;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 880px;
+      margin-bottom: 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .rule-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .rule-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-card p {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.48;
+    }
+
+    .setup-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .setup-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* ACTIVE GAME DESK */
+    #game-desk {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* =========================================================
+       LIVE SVG APRON & RUNWAY TELEMETRY RADAR
+       ========================================================= */
+    .apron-radar-panel {
+      background: #070d19;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .apron-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .apron-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .apron-svg-box {
+      width: 100%;
+      height: 112px;
+      background: #050912;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #apron-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aircraft-node {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .active-halo {
+      animation: radarRing 1.6s infinite;
+      transform-origin: center;
+    }
+
+    /* SHIFT HUD */
+    .shift-hud {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-val.timer {
+      color: var(--accent);
+    }
+
+    .hud-val.benchmark {
+      color: #a7f3d0;
+      font-size: 15px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: #334155;
+    }
+
+    .exit-btn {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exit-btn:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* DUAL DOCUMENTS WORKSPACE */
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.22fr;
+      gap: 15px;
+      align-items: stretch;
+    }
+
+    /* LEFT: AIRCRAFT TECHNICAL LOG (ATL) */
+    .atl-card {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(148, 163, 184, 0.13) 24px),
+        #f8fafc;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      border-top: 6px solid #003b8e;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 7px;
+    }
+
+    .doc-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #003b8e;
+    }
+
+    .flight-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .flight-meta div span {
+      display: block;
+      font-size: 10px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    /* MASTER CAUTION + ANNUNCIATOR */
+    .cockpit-panel {
+      background: #0b1120;
+      border: 1.5px solid #334155;
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .master-caution-btn {
+      background: #451a03;
+      border: 2px solid #f59e0b;
+      color: #fbbf24;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.15;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+      animation: pulse 1s infinite;
+      transition: all 0.15s ease;
+    }
+
+    .master-caution-btn.acked {
+      animation: none;
+      background: #1e293b;
+      border-color: #475569;
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    .annun-light {
+      font-family: monospace;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 5px 11px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid #f59e0b;
+      color: #fbbf24;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .annun-light.cyan {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .defect-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .defect-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #b91c1c;
+      margin-bottom: 4px;
+    }
+
+    .defect-text {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #0f172a;
+    }
+
+    .bite-row {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bite-btn {
+      align-self: flex-start;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bite-btn:hover {
+      background: #bae6fd;
+    }
+
+    .bite-result {
+      display: none;
+      font-family: monospace;
+      font-size: 11.5px;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 9px;
+      border-radius: 5px;
+      border-left: 3px solid #0284c7;
+    }
+
+    .flight-condition {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .crs-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 10.5px;
+      color: #64748b;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 5px;
+    }
+
+    /* INK STAMP OVERLAY */
+    .ink-stamp {
+      display: none;
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+      padding: 10px 18px;
+      border: 4px solid;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 15;
+      text-align: center;
+      animation: stampSlam 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-stamp small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .ink-stamp.go { color: #15803d; border-color: #15803d; }
+    .ink-stamp.cond { color: #b45309; border-color: #b45309; }
+    .ink-stamp.nogo { color: #b91c1c; border-color: #b91c1c; }
+
+    /* =========================================================
+       RIGHT: INTERACTIVE BINDER COVER & OPEN MANUAL PAGE
+       ========================================================= */
+    .manual-wrapper {
+      position: relative;
+      display: flex;
+      min-height: 365px;
+    }
+
+    .manual-cover {
+      flex: 1;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
+        linear-gradient(145deg, #003b8e 0%, #0f172a 65%, #090d16 100%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-left: 14px solid #0284c7;
+      border-radius: 6px 16px 16px 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .manual-cover:hover {
+      transform: translateY(-2px) scale(1.005);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 44px rgba(2, 132, 199, 0.35);
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 11px;
+    }
+
+    .cover-doc-code {
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      letter-spacing: 1px;
+    }
+
+    .cover-rev {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .cover-emblem {
+      padding: 14px 0;
+    }
+
+    .cover-emblem h2 {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .cover-emblem p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .cover-cta {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cover-cta strong {
+      font-size: 13.5px;
+      color: #ffffff;
+      display: block;
+    }
+
+    .cover-cta span {
+      font-size: 11.5px;
+      color: #7dd3fc;
+    }
+
+    .open-pill {
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .binder-tabs {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      margin-left: -2px;
+      z-index: 5;
+    }
+
+    .ata-tab {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      padding: 8px 8px;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ata-tab:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .ata-tab.active-tab {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .mel-card {
+      display: none;
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-left: 10px solid #0284c7;
+      border-radius: 6px 14px 14px 6px;
+      padding: 16px 18px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      animation: pageFlipOpen 0.28s ease-out;
+    }
+
+    .mel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 7px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mel-ref {
+      background: #0284c7;
+      color: #fff;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .close-book-btn {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-book-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .mel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mel-table th, .mel-table td {
+      border: 1px solid #334155;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .mel-table th {
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 10.5px;
+      text-transform: uppercase;
+    }
+
+    .mel-remarks {
+      background: rgba(30, 41, 59, 0.85);
+      border-left: 4px solid #38bdf8;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #e2e8f0;
+      flex: 1;
+    }
+
+    .mel-remarks .modal-kw {
+      color: #fbbf24;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .cat-hint {
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-family: monospace;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+
+    /* STAMP ACTION BUTTONS */
+    .stamp-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stamp-btn {
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .stamp-btn span {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .stamp-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .stamp-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stamp-go {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+
+    .stamp-cond {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #f59e0b;
+      color: #fbbf24;
+    }
+
+    .stamp-nogo {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #f87171;
+    }
+
+    /* (M) / (O) PROCEDURE VERIFICATION DRAWER */
+    #mo-drawer {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      flex-direction: column;
+      gap: 10px;
+      animation: pageFlipOpen 0.2s ease-out;
+    }
+
+    .mo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mo-header strong {
+      font-size: 13.5px;
+      color: #fbbf24;
+    }
+
+    .mo-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mo-btn {
+      background: #1e293b;
+      border: 1.5px solid #475569;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .mo-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .mo-btn:hover {
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    /* DEBRIEF FEEDBACK BANNER & TEXTBOOK STUDY GUIDE */
+    #feedback-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    #feedback-banner.ok {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+    }
+
+    #feedback-banner.err {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+
+    .study-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .next-case-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* END SHIFT DEBRIEF REPORT MODAL */
+    #end-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .end-card {
+      width: min(780px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .end-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .end-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .end-kpi {
+      background: #1e293b;
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      text-align: center;
+    }
+
+    .end-kpi small {
+      display: block;
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .end-kpi strong {
+      font-size: 17px;
+      color: #38bdf8;
+    }
+
+    .time-analysis-box {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .summary-log-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .fleet-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+      padding-right: 4px;
+    }
+
+    .log-row {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    .log-row.go { border-left-color: #22c55e; }
+    .log-row.cond { border-left-color: #f59e0b; }
+    .log-row.nogo { border-left-color: #ef4444; }
+
+    .log-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: monospace;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .badge-mini {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+    }
+
+    .badge-mini.go { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .badge-mini.cond { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-mini.nogo { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    @keyframes stampSlam {
+      0% { transform: translate(-50%, -50%) rotate(-12deg) scale(2.1); opacity: 0; }
+      100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes pageFlipOpen {
+      0% { opacity: 0.2; transform: perspective(900px) rotateY(-14deg); }
+      100% { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+    }
+
+    @keyframes radarRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 860px) {
+      .desk-grid {
+        grid-template-columns: 1fr;
+      }
+      .stamp-bar, .mo-options {
+        grid-template-columns: 1fr;
+      }
+      .end-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .uni-badge {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <header class="topbar">
+    <a href="https://aberg-maxdev.github.io/StudentsWorkSpace/index.html" class="portal-link">
+      ← Back to StudentsWorkSpace Portal
+    </a>
+    <div class="uni-badge">
+      <strong>Erciyes Üniversitesi Havacılık ve Uzay Bilimleri Fakültesi</strong>
+      <span>Instructor Alper Burak Erginer · Aviation English I (Module M, S &amp; Y)</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. BRIEFING / INDEX SCREEN -->
+    <section id="briefing-screen">
+      <div class="tag-row">
+        <span class="tag">FAA Part-147 / SHT-66</span>
+        <span class="tag pro">Self-Paced B1/B2 Reading &amp; Turnaround Benchmark</span>
+        <span class="tag warn">Live Apron Queue &amp; Interactive MMEL Binder</span>
+      </div>
+
+      <h1 class="hero-title">
+        MEL &amp; Dispatch Roulette: <span>Go or No-Go?</span>
+      </h1>
+
+      <p class="hero-desc">
+        Take command of the Line Maintenance Dispatch Desk at your own reading pace—<strong>no forced countdown cutoff</strong>. For each incoming Boeing 737-800, acknowledge the <strong>Master Caution</strong>, read the <em>Aircraft Technical Log (ATL)</em> carefully, consult the <strong>MMEL/CDL Manual</strong>, and verify <strong>(M)/(O)</strong> actions. Both your accuracy and your <strong>Real-World Turnaround Benchmark vs. Actual Time</strong> are evaluated at the end of the shift!
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3 style="color:#4ade80;">✓ GO → RUNWAY TAKEOFF</h3>
+          <p>Installed quantity meets dispatch requirements with no deactivation (M) or operational procedure (O). (+50 pt Memory Bonus if stamped without opening manual!)</p>
+        </div>
+        <div class="rule-card">
+          <h3 style="color:#fbbf24;">⚠ GO (M/O) → MEL BAY</h3>
+          <p>Dispatch permitted <strong>provided that</strong> specific <strong>(M) Maintenance</strong>, <strong>(O) Operations</strong>, or combined <strong>(M)+(O)</strong> procedures are verified before taxi.</p>
+        </div>
+        <div class="rule-card">
+          <h3 style="color:#f87171;">✕ NO-GO → AOG HANGAR</h3>
+          <p>Defect violates MEL dispatch limits (e.g., ETOPS, known icing, or 0 allowed inoperative). Aircraft is towed to the hangar for repair.</p>
+        </div>
+      </div>
+
+      <div class="setup-bar">
+        <select id="difficulty-select" class="setup-select" title="Select Difficulty Mode">
+          <option value="CADET">Cadet Mode (35s/Aircraft Benchmark · Keywords Highlighted)</option>
+          <option value="TECH">Line Tech Mode (25s/Aircraft Benchmark · Raw MEL Text)</option>
+        </select>
+
+        <select id="shift-size-select" class="setup-select" title="Select Number of Aircraft in Queue">
+          <option value="10">10 Aircraft Queue (Quick Shift)</option>
+          <option value="20">20 Aircraft Queue (Standard Shift)</option>
+          <option value="30">30 Aircraft Queue (Full MMEL/CDL Exam)</option>
+        </select>
+
+        <button type="button" class="start-btn" id="start-shift-btn">
+          START LINE SHIFT →
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE DISPATCH DESK -->
+    <section id="game-desk">
+
+      <!-- LIVE SVG APRON & RUNWAY FLEET TELEMETRY -->
+      <div class="apron-radar-panel">
+        <div class="apron-header">
+          <span style="color:#38bdf8; font-weight:800; letter-spacing:0.6px;">
+            LTFM LINE MAINT. APRON CONTROL · LIVE FLEET QUEUE
+          </span>
+          <div class="apron-legend">
+            <span class="legend-pill"><span class="legend-dot" style="background:#38bdf8;"></span>Active / Queue</span>
+            <span class="legend-pill"><span class="legend-dot" style="background:#22c55e;"></span>RWY Takeoff (<span id="count-go">0</span>)</span>
+            <span class="legend-pill"><span class="legend-dot" style="background:#f59e0b;"></span>MEL Bay (<span id="count-cond">0</span>)</span>
+            <span class="legend-pill"><span class="legend-dot" style="background:#ef4444;"></span>AOG Hangar (<span id="count-nogo">0</span>)</span>
+          </div>
+        </div>
+
+        <div class="apron-svg-box">
+          <svg id="apron-svg" viewBox="0 0 1160 112" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="tarmacGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.07)" stroke-width="1"/>
+              </pattern>
+              <g id="b737-icon">
+                <path d="M -14,0 C -14,-2.2 -9,-2.5 10,-2.2 L 15,0 L 10,2.2 C -9,2.5 -14,2.2 -14,0 Z" fill="currentColor"/>
+                <path d="M -2,-1.8 L 4,-14 L 6.5,-14 L 2.5,-1.8 Z" fill="currentColor"/>
+                <path d="M -2,1.8 L 4,14 L 6.5,14 L 2.5,1.8 Z" fill="currentColor"/>
+                <rect x="0.5" y="-7.2" width="4.2" height="2.2" rx="0.8" fill="#0f172a" stroke="currentColor" stroke-width="0.7"/>
+                <rect x="0.5" y="5.0" width="4.2" height="2.2" rx="0.8" fill="#0f172a" stroke="currentColor" stroke-width="0.7"/>
+                <path d="M -11,-1.2 L -14.5,-6 L -12.5,-6 L -9.5,-1.2 Z" fill="currentColor"/>
+                <path d="M -11,1.2 L -14.5,6 L -12.5,6 L -9.5,1.2 Z" fill="currentColor"/>
+                <circle cx="5.2" cy="-14" r="1.1" fill="#22c55e"/>
+                <circle cx="5.2" cy="14" r="1.1" fill="#ef4444"/>
+              </g>
+            </defs>
+
+            <rect width="1160" height="112" fill="url(#tarmacGrid)"/>
+
+            <!-- ZONE 1: GATE HOLDING QUEUE -->
+            <rect x="10" y="10" width="670" height="92" rx="8" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.22)" stroke-dasharray="4,3"/>
+            <text x="22" y="24" fill="#64748b" font-family="monospace" font-size="10" font-weight="bold">APRON GATE HOLDING LINE (AWAITING CRS RELEASE)</text>
+            <line x1="24" y1="62" x2="670" y2="62" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8,6" opacity="0.55"/>
+
+            <!-- ZONE 2: MEL DEFERRED STATION -->
+            <rect x="694" y="10" width="215" height="42" rx="7" fill="rgba(245,158,11,0.09)" stroke="rgba(245,158,11,0.45)"/>
+            <text x="704" y="24" fill="#fbbf24" font-family="monospace" font-size="9.5" font-weight="bold">MEL / PLACARD BAY</text>
+
+            <!-- ZONE 3: AOG MAINTENANCE HANGAR -->
+            <rect x="694" y="60" width="215" height="42" rx="7" fill="rgba(239,68,68,0.09)" stroke="rgba(239,68,68,0.45)"/>
+            <text x="704" y="74" fill="#f87171" font-family="monospace" font-size="9.5" font-weight="bold">AOG HANGAR (GROUNDED)</text>
+
+            <!-- ZONE 4: ACTIVE DEPARTURE RUNWAY RWY 03R -->
+            <rect x="922" y="10" width="228" height="92" rx="8" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+            <g fill="#e2e8f0" opacity="0.75">
+              <rect x="932" y="22" width="14" height="3"/>
+              <rect x="932" y="29" width="14" height="3"/>
+              <rect x="932" y="36" width="14" height="3"/>
+              <rect x="932" y="73" width="14" height="3"/>
+              <rect x="932" y="80" width="14" height="3"/>
+              <rect x="932" y="87" width="14" height="3"/>
+            </g>
+            <text x="954" y="60" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="900" letter-spacing="1">03R</text>
+            <line x1="992" y1="56" x2="1138" y2="56" stroke="#f8fafc" stroke-width="2" stroke-dasharray="12,10" opacity="0.6"/>
+            <text x="1032" y="24" fill="#4ade80" font-family="monospace" font-size="9.5" font-weight="bold">ACTIVE DEPARTURE</text>
+
+            <g id="fleet-layer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SHIFT HUD (ELAPSED STOPWATCH + TARGET BENCHMARK) -->
+      <div class="shift-hud">
+        <div class="hud-stats">
+          <div class="hud-item">
+            <span class="hud-label">Case Elapsed</span>
+            <span class="hud-val timer" id="case-clock-val">0.0s</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Total Shift Time</span>
+            <span class="hud-val" id="total-clock-val">00:00</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Target Benchmark</span>
+            <span class="hud-val benchmark" id="benchmark-val">35s / case</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-val" id="score-val">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Aircraft</span>
+            <span class="hud-val" id="case-val">1 / 10</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Streak</span>
+            <span class="hud-val" style="color:#fbbf24;" id="streak-val">0🔥</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="exit-btn" id="exit-shift-btn">✕ Exit Shift</button>
+        </div>
+      </div>
+
+      <!-- DUAL WORKSPACE -->
+      <div class="desk-grid">
+        <!-- LEFT: ATL DEFECT REPORT -->
+        <div class="atl-card">
+          <div class="ink-stamp" id="ink-stamp">
+            RELEASED
+            <small id="stamp-sub">CRS B1/B2 VERIFIED</small>
+          </div>
+
+          <div>
+            <div class="doc-header">
+              <span class="doc-title">Aircraft Technical Log (ATL)</span>
+              <span style="font-family:monospace; font-size:11px; font-weight:800; color:#475569;" id="atl-no">LOG #4101</span>
+            </div>
+
+            <div class="flight-meta" style="margin-top:8px;">
+              <div><span>AIRCRAFT / TYPE</span><strong id="ac-reg">TC-JFH (B737-800)</strong></div>
+              <div><span>NEXT SECTOR</span><strong id="flight-route">LTFM → LTAC</strong></div>
+            </div>
+          </div>
+
+          <!-- MASTER CAUTION BUTTON & SOUND + ANNUNCIATOR -->
+          <div class="cockpit-panel">
+            <button type="button" class="master-caution-btn" id="master-caution-btn" title="Master Caution Switch: Click to acknowledge and silence Master Caution warning chime">
+              MASTER<br>CAUTION
+            </button>
+            <div style="text-align:right;">
+              <div style="font-size:9.5px; color:#94a3b8; font-weight:700; margin-bottom:2px;">SYSTEM ANNUNCIATOR</div>
+              <span class="annun-light" id="annun-light">PACK</span>
+            </div>
+          </div>
+
+          <div class="defect-box">
+            <div>
+              <div class="defect-label">Reported Defect / Pilot Observation</div>
+              <div class="defect-text" id="defect-text">Loading defect report...</div>
+            </div>
+
+            <!-- RAMP / BITE DIAGNOSTIC CHECK -->
+            <div class="bite-row">
+              <button type="button" class="bite-btn" id="bite-check-btn">🔍 Perform Ramp / BITE Check</button>
+              <div class="bite-result" id="bite-result"></div>
+            </div>
+          </div>
+
+          <div class="flight-condition" id="weather-ops">
+            OPS / WX NOTE: Clear skies, FL290 cruise.
+          </div>
+
+          <div class="crs-footer">
+            <span>PART-145 LINE MAINT.</span>
+            <span id="crs-ref-footer">REF: PENDING</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: INTERACTIVE CLOSED BINDER COVER -> OPEN MANUAL -->
+        <div class="manual-wrapper">
+          <div class="manual-cover" id="manual-cover" title="Click to open Boeing 737-800 MMEL/CDL Manual">
+            <div class="cover-top">
+              <span class="cover-doc-code">BOEING 737-800 · CFM56-7B</span>
+              <span class="cover-rev">MMEL / CDL REV 63A</span>
+            </div>
+
+            <div class="cover-emblem">
+              <h2>MASTER MINIMUM EQUIPMENT LIST</h2>
+              <p>Authorized Dispatch Deviation &amp; Configuration Guide.<br>Consult applicable ATA chapter prior to aircraft release.</p>
+            </div>
+
+            <div class="cover-cta">
+              <div>
+                <strong id="cover-target-hint">Reference: ATA 21-51-01</strong>
+                <span>Click binder or ATA index tab to open article</span>
+              </div>
+              <span class="open-pill">OPEN MANUAL →</span>
+            </div>
+          </div>
+
+          <div class="mel-card" id="mel-card">
+            <div>
+              <div class="mel-header">
+                <span style="font-size:12px; font-weight:800; color:#94a3b8; letter-spacing:0.6px;" id="manual-source">BOEING 737-800 MMEL EXCERPT</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="mel-ref" id="mel-ata">ATA 21-51-01</span>
+                  <button type="button" class="close-book-btn" id="close-manual-btn" title="Close Binder">Close</button>
+                </div>
+              </div>
+
+              <table class="mel-table" style="margin-top:9px;">
+                <thead>
+                  <tr>
+                    <th>System &amp; Item</th>
+                    <th>Cat</th>
+                    <th>Installed</th>
+                    <th>Req. Dispatch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="mel-item-name" style="font-weight:700; color:#fff;">Pack Valve</td>
+                    <td id="mel-cat" style="font-weight:800; color:#38bdf8;">C</td>
+                    <td id="mel-inst">2</td>
+                    <td id="mel-req">1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mel-remarks" id="mel-remarks">
+              Loading MEL dispatch conditions...
+            </div>
+
+            <div class="cat-hint" id="cat-hint">
+              Repair Interval: Cat C — Must be rectified within 10 consecutive calendar days.
+            </div>
+          </div>
+
+          <div class="binder-tabs" id="binder-tabs">
+            <button type="button" class="ata-tab" data-tab="21-24">ATA 21–24</button>
+            <button type="button" class="ata-tab" data-tab="26-28">ATA 26–28</button>
+            <button type="button" class="ata-tab" data-tab="29-32">ATA 29–32</button>
+            <button type="button" class="ata-tab" data-tab="33-36">ATA 33–36</button>
+            <button type="button" class="ata-tab" data-tab="49-78">ATA 49–78 / CDL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: PRIMARY DECISION STAMPS -->
+      <div class="stamp-bar" id="stamp-bar">
+        <button type="button" class="stamp-btn stamp-go" data-choice="GO">
+          ✓ GO (UNRESTRICTED)
+          <span>Clear for Runway Takeoff</span>
+        </button>
+        <button type="button" class="stamp-btn stamp-cond" data-choice="COND">
+          ⚠ GO (M/O PROC. REQUIRED)
+          <span>Route to MEL Bay &amp; Verify (M)/(O)</span>
+        </button>
+        <button type="button" class="stamp-btn stamp-nogo" data-choice="NOGO">
+          ✕ NO-GO (GROUND / AOG)
+          <span>Tow Aircraft to AOG Hangar</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: (M) / (O) PROCEDURE VERIFICATION DRAWER -->
+      <div id="mo-drawer">
+        <div class="mo-header">
+          <strong>⚠ MEL Condition Check: Which procedure is required before dispatch?</strong>
+          <button type="button" class="close-book-btn" id="cancel-mo-btn">← Cancel</button>
+        </div>
+        <div class="mo-options">
+          <button type="button" class="mo-btn" data-mo="M">
+            (M) Maintenance Procedure
+            <small>Deactivate valve, pin/lock, pull C/B, or manual stick check</small>
+          </button>
+          <button type="button" class="mo-btn" data-mo="O">
+            (O) Operations Procedure
+            <small>Flight crew switch selection, altitude/speed limit, or ATC notice</small>
+          </button>
+          <button type="button" class="mo-btn" data-mo="MO">
+            (M) + (O) Both Required
+            <small>Maintenance deactivation/pinning AND flight crew restriction</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- DEBRIEF FEEDBACK BANNER -->
+      <div id="feedback-banner">
+        <div id="feedback-text" style="font-size:13.5px; line-height:1.45; flex:1;"></div>
+        <button type="button" class="next-case-btn" id="next-case-btn">Next Aircraft →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- END OF SHIFT SUMMARY & FLEET DISPATCH LOG MODAL -->
+  <div id="end-modal">
+    <div class="end-card">
+      <div class="end-header">
+        <span class="tag">Line Maintenance Shift Debrief</span>
+        <h2 style="font-size:22px; font-weight:900; margin-top:8px;">Turnaround &amp; Fleet Dispatch Summary</h2>
+        <p style="font-size:13px; color:#94a3b8; margin-top:4px;" id="end-rank">Certifying Technician Evaluation</p>
+      </div>
+
+      <div class="end-kpis">
+        <div class="end-kpi"><small>Final Score</small><strong id="end-score">0</strong></div>
+        <div class="end-kpi"><small>Decision Accuracy</small><strong id="end-acc">0%</strong></div>
+        <div class="end-kpi"><small>Expected / Actual Time</small><strong id="end-time-ratio" style="color:#a7f3d0;">0s / 0s</strong></div>
+        <div class="end-kpi"><small>Best Streak</small><strong id="end-streak" style="color:#fbbf24;">0🔥</strong></div>
+      </div>
+
+      <div class="time-analysis-box" id="time-analysis-text"></div>
+
+      <div class="summary-log-title">Aircraft Dispatch Decisions &amp; Textbook Review Guide</div>
+      <div class="fleet-log-list" id="fleet-log-list"></div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="exit-btn" id="modal-briefing-btn" style="padding:11px 16px;">Return to Briefing</button>
+        <button type="button" class="icon-btn" id="modal-retry-missed-btn" style="display:none; padding:11px 16px; border-color:#f59e0b; color:#fbbf24;">
+          ↻ Retry Missed (<span id="missed-count">0</span>)
+        </button>
+        <button type="button" class="start-btn" id="modal-restart-btn" style="padding:11px 20px; font-size:14px;">New Shift →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAT_DESCRIPTIONS = {
+      A: "Cat A — No standard interval; must be repaired within the specific flight/time limit stated in Remarks.",
+      B: "Cat B — Must be rectified within 3 consecutive calendar days (72 hours), excluding day of discovery.",
+      C: "Cat C — Must be rectified within 10 consecutive calendar days, excluding day of discovery.",
+      D: "Cat D — Must be rectified within 120 consecutive calendar days, excluding day of discovery.",
+      CDL: "CDL — Configuration Deviation List item; missing secondary airframe/fairing component."
+    };
+
+    const melScenarios = [
+      {
+        logNo: "ATL #4101", reg: "TC-JFH", acFull: "TC-JFH (B737-800)", route: "LTFM → LTAC (Day VMC)",
+        annun: "PACK", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Right-hand (No. 2) Air Conditioning Pack inoperative during climb; PACK amber light illuminated.",
+        bite: "BITE CHECK: No. 2 Pack Flow Control & Shutoff Valve actuator open-circuit; Left Pack delivering normal duct pressure.",
+        opsNote: "OPS / WX: Clear skies, FL290 cruise, non-ETOPS domestic flight.",
+        ata: "ATA 21-51-01", item: "Air Conditioning Packs", cat: "C", installed: "2", required: "1",
+        remarks: "One may be inoperative provided that: (a) Affected pack flow control valve is closed and deactivated (M), and (b) Flight is not conducted in known or forecast icing conditions.",
+        correct: "COND", moType: "M",
+        bookRef: "Part 2 · Module M (Modals & Conditions: 'provided that', pp. 88–97) & Part 1 · Module D (Instructions, pp. 26–33)",
+        explanation: "One pack may be INOP in non-icing conditions, PROVIDED THAT maintenance closes and deactivates the flow control valve (M) before dispatch."
+      },
+      {
+        logNo: "ATL #4102", reg: "TC-JGV", acFull: "TC-JGV (B737-800)", route: "LTFM → EGLL (Winter IFR)",
+        annun: "PACK", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Left-hand (No. 1) Air Conditioning Pack failed; valve already deactivated by maintenance.",
+        bite: "BITE CHECK: No. 1 Pack valve manually locked closed and tagged; Dispatch Met briefing shows icing FL140–FL310.",
+        opsNote: "OPS / WX: Moderate icing forecast along European airway route at FL310.",
+        ata: "ATA 21-51-01", item: "Air Conditioning Packs", cat: "C", installed: "2", required: "1",
+        remarks: "One may be inoperative provided that: (a) Affected pack flow control valve is closed and deactivated (M), and (b) Flight is not conducted in known or forecast icing conditions.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 2 · Module K (Conjunctions & Dual Conditions, pp. 76–81) & Module M (Prohibition / Conditions, pp. 88–97)",
+        explanation: "Although the valve is deactivated, dispatch is prohibited because flight is planned in FORECAST ICING CONDITIONS."
+      },
+      {
+        logNo: "ATL #4103", reg: "TC-JHK", acFull: "TC-JHK (B737-800)", route: "LTFM → LTAI (Antalya)",
+        annun: "AUTO FAIL", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Cabin Pressure Controller No. 1 failed; system automatically transferred to ALTN mode.",
+        bite: "BITE CHECK: Controller No. 2 (ALTN) and Manual outflow valve motor tested normal across full range.",
+        opsNote: "OPS / WX: Normal cruise altitude FL350; Manual pressurization mode tested normal.",
+        ata: "ATA 21-31-01", item: "Cabin Pressure Controllers (Auto)", cat: "C", installed: "2", required: "1",
+        remarks: "One automatic controller may be inoperative provided that the remaining automatic controller and manual pressurization control mode operate normally.",
+        correct: "GO", moType: null,
+        bookRef: "Part 3 · Module R (Functions & Redundancy, pp. 138–147) & Part 2 · Module M (Permission 'may', pp. 88–97)",
+        explanation: "Dual-channel redundancy allows dispatch with one auto controller INOP with no deactivation required."
+      },
+      {
+        logNo: "ATL #4104", reg: "TC-JZM", acFull: "TC-JZM (B737-800)", route: "LTFM → LTAU (Kayseri)",
+        annun: "EQUIP COOLING OFF", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Equipment Cooling Supply Fan normal pump inoperative; ALTN supply fan selected and normal.",
+        bite: "BITE CHECK: Normal supply fan seized; Alternate fan producing normal differential airflow in E&E bay.",
+        opsNote: "OPS / WX: Standard OAT +18°C; E&E bay airflow normal on alternate fan.",
+        ata: "ATA 21-26-01", item: "Equipment Cooling Supply Fans", cat: "C", installed: "2", required: "1",
+        remarks: "One supply fan may be inoperative provided that the alternate supply fan is selected ON (O) and verified operating normally.",
+        correct: "COND", moType: "O",
+        bookRef: "Part 3 · Module P (Passive Voice in Procedures: 'is selected ON', pp. 120–129) & Part 2 · Module M (Conditions, pp. 88–97)",
+        explanation: "Flight crew operational procedure (O) is required to select and verify the alternate supply fan prior to dispatch."
+      },
+      {
+        logNo: "ATL #4105", reg: "TC-JDP", acFull: "TC-JDP (B737-800)", route: "LTFM → EDDF (Frankfurt)",
+        annun: "VHF-3 INOP", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "VHF-3 Communication Transceiver (ACARS data link) failed to transmit.",
+        bite: "BITE CHECK: VHF-3 RF amplifier fault; VHF-1 and VHF-2 audio/TX checks crystal clear.",
+        opsNote: "OPS / WX: VHF-1 and VHF-2 voice transceivers operating normally; non-oceanic route.",
+        ata: "ATA 23-12-01", item: "VHF Communication Systems", cat: "D", installed: "3", required: "2",
+        remarks: "Any in excess of two may be inoperative provided that two independent VHF voice communication systems remain operative.",
+        correct: "GO", moType: null,
+        bookRef: "Part 2 · Module I (Quantities & Dimensions: 'in excess of', pp. 66–71) & Module M (Modals, pp. 88–97)",
+        explanation: "Three VHF units are installed and only two are required; VHF-3 may be INOP without maintenance action."
+      },
+      {
+        logNo: "ATL #4106", reg: "TC-JFE", acFull: "TC-JFE (B737-800)", route: "LTFM → LPPT (Lisbon)",
+        annun: "CVR FAIL", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Cockpit Voice Recorder (CVR) fails pre-flight test button check; status fault indicated.",
+        bite: "BITE CHECK: CVR solid-state memory module fault; LTFM is the airline's primary maintenance hub.",
+        opsNote: "OPS / WX: Flight Data Recorder (FDR) operative; aircraft departing main maintenance base LTFM.",
+        ata: "ATA 23-71-01", item: "Cockpit Voice Recorder (CVR)", cat: "A", installed: "1", required: "0",
+        remarks: "May be inoperative for up to 3 flight days provided that the Flight Data Recorder (FDR) is operative, EXCEPT departure from a main maintenance base requires repair prior to flight.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 2 · Module K (Conjunctions of Exception: 'EXCEPT', pp. 76–81) & Part 4 · Module Y (Maintenance Words, pp. 206–218)",
+        explanation: "Pay attention to 'EXCEPT': Departure from a main maintenance base (LTFM) with an INOP CVR is not permitted."
+      },
+      {
+        logNo: "ATL #4107", reg: "TC-JGA", acFull: "TC-JGA (B737-800)", route: "LTFM → EHAM (Amsterdam)",
+        annun: "GEN OFF BUS 2", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "No. 2 Engine Integrated Drive Generator (IDG) disconnected due to low oil pressure.",
+        bite: "BITE CHECK: No. 2 IDG disconnected; APU Generator online and carrying 115V/400Hz load smoothly.",
+        opsNote: "OPS / WX: 3.5-hour European flight; APU generator is operative and running.",
+        ata: "ATA 24-21-01", item: "Engine-Driven Generators (IDG)", cat: "C", installed: "2", required: "1",
+        remarks: "One IDG may be inoperative provided that: (a) APU generator is operative and supplies the affected transfer bus throughout the flight (O), and (b) Flight is not ETOPS.",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Modals & Conditions, pp. 88–97) & Part 3 · Module R (System Functions, pp. 138–147)",
+        explanation: "Allowed provided that the flight crew selects the APU generator to power the transfer bus throughout the flight (O) on non-ETOPS routes."
+      },
+      {
+        logNo: "ATL #4109", reg: "TC-JKL", acFull: "TC-JKL (B737-800)", route: "LTFM → LTBS (Dalaman)",
+        annun: "TR UNIT", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "21-24",
+        defect: "Transformer Rectifier Unit TR-3 failed on ground; TR-1 and TR-2 normal.",
+        bite: "BITE CHECK: TR-3 output 0V DC; TR-1 and TR-2 delivering steady 28V DC across all DC buses.",
+        opsNote: "OPS / WX: Day VMC domestic flight; cross-bus tie relay operative.",
+        ata: "ATA 24-31-01", item: "Transformer Rectifier Units (TR)", cat: "C", installed: "3", required: "2",
+        remarks: "One TR unit (TR-2 or TR-3) may be inoperative provided that the remaining two TR units operate normally.",
+        correct: "GO", moType: null,
+        bookRef: "Part 2 · Module M (Permission & Conditions, pp. 88–97) & Part 4 · Module V (Units & Abbreviations, pp. 184–191)",
+        explanation: "Three TR units are installed and two are required; TR-3 failure requires no deactivation."
+      },
+      {
+        logNo: "ATL #4110", reg: "TC-JMN", acFull: "TC-JMN (B737-800)", route: "LTFM → LTAU (Kayseri)",
+        annun: "DETECTOR FAULT", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Forward Cargo Compartment smoke detector Loop B fault message on maintenance status.",
+        bite: "BITE CHECK: Fwd Cargo Loop B open circuit; Loop A passed fire/smoke test button verification.",
+        opsNote: "OPS / WX: Standard passenger flight with baggage in forward hold.",
+        ata: "ATA 26-16-01", item: "Cargo Smoke Detection Loops", cat: "C", installed: "2", required: "1",
+        remarks: "One detection loop per compartment may be inoperative without maintenance action provided that the remaining loop tests normal prior to departure.",
+        correct: "GO", moType: null,
+        bookRef: "Part 2 · Module M (Conditions: 'without maintenance action provided that', pp. 88–97)",
+        explanation: "Dual-loop redundancy permits dispatch with one loop INOP with no maintenance deactivation once Loop A tests normal."
+      },
+      {
+        logNo: "ATL #4111", reg: "TC-JNP", acFull: "TC-JNP (B737-800)", route: "LTFM → LOWW (Vienna)",
+        annun: "OVHT DET", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "No. 1 Engine Fire/Overheat Detection Loop A inoperative; Loop B operative.",
+        bite: "BITE CHECK: Eng 1 Loop A shorted; Loop B fire warning bell and master fire warning tested OK.",
+        opsNote: "OPS / WX: Normal turnaround; OVHT DET switch positioned to B.",
+        ata: "ATA 26-11-01", item: "Engine Fire/Overheat Detection Loops", cat: "C", installed: "2", required: "1",
+        remarks: "One loop per engine may be inoperative provided that the overheat detector switch is selected to the operative loop (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 3 · Module P (Passive Voice in Procedures, pp. 120–129) & Part 2 · Module M (Conditions, pp. 88–97)",
+        explanation: "Permitted provided that the flight crew selects the OVHT DET switch to the operative Loop B position (O)."
+      },
+      {
+        logNo: "ATL #4112", reg: "TC-JPR", acFull: "TC-JPR (B737-800)", route: "LTFM → LTBA (Istanbul)",
+        annun: "SPEEDBRAKE DO NOT ARM", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Auto Speedbrake actuator failed; SPEEDBRAKE DO NOT ARM light illuminated.",
+        bite: "BITE CHECK: Auto speedbrake servo clutch fault; manual speedbrake lever moves all flight/ground spoilers smoothly.",
+        opsNote: "OPS / WX: Dry runway at destination; manual speedbrake deployment normal.",
+        ata: "ATA 27-62-01", item: "Auto Speedbrake System", cat: "C", installed: "1", required: "0",
+        remarks: "May be inoperative provided that: (a) Auto speedbrake circuit breaker is pulled and collared (M), and (b) Speedbrakes are deployed manually upon touchdown (O).",
+        correct: "COND", moType: "MO",
+        bookRef: "Part 1 · Module D (Maintenance Instructions, pp. 26–33) & Part 2 · Module L (Maintenance Verbs: 'pull, collar', pp. 82–87)",
+        explanation: "Both (M) and (O) procedures are required: maintenance pulls/collars the circuit breaker (M) and crew deploys speedbrakes manually (O)."
+      },
+      {
+        logNo: "ATL #4113", reg: "TC-JST", acFull: "TC-JST (B737-800)", route: "LTFM → EKCH (Copenhagen)",
+        annun: "YAW DAMPER", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Main Yaw Damper inoperative; YAW DAMPER amber light remains illuminated.",
+        bite: "BITE CHECK: Main SMYD-1 yaw damper actuator fault; Standby yaw damper verified operational.",
+        opsNote: "OPS / WX: Standby yaw damper operative; cruise altitude restricted to FL260.",
+        ata: "ATA 27-22-01", item: "Main Yaw Damper System", cat: "C", installed: "1", required: "0",
+        remarks: "May be inoperative provided that: (a) Standby yaw damper is operative, and (b) Aircraft altitude is restricted to FL260 or below (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Operational Limitations & Conditions, pp. 88–97) & Part 4 · Module V (Flight Level Abbreviations, pp. 184–191)",
+        explanation: "Dispatch is permitted provided that operational altitude restrictions (FL260 or below) are applied by the flight crew (O)."
+      },
+      {
+        logNo: "ATL #4114", reg: "TC-JUV", acFull: "TC-JUV (B737-800)", route: "LTFM → EGKK (London)",
+        annun: "MACH TRIM FAIL", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Both Channel A and Channel B of the Mach Trim System failed during pre-flight test.",
+        bite: "BITE CHECK: Dual SMYD Mach trim output fault; elevator feel computer operating normally.",
+        opsNote: "OPS / WX: Planned cruise at Mach 0.78 / FL360.",
+        ata: "ATA 27-31-02", item: "Mach Trim System", cat: "C", installed: "2", required: "1",
+        remarks: "One channel may be inoperative. If both channels are inoperative, aircraft speed must be restricted to 280 KIAS / Mach 0.74 maximum (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Obligation 'must' & Conditional Clauses 'If...', pp. 88–97)",
+        explanation: "Even with both channels INOP, the MEL permits dispatch PROVIDED THAT crew restricts speed to 280 KIAS / Mach 0.74 (O)."
+      },
+      {
+        logNo: "ATL #4115", reg: "TC-JWY", acFull: "TC-JWY (B737-800)", route: "LTFM → LTAC (Ankara)",
+        annun: "LOW PRESSURE (CTR L)", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Center Tank Left Fuel Boost Pump LOW PRESSURE light stays on when pump switched ON.",
+        bite: "BITE CHECK: Center tank fuel quantity 0 kg (dry); Main Wing Tanks 1 & 2 hold 6,800 kg (sufficient for sector).",
+        opsNote: "OPS / WX: Short domestic flight; required fuel fits entirely within Main Wing Tanks 1 and 2.",
+        ata: "ATA 28-22-01", item: "Center Tank Fuel Boost Pumps", cat: "C", installed: "2", required: "0",
+        remarks: "One or both center tank boost pumps may be inoperative provided that: (a) Center tank contains zero usable fuel (empty) or fuel is gravity-fed per AFM, and (b) Affected pump switch is placarded INOP (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Modals & Conditions, pp. 88–97) & Part 4 · Module Y (Maintenance Words: 'placarded', pp. 206–218)",
+        explanation: "Center tank pumps are not required (Required: 0) provided the center tank is empty/managed per AFM and placarded INOP (O)."
+      },
+      {
+        logNo: "ATL #4116", reg: "TC-JXZ", acFull: "TC-JXZ (B737-800)", route: "LTFM → LTFJ (Sabiha Gökçen)",
+        annun: "FQIS CH-A FAULT", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "26-28",
+        defect: "Fuel Quantity Indicating System (FQIS) No. 1 Main Tank gauge blank; dripsticks available.",
+        bite: "BITE CHECK: Tank 1 densitometer fault; underwing magnetic dripstick reading verified at 3,450 kg.",
+        opsNote: "OPS / WX: Totalizer and No. 2/Center gauges working; manual dripstick measurement performed.",
+        ata: "ATA 28-41-01", item: "Fuel Quantity Indicating Channels", cat: "B", installed: "3", required: "2",
+        remarks: "One main tank fuel quantity indicator may be inoperative provided that fuel quantity is verified by manual measuring sticks (dripsticks) prior to each departure (M).",
+        correct: "COND", moType: "M",
+        bookRef: "Part 3 · Module P (Passive Voice: 'is verified by', pp. 120–129) & Part 4 · Module Y (Maintenance Words, pp. 206–218)",
+        explanation: "Dispatch is permitted provided maintenance performs a manual dripstick fuel check before each departure (M)."
+      },
+      {
+        logNo: "ATL #4117", reg: "TC-JAA", acFull: "TC-JAA (B737-800)", route: "LTFM → LTAI (Antalya)",
+        annun: "LOW PRESSURE (ELEC 1)", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "System B Electric Motor-Driven Hydraulic Pump (EMDP) overheated and tripped off.",
+        bite: "BITE CHECK: Sys B EMDP thermal switch tripped; Sys A & Sys B Engine-Driven Pumps holding 3,050 PSI.",
+        opsNote: "OPS / WX: System B Engine-Driven Pump (EDP) and System A pumps normal; CAT I approach.",
+        ata: "ATA 29-11-02", item: "Hydraulic Electric Motor-Driven Pumps", cat: "C", installed: "2", required: "1",
+        remarks: "One electric motor-driven pump may be inoperative provided that: (a) Both engine-driven pumps are operative, (b) Affected EMDP switch is selected OFF and placarded (O), and (c) CAT II/III autoland is not conducted.",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Multi-Condition Clauses, pp. 88–97) & Part 3 · Module P (Passive Instructions, pp. 120–129)",
+        explanation: "Allowed with one EMDP INOP provided the switch is selected OFF/placarded (O) and CAT II/III approaches are not flown."
+      },
+      {
+        logNo: "ATL #4118", reg: "TC-JBB", acFull: "TC-JBB (B737-800)", route: "LTFM → LFPG (Paris)",
+        annun: "LOW QUANTITY (SYS A)", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "Hydraulic System A reservoir quantity reads 42% (Refill range); external leak found at EDP case drain.",
+        bite: "BITE CHECK: Visual inspection at LH engine fan cowl confirms steady 15 drops/min Skydrol leak.",
+        opsNote: "OPS / WX: Active dripping hydraulic fluid observed from left engine cowling.",
+        ata: "ATA 29-10-00", item: "Main Hydraulic Systems (A & B)", cat: "A", installed: "2", required: "2",
+        remarks: "Both Hydraulic Systems A and B must be operative and free of active external fluid leaks prior to dispatch.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 3 · Module S (States, Failures & Damage: 'fluid leaks', pp. 148–166) & Part 2 · Module M ('must be', pp. 88–97)",
+        explanation: "Active external hydraulic leaks and low system quantity require immediate rectification (NO-GO)."
+      },
+      {
+        logNo: "ATL #4119", reg: "TC-JCC", acFull: "TC-JCC (B737-800)", route: "LTFM → EGLL (Winter Operations)",
+        annun: "CAPT PITOT", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "Captain's Pitot Static Probe heater amber light remains illuminated on ground.",
+        bite: "BITE CHECK: Captain Pitot heater element open-circuit (0 amps); OAT +2°C with freezing fog.",
+        opsNote: "OPS / WX: Visible moisture and +2°C OAT on departure; icing conditions expected.",
+        ata: "ATA 30-31-01", item: "Pitot Heater Systems", cat: "A", installed: "2", required: "2",
+        remarks: "Both Captain and First Officer pitot heaters must be operative for dispatch into known or forecast icing conditions or IFR flight.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 2 · Module M (Strong Obligation 'must be operative', pp. 88–97) & Part 4 · Module X (Simplified English, pp. 198–205)",
+        explanation: "Both pitot heaters MUST be operative (Required: 2). Dispatching into icing/IFR with an inoperative pitot heater is NO-GO."
+      },
+      {
+        logNo: "ATL #4120", reg: "TC-JDD", acFull: "TC-JDD (B737-800)", route: "LTFM → LTBS (Dalaman Summer)",
+        annun: "WIPER INOP (R)", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "First Officer's windshield wiper motor failed; wiper parked out of view.",
+        bite: "BITE CHECK: RH wiper converter failed; Captain's wiper works normally; METAR CAVOK across entire FIR.",
+        opsNote: "OPS / WX: CAVOK, +34°C OAT, zero precipitation forecast at departure, enroute, or destination.",
+        ata: "ATA 30-42-01", item: "Windshield Wiper Systems", cat: "C", installed: "2", required: "1",
+        remarks: "One windshield wiper may be inoperative provided that no precipitation is forecast within 5 NM of departure or arrival airports.",
+        correct: "GO", moType: null,
+        bookRef: "Part 2 · Module M (Permission & Environmental Conditions, pp. 88–97) & Part 4 · Module V (Abbreviations: NM, pp. 184–191)",
+        explanation: "In CAVOK conditions with no rain forecast, one wiper may be INOP without maintenance action (GO)."
+      },
+      {
+        logNo: "ATL #4121", reg: "TC-JEE", acFull: "TC-JEE (B737-800)", route: "LTFM → LTAI (Antalya)",
+        annun: "TIRE WEAR", annunStyle: "amber", manual: "B737-800 AMM/MEL", tabGroup: "29-32",
+        defect: "Main landing gear No. 3 tire shows tread worn to bottom of groove across 40% of circumference; no cord visible.",
+        bite: "BITE CHECK: Tread depth gauge reads 0.0 mm at center groove on No. 3 wheel; replacement wheel in stock.",
+        opsNote: "OPS / WX: Dry runway, standard passenger turnaround.",
+        ata: "ATA 32-45-01", item: "Main Wheel Tires", cat: "A", installed: "4", required: "4",
+        remarks: "All 4 main tires must be serviceable. Tires worn to the base of any groove must be replaced prior to next departure unless specifically authorized for a single non-revenue ferry flight.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 3 · Module S (Tire Wear & Structural Damage, pp. 148–166) & Part 2 · Module M ('unless', pp. 88–97)",
+        explanation: "A tire worn to the base of the groove must be replaced before revenue passenger flight (NO-GO)."
+      },
+      {
+        logNo: "ATL #4122", reg: "TC-JFF", acFull: "TC-JFF (B737-800)", route: "LTFM → LTAC (Ankara)",
+        annun: "BRAKE TEMP", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "Brake Temperature Monitoring System (BTMS) sensor on No. 2 main wheel reads erratic.",
+        bite: "BITE CHECK: No. 2 brake temp thermocouple open; physical brake wear pins extend 18 mm (serviceable).",
+        opsNote: "OPS / WX: Standard turnaround time (55 min); brake wear indicator pins within limits.",
+        ata: "ATA 32-47-01", item: "Brake Temperature Monitoring System", cat: "C", installed: "4", required: "0",
+        remarks: "May be inoperative provided that standard turnaround cooling times are observed per AFM (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Conditions: 'provided that', pp. 88–97) & Part 3 · Module P (Passive Voice, pp. 120–129)",
+        explanation: "BTMS is optional (Required: 0) provided flight crew observes standard turnaround cooling schedules (O)."
+      },
+      {
+        logNo: "ATL #4123", reg: "TC-JGG", acFull: "TC-JGG (B737-800)", route: "LTFM → EHAM (Amsterdam)",
+        annun: "PSEU", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "29-32",
+        defect: "Proximity Switch Electronic Unit (PSEU) amber light illuminated on ground; primary gear indications green.",
+        bite: "BITE CHECK: PSEU BITE code 32-6112 active on ground; air/ground relay logic fault.",
+        opsNote: "OPS / WX: Maintenance status message shows secondary overwing exit sensor fault.",
+        ata: "ATA 32-61-01", item: "Proximity Switch Electronic Unit (PSEU)", cat: "A", installed: "1", required: "1",
+        remarks: "PSEU amber light on ground indicates a fault in landing gear, takeoff configuration, or air/ground sensing; dispatch is prohibited until fault is cleared.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 3 · Module S (System Faults & Indications, pp. 148–166) & Part 2 · Module M (Prohibition, pp. 88–97)",
+        explanation: "Dispatch with an active PSEU fault light on the ground is strictly prohibited (NO-GO)."
+      },
+      {
+        logNo: "ATL #4124", reg: "TC-JHH", acFull: "TC-JHH (B737-800)", route: "LTFM → LTBA (Day VFR/IFR)",
+        annun: "STROBE INOP", annunStyle: "cyan", manual: "B737-800 MMEL", tabGroup: "33-36",
+        defect: "Right-hand (Starboard) wingtip strobe light inoperative; navigation lights normal.",
+        bite: "BITE CHECK: RH wingtip strobe power supply failed; upper and lower red rotating beacons flashing normally.",
+        opsNote: "OPS / WX: Daytime flight; aircraft returns to base 3 hours before sunset.",
+        ata: "ATA 33-44-01", item: "Anti-Collision Strobe Lights", cat: "C", installed: "2", required: "0",
+        remarks: "May be inoperative for daylight operations only, provided that both red rotating anti-collision beacon lights are operative.",
+        correct: "GO", moType: null,
+        bookRef: "Part 2 · Module M (Restrictive Conditions: 'only, provided that', pp. 88–97)",
+        explanation: "Daytime flight with working red rotating beacons requires no maintenance deactivation for an INOP strobe (GO)."
+      },
+      {
+        logNo: "ATL #4125", reg: "TC-JKK", acFull: "TC-JKK (B737-800)", route: "LTFM → LOWW (Vienna)",
+        annun: "NEF CABIN", annunStyle: "cyan", manual: "B737-800 NEF/MEL", tabGroup: "33-36",
+        defect: "Passenger cabin reading light in seat row 14A inoperative.",
+        bite: "BITE CHECK: PSU reading bulb 14A burned out; emergency exit signs and floor escape lighting 100% operative.",
+        opsNote: "OPS / WX: Normal passenger service; all emergency exit signs and floor path lights operative.",
+        ata: "ATA 33-21-01", item: "Passenger Reading Lights (NEF)", cat: "D", installed: "189", required: "0",
+        remarks: "Non-Essential Equipment and Furnishings (NEF). May be inoperative with no maintenance or operational procedure required.",
+        correct: "GO", moType: null,
+        bookRef: "Part 4 · Module V (Abbreviations: NEF, pp. 184–191) & Part 2 · Module M (Permission 'may', pp. 88–97)",
+        explanation: "Category D Non-Essential Equipment (NEF) requires zero action—unrestricted GO."
+      },
+      {
+        logNo: "ATL #4126", reg: "TC-JLL", acFull: "TC-JLL (B737-800)", route: "LTFM → EDDF (Frankfurt)",
+        annun: "TCAS OFF", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "33-36",
+        defect: "TCAS II (Traffic Alert and Collision Avoidance System) failed; TCAS OFF displayed on ND.",
+        bite: "BITE CHECK: TCAS processor fault; ATC Mode S Transponder 1 & 2 replying normally on ramp test.",
+        opsNote: "OPS / WX: Transponder Mode S operative; ATC notified; European RVSM airspace.",
+        ata: "ATA 34-45-01", item: "TCAS II System", cat: "B", installed: "1", required: "0",
+        remarks: "May be inoperative for up to 3 days provided that: (a) Mode S transponder remains operative, and (b) ATC is advised prior to entering controlled/RVSM airspace (O).",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module M (Time Limits & Conditions: 'for up to... provided that', pp. 88–97)",
+        explanation: "Dispatch is permitted for up to 3 days (Cat B) provided Mode S works and ATC is notified prior to departure (O)."
+      },
+      {
+        logNo: "ATL #4127", reg: "TC-JMM", acFull: "TC-JMM (B737-800)", route: "LTFM → EGLL (Winter IFR)",
+        annun: "WXR FAIL", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "33-36",
+        defect: "Airborne Weather Radar transceiver failed; WXR FAIL flag on both Navigation Displays.",
+        bite: "BITE CHECK: WXR R/T unit fault; SIGMET chart shows embedded CBs and thunderstorms over Central Europe.",
+        opsNote: "OPS / WX: Isolated embedded thunderstorms and convective activity forecast along route.",
+        ata: "ATA 34-41-01", item: "Weather Radar System", cat: "C", installed: "1", required: "0",
+        remarks: "May be inoperative provided that no thunderstorms or potentially hazardous weather conditions are forecast along the planned route.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 2 · Module M (Negative Conditions: 'provided that no...', pp. 88–97) & Part 4 · Module Y (Tech Log Terms, pp. 206–218)",
+        explanation: "Because thunderstorms/convective activity are forecast along the route, dispatching without Weather Radar is NO-GO."
+      },
+      {
+        logNo: "ATL #4128", reg: "TC-JNN", acFull: "TC-JNN (B737-800)", route: "LTFM → EHAM (Amsterdam)",
+        annun: "BLEED TRIP OFF", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "33-36",
+        defect: "No. 1 Engine Bleed Air Trip Off light illuminated; bleed air regulator stuck closed.",
+        bite: "BITE CHECK: Eng 1 PRSOV closed; Isolation Valve opens normally to supply both packs from Eng 2 bleed.",
+        opsNote: "OPS / WX: FL350 cruise, no icing forecast; isolation valve operative.",
+        ata: "ATA 36-11-01", item: "Engine Bleed Air Supply Systems", cat: "C", installed: "2", required: "1",
+        remarks: "One engine bleed air system may be inoperative provided that: (a) Affected bleed air switch is selected OFF and collared/placarded (O), and (b) Wing anti-ice is not required.",
+        correct: "COND", moType: "O",
+        bookRef: "Part 2 · Module L (Maintenance Actions: 'selected OFF, collared', pp. 82–87) & Module M (Conditions, pp. 88–97)",
+        explanation: "One bleed system may be INOP in non-icing conditions provided the bleed switch is selected OFF and placarded (O)."
+      },
+      {
+        logNo: "ATL #4108", reg: "TC-JHR", acFull: "TC-JHR (B737-800)", route: "LTFM → KJFK (ETOPS 180)",
+        annun: "APU FAULT", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "49-78",
+        defect: "APU fails to start; EGT overspeed shutdown logged.",
+        bite: "BITE CHECK: APU ECU fault code 49-112; Flight plan filed as ETOPS-180 North Atlantic crossing.",
+        opsNote: "OPS / WX: Transatlantic ETOPS flight planned; ground air start unit connected.",
+        ata: "ATA 49-11-01", item: "Auxiliary Power Unit (APU)", cat: "C", installed: "1", required: "0",
+        remarks: "May be inoperative provided that: (a) APU bleed air valve is confirmed closed (O), and (b) Flight is not conducted under ETOPS rules.",
+        correct: "NOGO", moType: null,
+        bookRef: "Part 2 · Module M (Operational Restrictions: 'provided that... is not conducted', pp. 88–97) & Part 4 · Module V (ETOPS, pp. 184–191)",
+        explanation: "The MEL explicitly prohibits ETOPS dispatch when the APU is inoperative."
+      },
+      {
+        logNo: "ATL #4129", reg: "TC-JPP", acFull: "TC-JPP (B737-800)", route: "LTFM → EKCH (Night IFR)",
+        annun: "REVERSER", annunStyle: "amber", manual: "B737-800 MMEL", tabGroup: "49-78",
+        defect: "Left-hand (No. 1) Engine Thrust Reverser failed to deploy on landing; REVERSER amber light ON.",
+        bite: "BITE CHECK: No. 1 T/R translating sleeve actuator fault; lockout pin kit ready in line van.",
+        opsNote: "OPS / WX: Wet runway at destination EKCH; anti-skid operative.",
+        ata: "ATA 78-31-01", item: "Thrust Reverser Systems", cat: "C", installed: "2", required: "1",
+        remarks: "One may be inoperative provided that: (a) Affected thrust reverser is pinned/locked in the stowed position (M), (b) Placard is installed in cockpit, and (c) Landing performance is recalculated (O).",
+        correct: "COND", moType: "MO",
+        bookRef: "Part 1 · Module D (Maintenance Procedures, pp. 26–33) & Part 3 · Module P (Passive Instructions: 'is pinned/locked', pp. 120–129)",
+        explanation: "Both (M) and (O) procedures apply: maintenance pins/locks the reverser stowed (M) and flight crew recalculates wet landing distance (O)."
+      },
+      {
+        logNo: "ATL #4130", reg: "TC-JRR", acFull: "TC-JRR (B737-800)", route: "LTFM → LTAC (Ankara)",
+        annun: "CDL WALK-AROUND", annunStyle: "cyan", manual: "B737-800 CDL", tabGroup: "49-78",
+        defect: "Walk-around inspection revealed one static discharger missing from the trailing edge of the starboard aileron.",
+        bite: "BITE CHECK: Outboard static wick broken at base; remaining 2 wicks on RH aileron tightly bonded.",
+        opsNote: "OPS / WX: 2 of 3 static dischargers on starboard aileron remain intact and secure.",
+        ata: "CDL 23-61-01", item: "Trailing Edge Static Dischargers", cat: "CDL", installed: "3", required: "2",
+        remarks: "One static discharger per flight control surface may be missing without performance penalty provided the remaining two dischargers are intact and secure.",
+        correct: "GO", moType: null,
+        bookRef: "Part 1 · Module B (Aircraft Location & Surfaces, pp. 14–19) & Part 3 · Module S (Missing / Damaged Parts, pp. 148–166)",
+        explanation: "Per B737-800 CDL, one missing static discharger per control surface is an unrestricted GO with zero performance penalty."
+      }
+    ];
+
+    // DOM Elements
+    const briefingScreen = document.getElementById("briefing-screen");
+    const gameDesk = document.getElementById("game-desk");
+    const difficultySelect = document.getElementById("difficulty-select");
+    const shiftSizeSelect = document.getElementById("shift-size-select");
+    const startShiftBtn = document.getElementById("start-shift-btn");
+    const exitShiftBtn = document.getElementById("exit-shift-btn");
+
+    const fleetLayer = document.getElementById("fleet-layer");
+    const countGoEl = document.getElementById("count-go");
+    const countCondEl = document.getElementById("count-cond");
+    const countNogoEl = document.getElementById("count-nogo");
+
+    const caseClockVal = document.getElementById("case-clock-val");
+    const totalClockVal = document.getElementById("total-clock-val");
+    const benchmarkVal = document.getElementById("benchmark-val");
+    const scoreVal = document.getElementById("score-val");
+    const caseVal = document.getElementById("case-val");
+    const streakVal = document.getElementById("streak-val");
+
+    const atlNo = document.getElementById("atl-no");
+    const acReg = document.getElementById("ac-reg");
+    const flightRoute = document.getElementById("flight-route");
+    const masterCautionBtn = document.getElementById("master-caution-btn");
+    const annunLight = document.getElementById("annun-light");
+    const defectText = document.getElementById("defect-text");
+    const biteCheckBtn = document.getElementById("bite-check-btn");
+    const biteResult = document.getElementById("bite-result");
+    const weatherOps = document.getElementById("weather-ops");
+    const crsRefFooter = document.getElementById("crs-ref-footer");
+    const inkStamp = document.getElementById("ink-stamp");
+
+    const manualCover = document.getElementById("manual-cover");
+    const coverTargetHint = document.getElementById("cover-target-hint");
+    const melCard = document.getElementById("mel-card");
+    const closeManualBtn = document.getElementById("close-manual-btn");
+    const ataTabs = document.querySelectorAll(".ata-tab");
+
+    const manualSource = document.getElementById("manual-source");
+    const melAta = document.getElementById("mel-ata");
+    const melItemName = document.getElementById("mel-item-name");
+    const melCat = document.getElementById("mel-cat");
+    const melInst = document.getElementById("mel-inst");
+    const melReq = document.getElementById("mel-req");
+    const melRemarks = document.getElementById("mel-remarks");
+    const catHint = document.getElementById("cat-hint");
+
+    const stampBtns = document.querySelectorAll(".stamp-btn");
+    const moDrawer = document.getElementById("mo-drawer");
+    const cancelMoBtn = document.getElementById("cancel-mo-btn");
+    const moBtns = document.querySelectorAll(".mo-btn");
+
+    const feedbackBanner = document.getElementById("feedback-banner");
+    const feedbackText = document.getElementById("feedback-text");
+    const nextCaseBtn = document.getElementById("next-case-btn");
+
+    const endModal = document.getElementById("end-modal");
+    const endScore = document.getElementById("end-score");
+    const endAcc = document.getElementById("end-acc");
+    const endTimeRatio = document.getElementById("end-time-ratio");
+    const endStreak = document.getElementById("end-streak");
+    const endRank = document.getElementById("end-rank");
+    const timeAnalysisText = document.getElementById("time-analysis-text");
+    const fleetLogList = document.getElementById("fleet-log-list");
+    const modalBriefingBtn = document.getElementById("modal-briefing-btn");
+    const modalRetryMissedBtn = document.getElementById("modal-retry-missed-btn");
+    const missedCountEl = document.getElementById("missed-count");
+    const modalRestartBtn = document.getElementById("modal-restart-btn");
+
+    let deck = [];
+    let fleetStates = [];
+    let shiftHistory = [];
+    let missedCases = [];
+    let idx = 0;
+    let baseScore = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let caseElapsed = 0;
+    let totalElapsed = 0;
+    let stopwatchTimer = null;
+    let isLocked = false;
+    let isManualOpened = false;
+
+    // CLEAN WEB AUDIO: ONLY CLICK SFX & MASTER CAUTION ALERT (ZERO CONTINUOUS HUM)
+    let audioCtx = null;
+    let cautionInterval = null;
+
+    function ensureAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playClickSfx() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(640, ctx.currentTime);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.035);
+      } catch (e) {}
+    }
+
+    function playMasterCautionChime() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(660, now + 0.08);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (e) {}
+    }
+
+    function startMasterCautionAlert() {
+      stopMasterCautionAlert();
+      masterCautionBtn.classList.remove("acked");
+      playMasterCautionChime();
+      cautionInterval = setInterval(() => {
+        if (!masterCautionBtn.classList.contains("acked")) {
+          playMasterCautionChime();
+        }
+      }, 2600);
+    }
+
+    function stopMasterCautionAlert() {
+      if (cautionInterval) {
+        clearInterval(cautionInterval);
+        cautionInterval = null;
+      }
+      masterCautionBtn.classList.add("acked");
+    }
+
+    masterCautionBtn.addEventListener("click", () => {
+      if (!masterCautionBtn.classList.contains("acked")) {
+        stopMasterCautionAlert();
+        playClickSfx();
+      }
+    });
+
+    biteCheckBtn.addEventListener("click", () => {
+      const item = deck[idx];
+      if (!item) return;
+      playClickSfx();
+      biteResult.textContent = item.bite;
+      biteResult.style.display = "block";
+    });
+
+    function formatMMSS(sec) {
+      const mins = Math.floor(sec / 60);
+      const rem = Math.floor(sec % 60);
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    // LIVE SVG APRON & FLEET RENDERER
+    function initFleetQueue() {
+      fleetStates = deck.map((item, i) => ({
+        reg: item.reg,
+        status: i === 0 ? "ACTIVE" : "WAITING",
+        isError: false
+      }));
+      renderApronSVG();
+    }
+
+    function renderApronSVG() {
+      if (!fleetLayer) return;
+      fleetLayer.innerHTML = "";
+
+      let goCount = 0;
+      let condCount = 0;
+      let nogoCount = 0;
+
+      const queueIndices = [];
+      fleetStates.forEach((st, i) => {
+        if (st.status === "ACTIVE" || st.status === "WAITING") queueIndices.push(i);
+        if (st.status === "GO") goCount++;
+        if (st.status === "COND") condCount++;
+        if (st.status === "NOGO") nogoCount++;
+      });
+
+      countGoEl.textContent = goCount;
+      countCondEl.textContent = condCount;
+      countNogoEl.textContent = nogoCount;
+
+      const visibleQueue = queueIndices.slice(0, 10);
+      visibleQueue.forEach((fleetIdx, pos) => {
+        const st = fleetStates[fleetIdx];
+        const isCurrent = st.status === "ACTIVE";
+        const x = 630 - pos * 62;
+        const y = 62;
+        const color = isCurrent ? "#38bdf8" : "#64748b";
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "aircraft-node");
+        g.setAttribute("transform", `translate(${x}, ${y})`);
+        g.setAttribute("color", color);
+
+        let halo = "";
+        if (isCurrent) {
+          halo = `<circle cx="0" cy="0" r="22" fill="none" stroke="#38bdf8" stroke-width="1.5" class="active-halo"/>`;
+        }
+
+        g.innerHTML = `
+          ${halo}
+          <use href="#b737-icon" transform="scale(${isCurrent ? 1.15 : 0.92})"/>
+          <text x="0" y="25" text-anchor="middle" fill="${isCurrent ? '#ffffff' : '#94a3b8'}" font-family="monospace" font-size="9.5" font-weight="bold">${st.reg}</text>
+        `;
+        fleetLayer.appendChild(g);
+      });
+
+      const condList = fleetStates.filter(s => s.status === "COND").slice(-5);
+      condList.forEach((st, i) => {
+        const x = 724 + i * 38;
+        const y = 39;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "aircraft-node");
+        g.setAttribute("transform", `translate(${x}, ${y})`);
+        g.setAttribute("color", st.isError ? "#ef4444" : "#f59e0b");
+        g.innerHTML = `
+          <use href="#b737-icon" transform="scale(0.75) rotate(-90)"/>
+          <text x="0" y="11" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="7.5" font-weight="bold">${st.reg.slice(-3)}</text>
+        `;
+        fleetLayer.appendChild(g);
+      });
+
+      const nogoList = fleetStates.filter(s => s.status === "NOGO").slice(-5);
+      nogoList.forEach((st, i) => {
+        const x = 724 + i * 38;
+        const y = 89;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "aircraft-node");
+        g.setAttribute("transform", `translate(${x}, ${y})`);
+        g.setAttribute("color", "#ef4444");
+        g.innerHTML = `
+          <use href="#b737-icon" transform="scale(0.75) rotate(-90)"/>
+          <text x="0" y="11" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="7.5" font-weight="bold">${st.reg.slice(-3)}</text>
+        `;
+        fleetLayer.appendChild(g);
+      });
+
+      const goList = fleetStates.filter(s => s.status === "GO").slice(-2);
+      goList.forEach((st, i) => {
+        const x = 1020 + i * 75;
+        const y = 56;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "aircraft-node");
+        g.setAttribute("transform", `translate(${x}, ${y})`);
+        g.setAttribute("color", st.isError ? "#ef4444" : "#22c55e");
+        g.innerHTML = `
+          <use href="#b737-icon" transform="scale(1.12)"/>
+          <text x="0" y="24" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="9" font-weight="bold">${st.reg} 🛫</text>
+        `;
+        fleetLayer.appendChild(g);
+      });
+    }
+
+    function formatRemarks(text) {
+      if (difficultySelect.value === "TECH") return text;
+      return text.replace(
+        /\b(provided that|unless|must be|shall be|must|shall|only|except)\b/gi,
+        '<span class="modal-kw">$1</span>'
+      );
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function openManual() {
+      isManualOpened = true;
+      manualCover.style.display = "none";
+      melCard.style.display = "flex";
+      playClickSfx();
+
+      const currentTab = deck[idx]?.tabGroup;
+      ataTabs.forEach(t => {
+        t.classList.toggle("active-tab", t.dataset.tab === currentTab);
+      });
+    }
+
+    function closeManual(playSfx = false) {
+      manualCover.style.display = "flex";
+      melCard.style.display = "none";
+      ataTabs.forEach(t => t.classList.remove("active-tab"));
+      if (playSfx) playClickSfx();
+    }
+
+    manualCover.addEventListener("click", openManual);
+    closeManualBtn.addEventListener("click", () => closeManual(true));
+
+    ataTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        openManual();
+        ataTabs.forEach(t => t.classList.remove("active-tab"));
+        tab.classList.add("active-tab");
+      });
+    });
+
+    function getBenchmarkPerCase() {
+      return difficultySelect.value === "TECH" ? 25 : 35;
+    }
+
+    function startShift(customDeck = null) {
+      clearInterval(stopwatchTimer);
+      stopMasterCautionAlert();
+      playClickSfx();
+
+      const size = Number(shiftSizeSelect.value);
+      const benchSec = getBenchmarkPerCase();
+
+      if (customDeck) {
+        deck = shuffle(customDeck);
+      } else {
+        deck = shuffle(melScenarios).slice(0, Math.min(size, melScenarios.length));
+      }
+
+      shiftHistory = [];
+      missedCases = [];
+      idx = 0;
+      baseScore = 0;
+      streak = 0;
+      bestStreak = 0;
+      correctCount = 0;
+      caseElapsed = 0;
+      totalElapsed = 0;
+
+      scoreVal.textContent = "0";
+      streakVal.textContent = "0🔥";
+      caseClockVal.textContent = "0.0s";
+      totalClockVal.textContent = "00:00";
+      benchmarkVal.textContent = `${benchSec}s / case`;
+
+      endModal.style.display = "none";
+      briefingScreen.style.display = "none";
+      gameDesk.style.display = "flex";
+
+      initFleetQueue();
+      loadScenario();
+
+      stopwatchTimer = setInterval(() => {
+        if (isLocked) return;
+        caseElapsed += 0.1;
+        totalElapsed += 0.1;
+        caseClockVal.textContent = `${caseElapsed.toFixed(1)}s`;
+        totalClockVal.textContent = formatMMSS(totalElapsed);
+      }, 100);
+    }
+
+    function loadScenario() {
+      if (idx >= deck.length) {
+        finishShift();
+        return;
+      }
+      isLocked = false;
+      isManualOpened = false;
+      caseElapsed = 0;
+      caseClockVal.textContent = "0.0s";
+
+      feedbackBanner.style.display = "none";
+      moDrawer.style.display = "none";
+      inkStamp.style.display = "none";
+      biteResult.style.display = "none";
+      stampBtns.forEach(b => b.disabled = false);
+
+      fleetStates.forEach((st, i) => {
+        if (i === idx) st.status = "ACTIVE";
+      });
+      renderApronSVG();
+
+      startMasterCautionAlert();
+      closeManual(false);
+
+      const item = deck[idx];
+      caseVal.textContent = `${idx + 1} / ${deck.length}`;
+      atlNo.textContent = item.logNo;
+      acReg.textContent = item.acFull;
+      flightRoute.textContent = item.route;
+
+      annunLight.textContent = item.annun;
+      annunLight.className = `annun-light ${item.annunStyle === "cyan" ? "cyan" : ""}`;
+
+      defectText.textContent = item.defect;
+      weatherOps.textContent = item.opsNote;
+      crsRefFooter.textContent = `REF: ${item.ata}`;
+
+      coverTargetHint.textContent = `Reference: ${item.ata} (${item.manual})`;
+      manualSource.textContent = `${item.manual} EXCERPT`;
+      melAta.textContent = item.ata;
+      melItemName.textContent = item.item;
+      melCat.textContent = item.cat;
+      melInst.textContent = item.installed;
+      melReq.textContent = item.required;
+      melRemarks.innerHTML = formatRemarks(item.remarks);
+      catHint.textContent = CAT_DESCRIPTIONS[item.cat] || "";
+    }
+
+    stampBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isLocked) return;
+        playClickSfx();
+        const choice = btn.dataset.choice;
+
+        if (choice === "COND") {
+          moDrawer.style.display = "flex";
+          return;
+        }
+
+        moDrawer.style.display = "none";
+        finalizeDecision(choice, null);
+      });
+    });
+
+    cancelMoBtn.addEventListener("click", () => {
+      playClickSfx();
+      moDrawer.style.display = "none";
+    });
+
+    moBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isLocked) return;
+        playClickSfx();
+        const selectedMo = btn.dataset.mo;
+        moDrawer.style.display = "none";
+        finalizeDecision("COND", selectedMo);
+      });
+    });
+
+    function finalizeDecision(choice, selectedMo) {
+      isLocked = true;
+      stampBtns.forEach(b => b.disabled = true);
+
+      stopMasterCautionAlert();
+
+      const answeredFromMemory = !isManualOpened;
+      if (!isManualOpened) {
+        openManual();
+      }
+
+      const item = deck[idx];
+      const durationSec = Number(caseElapsed.toFixed(1));
+      const benchSec = getBenchmarkPerCase();
+
+      inkStamp.style.display = "block";
+      if (choice === "GO") {
+        inkStamp.innerHTML = `RELEASED (GO)<small>CRS B1/B2 · ${item.ata}</small>`;
+        inkStamp.className = "ink-stamp go";
+      } else if (choice === "COND") {
+        const moLabel = selectedMo === "MO" ? "M+O" : selectedMo;
+        inkStamp.innerHTML = `DEFERRED MEL (${moLabel})<small>${item.ata} · CAT ${item.cat}</small>`;
+        inkStamp.className = "ink-stamp cond";
+      } else {
+        inkStamp.innerHTML = `GROUNDED (AOG)<small>HOLD AIRCRAFT · ${item.ata}</small>`;
+        inkStamp.className = "ink-stamp nogo";
+      }
+
+      const isDecisionRight = choice === item.correct;
+      const isMoRight = choice !== "COND" || selectedMo === item.moType;
+      const fullyCorrect = isDecisionRight && isMoRight;
+
+      fleetStates[idx].status = choice;
+      fleetStates[idx].isError = !fullyCorrect;
+      renderApronSVG();
+
+      const bookGuideHtml = `<div class="study-ref-pill">📘 English for Aircraft 1 Review: ${item.bookRef}</div>`;
+
+      if (fullyCorrect) {
+        correctCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        const mult = difficultySelect.value === "TECH" ? 1.25 : 1.0;
+        const memoryBonus = answeredFromMemory ? 50 : 0;
+        const pts = Math.round((150 + streak * 25) * mult) + memoryBonus;
+        baseScore += pts;
+
+        const paceNote = durationSec <= benchSec
+          ? `Completed in ${durationSec}s (within ${benchSec}s target)`
+          : `Completed in ${durationSec}s (target: ${benchSec}s)`;
+        const bonusNote = answeredFromMemory ? " · +50 Memory Bonus" : "";
+
+        feedbackBanner.className = "ok";
+        feedbackText.innerHTML = `<strong>✓ DISPATCH VERIFIED (+${pts} PTS · ${paceNote}${bonusNote}):</strong> ${item.explanation}`;
+      } else if (isDecisionRight && !isMoRight) {
+        streak = 0;
+        missedCases.push(item);
+        const expectedLabel = item.moType === "MO" ? "(M) + (O) Both" : `(${item.moType})`;
+
+        feedbackBanner.className = "err";
+        feedbackText.innerHTML = `
+          <div><strong>⚠ PROCEDURE RESPONSIBILITY MISMATCH (${durationSec}s):</strong> Dispatch with conditions is correct, but this MEL item requires <strong>${expectedLabel}</strong>. ${item.explanation}</div>
+          ${bookGuideHtml}
+        `;
+      } else {
+        streak = 0;
+        missedCases.push(item);
+
+        const penalty = choice === "GO" && item.correct === "NOGO" ? 250 : 150;
+        baseScore = Math.max(0, baseScore - penalty);
+        const tag = choice === "GO" && item.correct === "NOGO"
+          ? `SAFETY VIOLATION (-${penalty} PTS)`
+          : `DISPATCH ERROR / DELAY (-${penalty} PTS)`;
+
+        feedbackBanner.className = "err";
+        feedbackText.innerHTML = `
+          <div><strong>✕ ${tag} (${durationSec}s):</strong> ${item.explanation}</div>
+          ${bookGuideHtml}
+        `;
+      }
+
+      shiftHistory.push({
+        item,
+        userChoice: choice,
+        selectedMo,
+        durationSec,
+        fullyCorrect
+      });
+
+      scoreVal.textContent = baseScore;
+      streakVal.textContent = `${streak}🔥`;
+      feedbackBanner.style.display = "flex";
+    }
+
+    nextCaseBtn.addEventListener("click", () => {
+      playClickSfx();
+      idx++;
+      loadScenario();
+    });
+
+    function finishShift() {
+      clearInterval(stopwatchTimer);
+      stopMasterCautionAlert();
+      isLocked = true;
+
+      const totalCases = shiftHistory.length;
+      const benchPerCase = getBenchmarkPerCase();
+      const expectedTotalSec = totalCases * benchPerCase;
+      const actualTotalSec = Math.round(totalElapsed);
+
+      const efficiencyRatio = actualTotalSec > 0 ? expectedTotalSec / actualTotalSec : 1;
+      let timeBonus = 0;
+      let timeCommentary = "";
+
+      if (actualTotalSec <= expectedTotalSec) {
+        timeBonus = Math.min(300, Math.round((expectedTotalSec - actualTotalSec) * 2));
+        timeCommentary = `<strong>⏱ Turnaround Performance (Ahead of Schedule):</strong> Expected real-world dispatch benchmark for ${totalCases} aircraft is <strong>${expectedTotalSec}s</strong>; you completed the shift in <strong>${actualTotalSec}s</strong> (${Math.round(efficiencyRatio * 100)}% pace efficiency). Awarded <strong>+${timeBonus} pts</strong> Turnaround Efficiency Bonus!`;
+      } else {
+        const overtimeSec = actualTotalSec - expectedTotalSec;
+        timeCommentary = `<strong>⏱ Turnaround Performance (Careful Review Pace):</strong> Expected real-world dispatch benchmark is <strong>${expectedTotalSec}s</strong>; your shift took <strong>${actualTotalSec}s</strong> (+${overtimeSec}s above gate target). Taking extra time to read MEL conditions carefully avoided rush errors—keep practicing modal keywords to speed up your scan.`;
+      }
+
+      const finalScore = baseScore + timeBonus;
+      const acc = totalCases > 0 ? Math.round((correctCount / totalCases) * 100) : 0;
+
+      endScore.textContent = `${finalScore} pts`;
+      endAcc.textContent = `${acc}% (${correctCount}/${totalCases})`;
+      endTimeRatio.textContent = `${expectedTotalSec}s / ${actualTotalSec}s`;
+      endStreak.textContent = `${bestStreak}🔥`;
+      timeAnalysisText.innerHTML = timeCommentary;
+
+      endRank.textContent = acc >= 85
+        ? "Rank: Senior B1/B2 Certifying Staff"
+        : acc >= 60
+          ? "Rank: Line Maintenance Technician"
+          : "Rank: Trainee — Review MEL Modal Conditions & (M)/(O) Rules";
+
+      fleetLogList.innerHTML = "";
+      shiftHistory.forEach(entry => {
+        const { item, userChoice, durationSec, fullyCorrect } = entry;
+        const correctDecisionLabel = item.correct === "GO"
+          ? "TAKEOFF (GO)"
+          : item.correct === "COND"
+            ? `MEL BAY (${item.moType === "MO" ? "M+O" : item.moType})`
+            : "GROUNDED (AOG)";
+
+        const userStatusLabel = fullyCorrect
+          ? `✓ ${correctDecisionLabel}`
+          : `✕ Your call: ${userChoice} → Required: ${correctDecisionLabel}`;
+
+        const rowClass = item.correct === "GO" ? "go" : item.correct === "COND" ? "cond" : "nogo";
+        const studyLine = !fullyCorrect
+          ? `<div style="margin-top:4px; font-family:monospace; font-size:11px; color:#7dd3fc;">📘 Study Guide: ${item.bookRef}</div>`
+          : "";
+
+        const row = document.createElement("div");
+        row.className = `log-row ${rowClass}`;
+        row.innerHTML = `
+          <div class="log-row-top">
+            <span>✈ ${item.reg} · ${item.ata} (${item.item})</span>
+            <span>
+              <span class="badge-mini ${rowClass}">${userStatusLabel}</span>
+              <span style="color:#94a3b8; margin-left:6px;">${durationSec}s</span>
+            </span>
+          </div>
+          <div style="color:#cbd5e1;">${item.explanation}</div>
+          ${studyLine}
+        `;
+        fleetLogList.appendChild(row);
+      });
+
+      if (missedCases.length > 0) {
+        missedCountEl.textContent = missedCases.length;
+        modalRetryMissedBtn.style.display = "inline-block";
+      } else {
+        modalRetryMissedBtn.style.display = "none";
+      }
+
+      endModal.style.display = "flex";
+    }
+
+    function exitToBriefing() {
+      clearInterval(stopwatchTimer);
+      stopMasterCautionAlert();
+      playClickSfx();
+      endModal.style.display = "none";
+      gameDesk.style.display = "none";
+      briefingScreen.style.display = "block";
+    }
+
+    startShiftBtn.addEventListener("click", () => startShift());
+    exitShiftBtn.addEventListener("click", exitToBriefing);
+    modalBriefingBtn.addEventListener("click", exitToBriefing);
+    modalRestartBtn.addEventListener("click", () => startShift());
+    modalRetryMissedBtn.addEventListener("click", () => startShift(missedCases));
+  </script>
+</body>
+</html>
