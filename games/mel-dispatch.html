@@ -1132,9 +1132,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 250px;
+      max-height: 220px;
       overflow-y: auto;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       padding-right: 4px;
     }
 
@@ -1570,6 +1570,9 @@
 
       <div class="summary-log-title">Aircraft Dispatch Decisions &amp; Textbook Review Guide</div>
       <div class="fleet-log-list" id="fleet-log-list"></div>
+
+      <!-- LEADERBOARD SLOT -->
+      <div id="mel-leaderboard-slot"></div>
 
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
         <button type="button" class="exit-btn" id="modal-briefing-btn" style="padding:11px 16px;">Return to Briefing</button>
@@ -2577,6 +2580,16 @@
       }
 
       endModal.style.display = "flex";
+
+      if (window.mountGameLeaderboard) {
+        window.mountGameLeaderboard({
+          containerId: "mel-leaderboard-slot",
+          gameId: "mel_dispatch",
+          score: finalScore,
+          accuracy: `${acc}%`,
+          durationSec: actualTotalSec
+        });
+      }
     }
 
     function exitToBriefing() {
@@ -2594,5 +2607,6 @@
     modalRestartBtn.addEventListener("click", () => startShift());
     modalRetryMissedBtn.addEventListener("click", () => startShift(missedCases));
   </script>
+  <script src="leaderboard.js"></script>
 </body>
 </html>
