@@ -543,8 +543,8 @@
         let playedCount = 0;
 
         gridEl.innerHTML = gamesMeta.map(g => {
-          const board = data.boards[g.id] || { rank: null, totalPlayers: 0, topList: [] };
-          const myEntry = (board.topList || []).find(item => item.isCurrentUser);
+          const board = data.boards[g.id] || { rank: null, totalPlayers: 0, myEntry: null, topList: [] };
+          const myEntry = board.myEntry || (board.topList || []).find(item => item.isCurrentUser);
           const hasPlayed = board.rank !== null;
           if (hasPlayed) playedCount++;
 
