@@ -618,7 +618,7 @@
 
     .end-card {
       width: min(740px, 100%);
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       background: #0f172a;
       border: 1px solid var(--border);
@@ -670,9 +670,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 230px;
+      max-height: 210px;
       overflow-y: auto;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .sum-row {
@@ -894,6 +894,9 @@
       <div class="time-analysis-box" id="time-commentary"></div>
 
       <div class="summary-list" id="summary-list"></div>
+
+      <!-- LEADERBOARD SLOT -->
+      <div id="amm-leaderboard-slot"></div>
 
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
         <button type="button" class="exit-btn" id="modal-briefing-btn" style="padding:11px 16px;">Giriş Ekranına Dön</button>
@@ -1619,6 +1622,16 @@
       });
 
       endModal.style.display = "flex";
+
+      if (window.mountGameLeaderboard) {
+        window.mountGameLeaderboard({
+          containerId: "amm-leaderboard-slot",
+          gameId: "amm_sequencer",
+          score: finalScore,
+          accuracy: `${cleanCount}/${totalTasks}`,
+          durationSec: actualSec
+        });
+      }
     }
 
     function exitToBriefing() {
@@ -1634,5 +1647,6 @@
     modalBriefingBtn.addEventListener("click", exitToBriefing);
     modalRestartBtn.addEventListener("click", startAssessment);
   </script>
+  <script src="leaderboard.js"></script>
 </body>
 </html>

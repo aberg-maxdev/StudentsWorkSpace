@@ -743,7 +743,9 @@
     }
 
     .summary-card {
-      width: min(540px, 100%);
+      width: min(640px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
       background: #0f172a;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 16px;
@@ -812,9 +814,9 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 220px;
+      max-height: 180px;
       overflow-y: auto;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding-right: 4px;
     }
 
@@ -1196,6 +1198,9 @@
         <div class="ata-breakdown-title">Performance Breakdown by ATA System</div>
         <div class="ata-list" id="ata-breakdown-list"></div>
 
+        <!-- LEADERBOARD SLOT -->
+        <div id="b737-leaderboard-slot"></div>
+
         <div class="summary-actions">
           <button type="button" class="dock-btn danger" id="modal-exit-btn">
             ✕ Exit Game
@@ -1353,6 +1358,7 @@
     let activePool = [...partsDatabase];
     let roundQuestions = [];
     let roundResults = [];
+    let roundStartTime = 0;
     let currentIndex = 0;
     let score = 0;
     let streak = 0;
@@ -1384,9 +1390,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (err) {
-        // Ignore browser audio restrictions so game flow never stops
-      }
+      } catch (err) {}
     }
 
     function playUrgentCountdownBeep(secRemaining) {
@@ -1479,7 +1483,6 @@
 
     aircraftImg.src = imageCandidates[0];
 
-    // LAUNCH CHALLENGE FROM INDEX SCREEN (UNCONDITIONAL START)
     function launchGameFromIndex() {
       systemFilter.value = landingSystemFilter.value;
       roundSizeSelect.value = landingRoundSize.value;
@@ -1491,7 +1494,6 @@
 
     startChallengeBtn.addEventListener("click", launchGameFromIndex);
 
-    // EXIT GAME AND RETURN TO INDEX SCREEN
     function exitToIndexScreen() {
       clearInterval(timerInterval);
       clearTimeout(autoAdvanceTimeout);
@@ -1556,6 +1558,7 @@
       }
 
       roundResults = [];
+      roundStartTime = Date.now();
       currentIndex = 0;
       score = 0;
       streak = 0;
@@ -1566,7 +1569,6 @@
       startMemorizePhase();
     }
 
-    // PHASE 1: SHOW LARGE ENGLISH PROMPT + LOCATION CLUE FOR 5 SECONDS
     function startMemorizePhase() {
       clearInterval(timerInterval);
       clearTimeout(autoAdvanceTimeout);
@@ -1608,7 +1610,6 @@
       }, 100);
     }
 
-    // PHASE 2: HIDE PROMPT & SPAWN 10 TARGET CIRCLES ON AIRCRAFT (5 SECONDS + LAST-3s BEEP TENSION)
     function startSelectionPhase() {
       gamePhase = "SELECT";
       phaseTimeLeft = 5.0;
@@ -1775,6 +1776,7 @@
       const correctCount = roundResults.filter(r => r.isCorrect).length;
       const missedCount = total - correctCount;
       const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - roundStartTime) / 1000));
 
       sumScoreEl.textContent = `${score} pts`;
       sumAccuracyEl.textContent = `${accuracyPct}% (${correctCount}/${total})`;
@@ -1819,6 +1821,16 @@
       summaryModal.style.display = "flex";
       playTone(587.33, "triangle", 0.15, 0.08);
       setTimeout(() => playTone(880, "triangle", 0.25, 0.09), 120);
+
+      if (window.mountGameLeaderboard) {
+        window.mountGameLeaderboard({
+          containerId: "b737-leaderboard-slot",
+          gameId: "b737_location",
+          score: score,
+          accuracy: `${accuracyPct}%`,
+          durationSec: elapsedSec
+        });
+      }
     }
 
     function populateSelector() {
@@ -1916,5 +1928,6 @@
 
     populateSelector();
   </script>
+  <script src="leaderboard.js"></script>
 </body>
 </html>
