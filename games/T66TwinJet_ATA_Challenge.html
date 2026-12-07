@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="aurora">
+<title>T66-TwinJet — ATA X / X / X / X Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Aurora base adapted to black drafting canvas with white & light-gray pencil lines */
+  --background: #090b0d;
+  --surface-container-low: #101418;
+  --surface-container: #151a20;
+  --surface-container-high: #1d242c;
+
+  --on-surface: #f2f5f7;
+  --on-surface-variant: #a2adb8;
+
+  --outline: #485664;
+  --outline-variant: #262f38;
+
+  --primary: #63c7d6;
+  --on-primary: #061316;
+  --primary-container: #14333b;
+  --on-primary-container: #ccf2f8;
+  --secondary: #687887;
+  --tertiary: #87d69b;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #63c7d6;
+  --data-2: #87d69b;
+  --data-3: #e8b954;
+  --data-4: #f08c70;
+  --data-context: #4b5866;
+
+  /* Semantic & Focus */
+  --positive: #87d69b;
+  --warning: #e8b954;
+  --focus: #63c7d6;
+
+  /* Single-tone translucent overlay tokens for 3-view progressive narrowing */
+  --overlay-fill: rgba(99, 199, 214, 0.16);
+  --overlay-fill-deep: rgba(99, 199, 214, 0.28);
+  --overlay-stroke: rgba(99, 199, 214, 0.85);
+  --grid-line: rgba(242, 245, 247, 0.055);
+  --grid-line-major: rgba(242, 245, 247, 0.12);
+  --pencil-white: #edf1f5;
+  --pencil-gray: #9aa5b1;
+  --pencil-dim: #5d6a78;
+
+  /* Fonts */
+  --font-headline: 'Instrument Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  /* Type Scale (Focused Tool) */
+  --display-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem);
+  --headline-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
+  --subhead-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --body-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+  --label-size: 0.75rem;
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Shape & Effects */
+  --rounded: 0.5rem;
+  --rounded-lg: 0.75rem;
+  --rounded-full: 9999px;
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-gradient: linear-gradient(180deg, #161c22 0%, #101418 100%);
+  --heading-tracking: -0.025em;
+  --label-tracking: 0.06em;
+  --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+  --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+  --amber-tint: color-mix(in srgb, var(--warning) 13%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Top Command Header */
+.top-bar {
+  background: var(--surface-container-low);
+  border-bottom: var(--hairline);
+  padding: var(--space-md) var(--space-lg);
+}
+.top-bar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.brand-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+.brand-sub {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.02em;
+}
+.controls-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+.segmented-group {
+  display: inline-flex;
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: 3px;
+  gap: 2px;
+}
+.seg-btn {
+  min-height: 38px;
+  padding: 0 var(--space-md);
+  border: none;
+  border-radius: calc(var(--rounded) - 2px);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.seg-btn:hover {
+  color: var(--on-surface);
+  background: var(--surface-container-high);
+}
+.seg-btn.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.seg-btn:focus-visible,
+.action-btn:focus-visible,
+.ata-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.stats-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+}
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+}
+.stat-lbl {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.stat-val {
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.stat-val.accent { color: var(--primary); }
+.stat-val.good { color: var(--tertiary); }
+
+/* Main Container */
+.workspace-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Target Prompt Banner */
+.target-banner {
+  background: var(--panel-gradient);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.target-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.target-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--primary);
+}
+.target-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+}
+.target-brief {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  max-width: 72ch;
+}
+.target-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.hint-box {
+  margin-top: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--amber-tint);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+.hint-box strong {
+  color: var(--warning);
+  font-family: var(--font-label);
+}
+
+/* Main 2-Column Workspace Grid */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.page-grid * { min-width: 0; }
+
+/* Blueprint Canvas Card */
+.blueprint-panel {
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.blueprint-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+.blueprint-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.zone-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+}
+.crumb-pill {
+  padding: 2px 8px;
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: var(--hairline);
+  color: var(--on-surface-variant);
+}
+.crumb-pill.active {
+  background: var(--cyan-tint);
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  color: var(--primary);
+}
+.svg-stage {
+  width: 100%;
+  background: var(--background);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  position: relative;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blueprint-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--overlay-fill-deep);
+  border: 1.5px solid var(--overlay-stroke);
+}
+
+/* Side Control & Spec Panel */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.panel {
+  background: var(--panel-gradient);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.panel-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.code-readout {
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-Tier Cascading Dropdowns */
+.ata-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.field-step {
+  color: var(--primary);
+}
+.ata-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 36px 10px 12px;
+  background-color: var(--background);
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--on-surface-variant) 50%),
+                    linear-gradient(135deg, var(--on-surface-variant) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.ata-select:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.ata-select:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
+.action-btn {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--hairline-strong);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+.action-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.action-btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.action-btn.primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+.action-btn.hint-btn {
+  background: var(--amber-tint);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+}
+.action-btn.hint-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--warning) 22%, transparent);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Result & Technical Specification Card */
+.feedback-banner {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  margin-bottom: var(--space-md);
+  border: 1px solid transparent;
+}
+.feedback-banner.success {
+  background: var(--sage-tint);
+  border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+}
+.feedback-banner.error {
+  background: var(--error-tint);
+  border-color: color-mix(in srgb, var(--error) 45%, transparent);
+}
+.feedback-title {
+  margin: 0 0 4px 0;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.feedback-banner.success .feedback-title { color: var(--tertiary); }
+.feedback-banner.error .feedback-title { color: var(--error); }
+.feedback-msg {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+
+.spec-card-header {
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+  margin-bottom: var(--space-md);
+}
+.spec-ata-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+.spec-unit-name {
+  margin: 4px 0 4px 0;
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.spec-unit-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+.spec-row {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spec-key {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.spec-val {
+  font-family: var(--font-label);
+  font-size: 0.84rem;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-spec {
+  padding: var(--space-md);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+/* Completion Summary */
+.summary-box {
+  background: var(--sage-tint);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.summary-box h3 {
+  margin: 0;
+  font-family: var(--font-headline);
+  color: var(--tertiary);
+}
+
+/* Footer Source Credit */
+.footer-bar {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+/* SVG Overlay Transition */
+.ata-overlay-zone {
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+@media (max-width: 980px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .workspace-shell { padding: var(--space-sm); }
+  .top-bar { padding: var(--space-sm) var(--space-md); }
+  .panel { padding: var(--space-md); }
+  .target-banner { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand-block">
+      <h1 class="brand-title" id="ui-app-title">T66-TwinJet ATA X / X / X / X Challenge</h1>
+      <p class="brand-sub" id="ui-app-sub">T66-TwinJet Master Teknik Spesifikasyon Anayasası (v1.2) • Eğitim ve simülasyon amaçlıdır; gerçek uçak bakımında referans doküman yerine geçmez.</p>
+    </div>
+
+    <div class="controls-cluster">
+      <div class="segmented-group" role="group" aria-label="Dil Seçimi">
+        <button type="button" class="seg-btn active" id="btn-lang-tr" onclick="setLanguage('tr')">TR</button>
+        <button type="button" class="seg-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <div class="segmented-group" role="group" aria-label="Zorluk Modu">
+        <button type="button" class="seg-btn active" id="btn-mode-easy" onclick="setMode('easy')">Kolay Mod</button>
+        <button type="button" class="seg-btn" id="btn-mode-pro" onclick="setMode('pro')">Profesyonel Mod</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-cell">
+          <span class="stat-lbl" id="lbl-stat-target">Hedef</span>
+          <span class="stat-val accent" id="val-stat-target">1 / 10</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-lbl" id="lbl-stat-score">Doğru</span>
+          <span class="stat-val good" id="val-stat-score">0</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-lbl" id="lbl-stat-streak">Seri</span>
+          <span class="stat-val" id="val-stat-streak">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="workspace-shell">
+  <!-- Target Unit Prompt Banner -->
+  <section class="target-banner" aria-live="polite">
+    <div class="target-info">
+      <span class="target-kicker" id="ui-target-kicker">HEDEF ÜNİTE / PARÇA BULMA GÖREVİ</span>
+      <h2 class="target-title" id="ui-target-name">—</h2>
+      <p class="target-brief" id="ui-target-prompt">—</p>
+      <div class="hint-box" id="ui-hint-box" hidden></div>
+    </div>
+    <div class="target-actions">
+      <button type="button" class="action-btn hint-btn" id="btn-hint" onclick="useHint()" hidden>İpucu Al (1/1)</button>
+      <button type="button" class="action-btn" id="btn-reset-progress" onclick="handleResetProgress(this)">Sıfırla</button>
+    </div>
+  </section>
+
+  <!-- 2-Column Interactive Workspace -->
+  <div class="page-grid">
+    <!-- Left: 3-View Technical Pencil Blueprint SVG -->
+    <section class="blueprint-panel" aria-label="T66-TwinJet 3 Görünüşlü Teknik Şema">
+      <div class="blueprint-meta">
+        <span class="blueprint-label" id="ui-blueprint-title">T66-TWINJET 3-GÖRÜNÜŞ TEKNİK ÇİZİM ALTLIĞI (ATA iSpec 2200)</span>
+        <div class="zone-breadcrumb" id="ui-zone-crumbs">
+          <span class="crumb-pill" id="crumb-1">ATA --</span>
+          <span class="crumb-pill" id="crumb-2">--</span>
+          <span class="crumb-pill" id="crumb-3">--</span>
+          <span class="crumb-pill" id="crumb-4">--</span>
+        </div>
+      </div>
+
+      <div class="svg-stage">
+        <svg id="t66-svg" viewBox="0 0 920 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="T66-TwinJet Üst, Ön ve Yan Teknik Kalem Çizimi">
+          <defs>
+            <!-- Technical Drafting Grid Pattern -->
+            <pattern id="draft-grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--grid-line)" stroke-width="0.6" />
+            </pattern>
+            <pattern id="draft-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+              <rect width="100" height="100" fill="url(#draft-grid-minor)" />
+              <path d="M 100 0 L 0 0 0 100" fill="none" stroke="var(--grid-line-major)" stroke-width="0.9" />
+            </pattern>
+            <!-- Pencil Sketch Hatching -->
+            <pattern id="pencil-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--pencil-dim)" stroke-width="0.7" />
+            </pattern>
+          </defs>
+
+          <!-- Background & Grid -->
+          <rect x="0" y="0" width="920" height="760" fill="var(--background)" />
+          <rect x="0" y="0" width="920" height="760" fill="url(#draft-grid-major)" />
+
+          <!-- Outer Technical Drawing Frame -->
+          <rect x="12" y="12" width="896" height="736" fill="none" stroke="var(--outline)" stroke-width="1.2" />
+          <line x1="12" y1="455" x2="908" y2="455" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="6 4" />
+          <line x1="420" y1="455" x2="420" y2="748" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="6 4" />
+
+          <!-- Station Reference Ruler (Top) -->
+          <g stroke="var(--pencil-dim)" stroke-width="0.8" font-family="Geist Mono, monospace" font-size="9" fill="var(--pencil-gray)">
+            <line x1="110" y1="34" x2="810" y2="34" />
+            <line x1="110" y1="28" x2="110" y2="40" /><text x="110" y="25" text-anchor="middle">STA 0</text>
+            <line x1="185" y1="29" x2="185" y2="39" /><text x="185" y="25" text-anchor="middle">STA 3302</text>
+            <line x1="290" y1="29" x2="290" y2="39" /><text x="290" y="25" text-anchor="middle">STA 9144</text>
+            <line x1="415" y1="29" x2="415" y2="39" /><text x="415" y="25" text-anchor="middle">STA 16256</text>
+            <line x1="540" y1="29" x2="540" y2="39" /><text x="540" y="25" text-anchor="middle">STA 23876</text>
+            <line x1="655" y1="29" x2="655" y2="39" /><text x="655" y="25" text-anchor="middle">STA 29210</text>
+            <line x1="810" y1="28" x2="810" y2="40" /><text x="810" y="25" text-anchor="middle">39,50 m</text>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- VIEW 1: TOP PLANFORM VIEW (ÜST GÖRÜNÜŞ)                   -->
+          <!-- Fuselage axis y=245, Nose x=110, Tail x=805               -->
+          <!-- ========================================================= -->
+          <g id="view-top">
+            <text x="26" y="56" font-family="Geist Mono, monospace" font-size="11" fill="var(--pencil-white)" letter-spacing="1.2" id="svg-lbl-top">01 / ÜST GÖRÜNÜŞ (PLANFORM) — KANAT AÇIKLIĞI: 35,80 m</text>
+
+            <!-- Centerline BL 0 -->
+            <line x1="85" y1="245" x2="835" y2="245" stroke="var(--pencil-dim)" stroke-width="0.9" stroke-dasharray="14 4 3 4" />
+
+            <!-- Wings (Left = Top half y < 245, Right = Bottom half y > 245) -->
+            <g fill="none" stroke="var(--pencil-white)" stroke-width="1.35" stroke-linejoin="round">
+              <!-- Left Wing -->
+              <path d="M 325 220 L 455 72 L 478 60 L 492 60 L 486 76 L 458 220" />
+              <!-- Right Wing -->
+              <path d="M 325 270 L 455 418 L 478 430 L 492 430 L 486 414 L 458 270" />
+            </g>
+
+            <!-- Wing Internal Spars, Ribs, Slats, Flaps, Spoilers, Ailerons & Integral Fuel Tanks (Pencil Gray) -->
+            <g fill="none" stroke="var(--pencil-gray)" stroke-width="0.85">
+              <!-- Wing Box Spars -->
+              <line x1="350" y1="220" x2="462" y2="80" />
+              <line x1="428" y1="220" x2="478" y2="82" />
+              <line x1="350" y1="270" x2="462" y2="410" />
+              <line x1="428" y1="270" x2="478" y2="408" />
+
+              <!-- Wing Ribs -->
+              <line x1="365" y1="196" x2="432" y2="196" stroke-dasharray="3 2" />
+              <line x1="388" y1="168" x2="444" y2="168" stroke-dasharray="3 2" />
+              <line x1="412" y1="140" x2="456" y2="140" stroke-dasharray="3 2" />
+              <line x1="436" y1="112" x2="468" y2="112" stroke-dasharray="3 2" />
+
+              <line x1="365" y1="294" x2="432" y2="294" stroke-dasharray="3 2" />
+              <line x1="388" y1="322" x2="444" y2="322" stroke-dasharray="3 2" />
+              <line x1="412" y1="350" x2="456" y2="350" stroke-dasharray="3 2" />
+              <line x1="436" y1="378" x2="468" y2="378" stroke-dasharray="3 2" />
+
+              <!-- 4 Leading Edge Slats per Wing -->
+              <line x1="335" y1="208" x2="365" y2="174" />
+              <line x1="368" y1="170" x2="398" y2="136" />
+              <line x1="401" y1="132" x2="430" y2="100" />
+              <line x1="433" y1="96" x2="455" y2="72" />
+
+              <line x1="335" y1="282" x2="365" y2="316" />
+              <line x1="368" y1="320" x2="398" y2="354" />
+              <line x1="401" y1="358" x2="430" y2="390" />
+              <line x1="433" y1="394" x2="455" y2="418" />
+
+              <!-- 2 Double-Slotted Flaps + Aileron per Wing -->
+              <rect x="444" y="182" width="12" height="36" fill="none" />
+              <rect x="454" y="142" width="10" height="38" fill="none" />
+              <rect x="467" y="92" width="10" height="44" fill="none" />
+
+              <rect x="444" y="272" width="12" height="36" fill="none" />
+              <rect x="454" y="310" width="10" height="38" fill="none" />
+              <rect x="467" y="354" width="10" height="44" fill="none" />
+
+              <!-- 5 Spoilers per Wing -->
+              <line x1="432" y1="210" x2="442" y2="210" />
+              <line x1="435" y1="194" x2="445" y2="194" />
+              <line x1="440" y1="172" x2="450" y2="172" />
+              <line x1="445" y1="154" x2="455" y2="154" />
+              <line x1="450" y1="136" x2="460" y2="136" />
+
+              <line x1="432" y1="280" x2="442" y2="280" />
+              <line x1="435" y1="296" x2="445" y2="296" />
+              <line x1="440" y1="318" x2="450" y2="318" />
+              <line x1="445" y1="336" x2="455" y2="336" />
+              <line x1="450" y1="354" x2="460" y2="354" />
+            </g>
+
+            <!-- Underwing Engines & Pylons (Top View: Eng 1 Left y=168, Eng 2 Right y=322) -->
+            <g fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.3">
+              <!-- Eng 1 (Left / Port) -->
+              <path d="M 318 156 L 372 156 C 378 156 382 161 382 168 C 382 175 378 180 372 180 L 318 180 C 313 180 310 175 310 168 C 310 161 313 156 318 156 Z" />
+              <line x1="368" y1="168" x2="395" y2="168" stroke="var(--pencil-gray)" stroke-width="1.1" />
+              <!-- Eng 2 (Right / Starboard) -->
+              <path d="M 318 310 L 372 310 C 378 310 382 315 382 322 C 382 329 378 334 372 334 L 318 334 C 313 334 310 329 310 322 C 310 315 313 310 318 310 Z" />
+              <line x1="368" y1="322" x2="395" y2="322" stroke="var(--pencil-gray)" stroke-width="1.1" />
+            </g>
+            <!-- Nacelle Cowling Details -->
+            <g stroke="var(--pencil-gray)" stroke-width="0.8">
+              <line x1="328" y1="156" x2="328" y2="180" />
+              <line x1="358" y1="156" x2="358" y2="180" />
+              <line x1="328" y1="310" x2="328" y2="334" />
+              <line x1="358" y1="310" x2="358" y2="334" />
+            </g>
+
+            <!-- Fuselage (Top View) -->
+            <path d="M 110 245 C 110 230 148 220 205 220 L 620 220 C 695 220 765 234 805 245 C 765 256 695 270 620 270 L 205 270 C 148 270 110 260 110 245 Z"
+                  fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.5" />
+
+            <!-- Fuselage Internal Structural Stations & Center Fuel Tank Outline -->
+            <g fill="none" stroke="var(--pencil-gray)" stroke-width="0.8">
+              <!-- Radome Bulkhead & Cockpit -->
+              <line x1="138" y1="227" x2="138" y2="263" />
+              <line x1="185" y1="221" x2="185" y2="269" />
+              <!-- Windshield V-frame -->
+              <path d="M 142 245 L 160 229 L 176 232 M 142 245 L 160 261 L 176 258" stroke="var(--pencil-white)" stroke-width="0.9" />
+              <!-- Center Wing Box / Fuel Tank -->
+              <rect x="342" y="223" width="88" height="44" stroke-dasharray="4 2" />
+              <!-- Overwing Exits (4 hatches) -->
+              <rect x="368" y="220" width="12" height="5" />
+              <rect x="386" y="220" width="12" height="5" />
+              <rect x="368" y="265" width="12" height="5" />
+              <rect x="386" y="265" width="12" height="5" />
+              <!-- Main Passenger Doors -->
+              <line x1="215" y1="220" x2="215" y2="227" />
+              <line x1="215" y1="263" x2="215" y2="270" />
+              <line x1="630" y1="220" x2="630" y2="227" />
+              <line x1="630" y1="263" x2="630" y2="270" />
+              <!-- Aft Pressure Bulkhead -->
+              <path d="M 660 222 Q 670 245 660 268" />
+              <!-- Tailcone APU Exhaust -->
+              <line x1="775" y1="240" x2="775" y2="250" />
+            </g>
+
+            <!-- Horizontal Stabilizer (THS) & Elevators (Top View) -->
+            <g fill="none" stroke="var(--pencil-white)" stroke-width="1.3">
+              <path d="M 678 232 L 758 164 L 780 164 L 764 238" />
+              <path d="M 678 258 L 758 326 L 780 326 L 764 252" />
+            </g>
+            <g stroke="var(--pencil-gray)" stroke-width="0.85">
+              <line x1="744" y1="176" x2="754" y2="235" />
+              <line x1="744" y1="314" x2="754" y2="255" />
+            </g>
+            <!-- Vertical Fin Spine (Top View) -->
+            <path d="M 652 245 L 774 242 L 792 245 L 774 248 Z" fill="var(--surface-container-high)" stroke="var(--pencil-white)" stroke-width="1" />
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- VIEW 2: FRONT VIEW (ÖN GÖRÜNÜŞ)                           -->
+          <!-- Center x=216, Fuselage center y=592, Ground line y=698    -->
+          <!-- ========================================================= -->
+          <g id="view-front">
+            <text x="26" y="476" font-family="Geist Mono, monospace" font-size="11" fill="var(--pencil-white)" letter-spacing="1.2" id="svg-lbl-front">02 / ÖN GÖRÜNÜŞ — GÖVDE &amp; İNİŞ TAKIMLARI</text>
+
+            <!-- Ground Reference & Centerline -->
+            <line x1="40" y1="698" x2="395" y2="698" stroke="var(--pencil-dim)" stroke-width="1" />
+            <line x1="216" y1="490" x2="216" y2="715" stroke="var(--pencil-dim)" stroke-width="0.8" stroke-dasharray="10 4 3 4" />
+
+            <!-- Vertical Fin (Front View) -->
+            <path d="M 211 564 L 214 495 L 218 495 L 221 564" fill="none" stroke="var(--pencil-white)" stroke-width="1.3" />
+
+            <!-- Horizontal Stabilizers (Front View) -->
+            <path d="M 210 582 L 138 570 L 138 574 L 210 587" fill="none" stroke="var(--pencil-white)" stroke-width="1.1" />
+            <path d="M 222 582 L 294 570 L 294 574 L 222 587" fill="none" stroke="var(--pencil-white)" stroke-width="1.1" />
+
+            <!-- Main Wings with Dihedral & Winglets -->
+            <path d="M 190 612 L 52 574 L 46 548 L 51 548 L 58 570 L 191 604" fill="none" stroke="var(--pencil-white)" stroke-width="1.4" />
+            <path d="M 242 612 L 380 574 L 386 548 L 381 548 L 374 570 L 241 604" fill="none" stroke="var(--pencil-white)" stroke-width="1.4" />
+
+            <!-- Fuselage Cross-Section -->
+            <circle cx="216" cy="594" r="28" fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.5" />
+            <!-- Cabin Floor Line WL 2540 & Cockpit Windows -->
+            <line x1="189" y1="600" x2="243" y2="600" stroke="var(--pencil-gray)" stroke-width="0.9" stroke-dasharray="3 2" />
+            <path d="M 197 580 L 216 575 L 235 580 L 232 588 L 216 585 L 200 588 Z" fill="none" stroke="var(--pencil-gray)" stroke-width="0.9" />
+
+            <!-- Twin Underwing Turbofans (Front View) -->
+            <g>
+              <!-- Left Engine (Eng 1 - Port, on viewer's right or aircraft left; standard front view: aircraft port = viewer right, aircraft stbd = viewer left; let's label clearly) -->
+              <circle cx="144" cy="618" r="18" fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.4" />
+              <circle cx="144" cy="618" r="14" fill="none" stroke="var(--pencil-gray)" stroke-width="0.8" />
+              <circle cx="144" cy="618" r="4" fill="none" stroke="var(--pencil-white)" stroke-width="1" />
+              <!-- Fan Blades -->
+              <g stroke="var(--pencil-gray)" stroke-width="0.7">
+                <line x1="144" y1="604" x2="144" y2="614" /><line x1="144" y1="622" x2="144" y2="632" />
+                <line x1="130" y1="618" x2="140" y2="618" /><line x1="148" y1="618" x2="158" y2="618" />
+                <line x1="134" y1="608" x2="141" y2="615" /><line x1="147" y1="621" x2="154" y2="628" />
+                <line x1="154" y1="608" x2="147" y2="615" /><line x1="141" y1="621" x2="134" y2="628" />
+              </g>
+              <line x1="144" y1="598" x2="144" y2="600" stroke="var(--pencil-white)" stroke-width="2" />
+
+              <!-- Right Engine -->
+              <circle cx="288" cy="618" r="18" fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.4" />
+              <circle cx="288" cy="618" r="14" fill="none" stroke="var(--pencil-gray)" stroke-width="0.8" />
+              <circle cx="288" cy="618" r="4" fill="none" stroke="var(--pencil-white)" stroke-width="1" />
+              <g stroke="var(--pencil-gray)" stroke-width="0.7">
+                <line x1="288" y1="604" x2="288" y2="614" /><line x1="288" y1="622" x2="288" y2="632" />
+                <line x1="274" y1="618" x2="284" y2="618" /><line x1="292" y1="618" x2="302" y2="618" />
+                <line x1="278" y1="608" x2="285" y2="615" /><line x1="291" y1="621" x2="298" y2="628" />
+                <line x1="298" y1="608" x2="291" y2="615" /><line x1="285" y1="621" x2="278" y2="628" />
+              </g>
+              <line x1="288" y1="598" x2="288" y2="600" stroke="var(--pencil-white)" stroke-width="2" />
+            </g>
+
+            <!-- Tricycle Landing Gear (Front View) -->
+            <g stroke="var(--pencil-white)" stroke-width="1.2" fill="none">
+              <!-- Nose Gear (Dual Wheel) -->
+              <line x1="216" y1="622" x2="216" y2="684" />
+              <rect x="208" y="676" width="5" height="22" rx="2" fill="var(--surface-container)" />
+              <rect x="219" y="676" width="5" height="22" rx="2" fill="var(--surface-container)" />
+              <!-- Left Main Gear (Dual Wheel) -->
+              <line x1="176" y1="610" x2="176" y2="682" />
+              <rect x="166" y="670" width="7" height="28" rx="2" fill="var(--surface-container)" />
+              <rect x="179" y="670" width="7" height="28" rx="2" fill="var(--surface-container)" />
+              <!-- Right Main Gear (Dual Wheel) -->
+              <line x1="256" y1="610" x2="256" y2="682" />
+              <rect x="246" y="670" width="7" height="28" rx="2" fill="var(--surface-container)" />
+              <rect x="259" y="670" width="7" height="28" rx="2" fill="var(--surface-container)" />
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- VIEW 3: SIDE PROFILE VIEW (YAN GÖRÜNÜŞ)                   -->
+          <!-- Nose x=465, Tail x=885, Ground line y=698                 -->
+          <!-- ========================================================= -->
+          <g id="view-side">
+            <text x="435" y="476" font-family="Geist Mono, monospace" font-size="11" fill="var(--pencil-white)" letter-spacing="1.2" id="svg-lbl-side">03 / YAN GÖRÜNÜŞ — YÜKSEKLİK: 12,55 m • UZUNLUK: 39,50 m</text>
+
+            <!-- Ground Line & WL Reference -->
+            <line x1="440" y1="698" x2="896" y2="698" stroke="var(--pencil-dim)" stroke-width="1" />
+            <line x1="450" y1="614" x2="890" y2="614" stroke="var(--pencil-dim)" stroke-width="0.7" stroke-dasharray="8 4" />
+
+            <!-- Vertical Fin & Rudder -->
+            <path d="M 782 590 L 840 492 L 866 492 L 856 594" fill="none" stroke="var(--pencil-white)" stroke-width="1.4" />
+            <line x1="844" y1="496" x2="838" y2="592" stroke="var(--pencil-gray)" stroke-width="0.9" />
+
+            <!-- Fuselage Profile -->
+            <path d="M 465 620 C 465 604 490 594 518 586 L 775 586 C 815 586 855 594 885 602 L 885 612 C 845 624 785 634 725 634 L 515 634 C 482 634 465 628 465 620 Z"
+                  fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.5" />
+
+            <!-- Cockpit Windshields, Cabin Windows, Doors, Radome, Bulkhead -->
+            <g fill="none" stroke="var(--pencil-gray)" stroke-width="0.85">
+              <!-- Radome line -->
+              <line x1="484" y1="600" x2="484" y2="632" />
+              <!-- Cockpit Side Windows -->
+              <path d="M 492 598 L 514 592 L 518 603 L 496 604 Z" stroke="var(--pencil-white)" />
+              <!-- Forward & Aft Doors -->
+              <rect x="526" y="594" width="12" height="26" rx="2" />
+              <rect x="762" y="594" width="12" height="24" rx="2" />
+              <!-- Overwing Exits -->
+              <rect x="632" y="596" width="9" height="15" rx="1" />
+              <rect x="644" y="596" width="9" height="15" rx="1" />
+              <!-- Cargo Doors (Lower Belly) -->
+              <rect x="556" y="622" width="22" height="10" stroke-dasharray="3 1" />
+              <rect x="708" y="622" width="20" height="10" stroke-dasharray="3 1" />
+              <!-- Cabin Windows Strip -->
+              <line x1="546" y1="603" x2="626" y2="603" stroke-dasharray="3 4" stroke-width="2.2" />
+              <line x1="658" y1="603" x2="754" y2="603" stroke-dasharray="3 4" stroke-width="2.2" />
+              <!-- Aft Pressure Bulkhead -->
+              <path d="M 786 587 Q 794 608 784 629" />
+              <!-- APU Tailcone Bay -->
+              <line x1="858" y1="598" x2="858" y2="618" />
+            </g>
+
+            <!-- Wing Root Fairing & Underwing Engine Nacelle (Side View) -->
+            <path d="M 596 628 C 618 622 668 622 694 632 L 596 634 Z" fill="var(--surface-container)" stroke="var(--pencil-white)" stroke-width="1.1" />
+            <g>
+              <path d="M 588 634 L 642 634 C 648 634 652 639 652 646 C 652 653 648 658 642 658 L 588 658 C 583 658 580 653 580 646 C 580 639 583 634 588 634 Z"
+                    fill="var(--background)" stroke="var(--pencil-white)" stroke-width="1.4" />
+              <line x1="604" y1="634" x2="604" y2="658" stroke="var(--pencil-gray)" stroke-width="0.9" />
+              <line x1="632" y1="634" x2="632" y2="658" stroke="var(--pencil-gray)" stroke-width="0.9" />
+            </g>
+
+            <!-- Horizontal Stabilizer Profile -->
+            <path d="M 818 606 L 866 600 L 870 607 L 820 612 Z" fill="var(--surface-container)" stroke="var(--pencil-white)" stroke-width="1.1" />
+
+            <!-- Nose & Main Landing Gear (Side View) -->
+            <g stroke="var(--pencil-white)" stroke-width="1.2" fill="var(--surface-container)">
+              <!-- Nose Gear -->
+              <line x1="504" y1="634" x2="504" y2="686" />
+              <circle cx="504" cy="688" r="9" />
+              <circle cx="504" cy="688" r="4" fill="none" stroke="var(--pencil-gray)" />
+              <!-- Main Gear -->
+              <line x1="646" y1="634" x2="646" y2="682" />
+              <circle cx="646" cy="684" r="13" />
+              <circle cx="646" cy="684" r="6" fill="none" stroke="var(--pencil-gray)" />
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- PROGRESSIVE SINGLE-TONE TRANSLUCENT OVERLAY LAYER         -->
+          <!-- Dynamically populated as ATA X / X / X / X narrows        -->
+          <!-- ========================================================= -->
+          <g id="overlay-layer" aria-hidden="true"></g>
+        </svg>
+      </div>
+
+      <div class="blueprint-legend">
+        <span class="legend-item">
+          <span class="legend-swatch"></span>
+          <span id="ui-legend-text">Seçili ATA Hanesi İzdüşüm Alanı (Seviye 1 → 4 Daralan Vurgu)</span>
+        </span>
+        <span id="ui-aircraft-limits">MTOW: 79.000 kg • MLW: 66.300 kg • Tavan: FL410 • ETOPS-180</span>
+      </div>
+    </section>
+
+    <!-- Right: 4-Tier Cascading ATA Controls + Component Spec Card -->
+    <aside class="side-panel">
+      <section class="panel" aria-label="ATA 4 Kademeli Kod Seçimi">
+        <div class="panel-header">
+          <h2 class="panel-title" id="ui-selector-title">ATA X / X / X / X Kod Seçici</h2>
+          <span class="code-readout" id="ui-code-readout">-- / -- / -- / --</span>
+        </div>
+
+        <div class="ata-form">
+          <div class="field-group">
+            <label class="field-label" for="sel-l1">
+              <span id="lbl-l1">1. Hane — Ana ATA Bölümü</span>
+              <span class="field-step">ATA XX</span>
+            </label>
+            <select class="ata-select" id="sel-l1" onchange="onSelectLevel(1, this.value)"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sel-l2">
+              <span id="lbl-l2">2. Hane — Alt Sistem</span>
+              <span class="field-step">ATA XX-XX</span>
+            </label>
+            <select class="ata-select" id="sel-l2" onchange="onSelectLevel(2, this.value)" disabled></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sel-l3">
+              <span id="lbl-l3">3. Hane — Ünite / Montaj</span>
+              <span class="field-step">ATA XX-XX-XX</span>
+            </label>
+            <select class="ata-select" id="sel-l3" onchange="onSelectLevel(3, this.value)" disabled></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sel-l4">
+              <span id="lbl-l4">4. Hane — Parça / İstasyon</span>
+              <span class="field-step">ATA XX-XX-XX-XX</span>
+            </label>
+            <select class="ata-select" id="sel-l4" onchange="onSelectLevel(4, this.value)" disabled></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evaluation Feedback & Technical Specs Panel -->
+      <section class="panel" id="spec-panel" aria-live="polite">
+        <div class="panel-header">
+          <h2 class="panel-title" id="ui-spec-title">Ünite Tanımı &amp; T66-TwinJet v1.2 Özellikleri</h2>
+        </div>
+
+        <div id="ui-feedback-slot"></div>
+        <div id="ui-spec-slot">
+          <div class="empty-spec" id="ui-empty-spec">
+            Yukarıdaki hedef üniteyi bulmak için soldan sağa 4 kademeli ATA dropdown menülerini seçin. Her kademede 3 görünüşlü teknik şemadaki ilgili alan aşamalı olarak daralacaktır.
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer-bar">
+  <span id="ui-footer-left">Kaynak: T66-TwinJet Master Teknik Spesifikasyon Anayasası (v1.2) • EASA CS-25 / Part-66 • ATA iSpec 2200</span>
+  <span id="ui-footer-right">EICAS Mimarisi • Jenerik Transport Category Çift Motorlu Jet</span>
+</footer>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// 1. T66-TWINJET v1.2 HIERARCHICAL ATA DATABASE & SVG OVERLAY GEOMETRIES
+// =========================================================================
+
+// Overlay zone presets across Top, Front, and Side views (x, y, w, h or circle/ellipse)
+// Each entry is an array of shapes rendered in single-tone translucent overlay
+const ZONES = {
+  // Broad Level-1 System Footprints
+  AIR_COND_BROAD: [
+    { type: 'rect', x: 185, y: 215, w: 485, h: 60, rx: 8 }, // Top fuselage belly/cabin
+    { type: 'rect', x: 315, y: 155, w: 65, h: 180, rx: 10 }, // Top bleed path from engines
+    { type: 'circle', cx: 216, cy: 594, r: 30 }, // Front fuselage pressurized cabin
+    { type: 'rect', x: 515, y: 585, w: 270, h: 52, rx: 8 } // Side cabin & belly pack bay
+  ],
+  ELEC_BROAD: [
+    { type: 'rect', x: 140, y: 218, w: 640, h: 54, rx: 6 }, // Top avionics to APU
+    { type: 'rect', x: 310, y: 152, w: 72, h: 32, rx: 6 }, // Top Eng 1 IDG
+    { type: 'rect', x: 310, y: 306, w: 72, h: 32, rx: 6 }, // Top Eng 2 IDG
+    { type: 'circle', cx: 144, cy: 618, r: 21 },
+    { type: 'circle', cx: 288, cy: 618, r: 21 },
+    { type: 'rect', x: 492, y: 590, w: 388, h: 46, rx: 6 }
+  ],
+  FIRE_BROAD: [
+    { type: 'rect', x: 306, y: 152, w: 78, h: 32, rx: 6 },
+    { type: 'rect', x: 306, y: 306, w: 78, h: 32, rx: 6 },
+    { type: 'rect', x: 240, y: 222, w: 375, h: 46, rx: 6 },
+    { type: 'rect', x: 755, y: 230, w: 50, h: 30, rx: 6 },
+    { type: 'rect', x: 550, y: 615, w: 185, h: 22, rx: 4 },
+    { type: 'rect', x: 850, y: 594, w: 36, h: 26, rx: 4 }
+  ],
+  FLIGHT_CTRL_BROAD: [
+    { type: 'rect', x: 430, y: 66, w: 55, h: 360, rx: 8 }, // Top wings trailing edge
+    { type: 'rect', x: 672, y: 162, w: 120, h: 168, rx: 8 }, // Top empennage
+    { type: 'rect', x: 132, y: 492, w: 168, h: 98, rx: 8 }, // Front tail
+    { type: 'rect', x: 780, y: 490, w: 98, h: 126, rx: 8 } // Side tail
+  ],
+  FUEL_BROAD: [
+    { type: 'rect', x: 334, y: 80, w: 142, h: 330, rx: 10 }, // Top wing + center tanks
+    { type: 'rect', x: 56, y: 572, w: 320, h: 44, rx: 8 }, // Front wing box
+    { type: 'rect', x: 594, y: 616, w: 102, h: 20, rx: 5 } // Side center wing box
+  ],
+  HYD_BROAD: [
+    { type: 'rect', x: 306, y: 152, w: 180, h: 186, rx: 10 }, // Top engines + wing + wheel well
+    { type: 'rect', x: 122, y: 596, w: 188, h: 44, rx: 8 }, // Front engines + belly
+    { type: 'rect', x: 576, y: 620, w: 120, h: 42, rx: 8 } // Side engine + main bay
+  ],
+  GEAR_BROAD: [
+    { type: 'circle', cx: 174, cy: 245, r: 20 }, // Top nose bay
+    { type: 'rect', x: 400, y: 215, w: 46, h: 60, rx: 6 }, // Top main wheel well
+    { type: 'rect', x: 162, y: 606, w: 108, h: 96, rx: 6 }, // Front tricycle gear
+    { type: 'rect', x: 490, y: 628, w: 176, h: 74, rx: 6 } // Side nose + main gear
+  ],
+  NAV_BROAD: [
+    { type: 'rect', x: 108, y: 222, w: 86, h: 46, rx: 8 }, // Top radome & cockpit
+    { type: 'circle', cx: 216, cy: 586, r: 24 }, // Front cockpit/radome
+    { type: 'rect', x: 462, y: 586, w: 68, h: 48, rx: 8 } // Side nose/avionics bay
+  ],
+  APU_BROAD: [
+    { type: 'rect', x: 750, y: 226, w: 58, h: 38, rx: 6 },
+    { type: 'circle', cx: 216, cy: 594, r: 16 },
+    { type: 'rect', x: 846, y: 594, w: 42, h: 24, rx: 5 }
+  ],
+  POWERPLANT_BROAD: [
+    { type: 'rect', x: 306, y: 150, w: 82, h: 36, rx: 6 },
+    { type: 'rect', x: 306, y: 304, w: 82, h: 36, rx: 6 },
+    { type: 'circle', cx: 144, cy: 618, r: 22 },
+    { type: 'circle', cx: 288, cy: 618, r: 22 },
+    { type: 'rect', x: 576, y: 630, w: 80, h: 32, rx: 6 }
+  ],
+
+  // Sub-system & Specific Unit / Component Overlays
+  BELLY_PACKS: [
+    { type: 'rect', x: 326, y: 222, w: 72, h: 46, rx: 5 },
+    { type: 'rect', x: 194, y: 604, w: 44, h: 18, rx: 4 },
+    { type: 'rect', x: 596, y: 618, w: 68, h: 16, rx: 4 }
+  ],
+  PACK_LEFT: [
+    { type: 'rect', x: 332, y: 222, w: 58, h: 21, rx: 4 },
+    { type: 'rect', x: 194, y: 604, w: 20, h: 16, rx: 3 },
+    { type: 'rect', x: 600, y: 618, w: 58, h: 14, rx: 3 }
+  ],
+  PACK_RIGHT: [
+    { type: 'rect', x: 332, y: 247, w: 58, h: 21, rx: 4 },
+    { type: 'rect', x: 218, y: 604, w: 20, h: 16, rx: 3 },
+    { type: 'rect', x: 600, y: 618, w: 58, h: 14, rx: 3 }
+  ],
+  OUTFLOW_VALVE: [
+    { type: 'rect', x: 638, y: 230, w: 26, h: 30, rx: 4 },
+    { type: 'rect', x: 206, y: 612, w: 20, h: 12, rx: 3 },
+    { type: 'rect', x: 770, y: 618, w: 22, h: 14, rx: 3 }
+  ],
+
+  ELEC_AC_GEN: [
+    { type: 'rect', x: 312, y: 154, w: 68, h: 28, rx: 5 },
+    { type: 'rect', x: 312, y: 308, w: 68, h: 28, rx: 5 },
+    { type: 'circle', cx: 144, cy: 618, r: 19 },
+    { type: 'circle', cx: 288, cy: 618, r: 19 },
+    { type: 'rect', x: 584, y: 632, w: 64, h: 28, rx: 5 }
+  ],
+  IDG_LEFT: [
+    { type: 'rect', x: 326, y: 156, w: 42, h: 24, rx: 4 },
+    { type: 'circle', cx: 144, cy: 618, r: 16 },
+    { type: 'rect', x: 598, y: 634, w: 38, h: 22, rx: 4 }
+  ],
+  IDG_RIGHT: [
+    { type: 'rect', x: 326, y: 310, w: 42, h: 24, rx: 4 },
+    { type: 'circle', cx: 288, cy: 618, r: 16 },
+    { type: 'rect', x: 598, y: 634, w: 38, h: 22, rx: 4 }
+  ],
+  BATTERY_BAY: [
+    { type: 'rect', x: 156, y: 226, w: 34, h: 38, rx: 4 },
+    { type: 'rect', x: 202, y: 604, w: 28, h: 16, rx: 3 },
+    { type: 'rect', x: 498, y: 616, w: 32, h: 16, rx: 3 }
+  ],
+
+  CARGO_FIRE_ZONE: [
+    { type: 'rect', x: 245, y: 224, w: 365, h: 42, rx: 5 },
+    { type: 'rect', x: 200, y: 604, w: 32, h: 18, rx: 3 },
+    { type: 'rect', x: 552, y: 618, w: 180, h: 16, rx: 4 }
+  ],
+  FWD_CARGO_HALON: [
+    { type: 'rect', x: 248, y: 226, w: 84, h: 38, rx: 4 },
+    { type: 'rect', x: 202, y: 605, w: 28, h: 16, rx: 3 },
+    { type: 'rect', x: 554, y: 620, w: 30, h: 14, rx: 3 }
+  ],
+  AFT_CARGO_HALON: [
+    { type: 'rect', x: 510, y: 226, w: 95, h: 38, rx: 4 },
+    { type: 'rect', x: 202, y: 605, w: 28, h: 16, rx: 3 },
+    { type: 'rect', x: 704, y: 620, w: 28, h: 14, rx: 3 }
+  ],
+
+  THS_ZONE: [
+    { type: 'rect', x: 676, y: 226, w: 96, h: 38, rx: 5 },
+    { type: 'rect', x: 196, y: 568, w: 40, h: 26, rx: 4 },
+    { type: 'rect', x: 814, y: 594, w: 58, h: 24, rx: 4 }
+  ],
+  THSA_UNIT: [
+    { type: 'rect', x: 716, y: 232, w: 42, h: 26, rx: 4 },
+    { type: 'rect', x: 204, y: 572, w: 24, h: 18, rx: 3 },
+    { type: 'rect', x: 818, y: 598, w: 28, h: 18, rx: 3 }
+  ],
+  FLAP_ZONE: [
+    { type: 'rect', x: 438, y: 138, w: 30, h: 82, rx: 4 },
+    { type: 'rect', x: 438, y: 270, w: 30, h: 82, rx: 4 },
+    { type: 'rect', x: 100, y: 584, w: 88, h: 22, rx: 4 },
+    { type: 'rect', x: 244, y: 584, w: 88, h: 22, rx: 4 },
+    { type: 'rect', x: 642, y: 618, w: 46, h: 16, rx: 3 }
+  ],
+
+  CENTER_TANK_ZONE: [
+    { type: 'rect', x: 340, y: 222, w: 92, h: 46, rx: 5 },
+    { type: 'rect', x: 192, y: 600, w: 48, h: 22, rx: 4 },
+    { type: 'rect', x: 598, y: 620, w: 88, h: 16, rx: 4 }
+  ],
+  CENTER_BOOST_PUMP: [
+    { type: 'rect', x: 368, y: 230, w: 36, h: 30, rx: 4 },
+    { type: 'rect', x: 204, y: 604, w: 24, h: 16, rx: 3 },
+    { type: 'rect', x: 624, y: 622, w: 34, h: 12, rx: 3 }
+  ],
+  WING_TANK_LEFT: [
+    { type: 'rect', x: 344, y: 86, w: 96, h: 130, rx: 6 },
+    { type: 'rect', x: 56, y: 574, w: 132, h: 38, rx: 5 },
+    { type: 'rect', x: 600, y: 620, w: 72, h: 15, rx: 3 }
+  ],
+
+  HYD_MAIN_SYS: [
+    { type: 'rect', x: 308, y: 154, w: 125, h: 182, rx: 8 },
+    { type: 'rect', x: 126, y: 598, w: 180, h: 38, rx: 6 },
+    { type: 'rect', x: 580, y: 622, w: 84, h: 36, rx: 6 }
+  ],
+  HYD_EDP_LEFT: [
+    { type: 'rect', x: 320, y: 156, w: 48, h: 24, rx: 4 },
+    { type: 'circle', cx: 144, cy: 618, r: 17 },
+    { type: 'rect', x: 594, y: 634, w: 44, h: 24, rx: 4 }
+  ],
+  HYD_EDP_RIGHT: [
+    { type: 'rect', x: 320, y: 310, w: 48, h: 24, rx: 4 },
+    { type: 'circle', cx: 288, cy: 618, r: 17 },
+    { type: 'rect', x: 594, y: 634, w: 44, h: 24, rx: 4 }
+  ],
+  HYD_PTU: [
+    { type: 'rect', x: 398, y: 228, w: 34, h: 34, rx: 4 },
+    { type: 'rect', x: 204, y: 606, w: 24, h: 16, rx: 3 },
+    { type: 'rect', x: 632, y: 622, w: 30, h: 14, rx: 3 }
+  ],
+
+  NOSE_GEAR_ZONE: [
+    { type: 'circle', cx: 174, cy: 245, r: 18 },
+    { type: 'rect', x: 202, y: 620, w: 28, h: 80, rx: 4 },
+    { type: 'rect', x: 492, y: 630, w: 26, h: 70, rx: 4 }
+  ],
+  NOSE_STEERING: [
+    { type: 'circle', cx: 174, cy: 245, r: 13 },
+    { type: 'rect', x: 205, y: 642, w: 22, h: 34, rx: 4 },
+    { type: 'rect', x: 495, y: 646, w: 20, h: 34, rx: 4 }
+  ],
+  MAIN_GEAR_BRAKES: [
+    { type: 'rect', x: 404, y: 218, w: 38, h: 54, rx: 4 },
+    { type: 'rect', x: 162, y: 666, w: 28, h: 34, rx: 4 },
+    { type: 'rect', x: 242, y: 666, w: 28, h: 34, rx: 4 },
+    { type: 'rect', x: 630, y: 668, w: 32, h: 32, rx: 4 }
+  ],
+
+  ADIRU_ZONE: [
+    { type: 'rect', x: 122, y: 226, w: 58, h: 38, rx: 5 },
+    { type: 'circle', cx: 216, cy: 590, r: 22 },
+    { type: 'rect', x: 472, y: 592, w: 50, h: 40, rx: 5 }
+  ],
+  PITOT_STATIC_LEFT: [
+    { type: 'rect', x: 134, y: 222, w: 26, h: 18, rx: 4 },
+    { type: 'rect', x: 190, y: 584, w: 18, h: 16, rx: 3 },
+    { type: 'rect', x: 478, y: 606, w: 24, h: 14, rx: 3 }
+  ],
+  WX_RADAR_RADOME: [
+    { type: 'rect', x: 106, y: 226, w: 34, h: 38, rx: 6 },
+    { type: 'circle', cx: 216, cy: 594, r: 18 },
+    { type: 'rect', x: 462, y: 596, w: 26, h: 36, rx: 6 }
+  ],
+
+  APU_TAILCONE: [
+    { type: 'rect', x: 754, y: 230, w: 52, h: 30, rx: 5 },
+    { type: 'circle', cx: 216, cy: 594, r: 13 },
+    { type: 'rect', x: 850, y: 596, w: 36, h: 20, rx: 4 }
+  ],
+  APU_ECB: [
+    { type: 'rect', x: 756, y: 234, w: 24, h: 22, rx: 3 },
+    { type: 'circle', cx: 216, cy: 594, r: 10 },
+    { type: 'rect', x: 852, y: 598, w: 18, h: 16, rx: 3 }
+  ],
+
+  REVERSER_LEFT: [
+    { type: 'rect', x: 346, y: 154, w: 36, h: 28, rx: 4 },
+    { type: 'circle', cx: 144, cy: 618, r: 19 },
+    { type: 'rect', x: 616, y: 632, w: 36, h: 28, rx: 4 }
+  ],
+  HPT_CORE_LEFT: [
+    { type: 'rect', x: 334, y: 158, w: 32, h: 20, rx: 4 },
+    { type: 'circle', cx: 144, cy: 618, r: 12 },
+    { type: 'rect', x: 608, y: 636, w: 28, h: 20, rx: 4 }
+  ]
+};
+
+// Complete 4-Tier Cascading ATA Tree (XX / XX / XX / XX)
+const ATA_TREE = {
+  "21": {
+    tr: "İklimlendirme & Basınçlandırma (Air Conditioning)",
+    en: "Air Conditioning & Pressurization",
+    zone: "AIR_COND_BROAD",
+    children: {
+      "50": {
+        tr: "Soğutma / Air Cycle Machine (Cooling)",
+        en: "Cooling / Air Cycle Machine",
+        zone: "BELLY_PACKS",
+        children: {
+          "01": {
+            tr: "Pack 1 & Pack 2 ACM Ünitesi",
+            en: "Pack 1 & Pack 2 ACM Assembly",
+            zone: "BELLY_PACKS",
+            children: {
+              "01": {
+                tr: "Sol Air Cycle Machine (Pack 1)",
+                en: "Left Air Cycle Machine (Pack 1)",
+                zone: "PACK_LEFT",
+                specs: {
+                  desc_tr: "Motor Bleed Air beslemeli sol iklimlendirme soğutma paketi (ACM). Tek Pack gayrifaal iken MMEL irtifa limiti devrede kalır.",
+                  desc_en: "Left engine bleed-air supplied Air Cycle Machine cooling pack. Single-pack MMEL ceiling limit applies if inoperative.",
+                  limits: "Tek Pack MMEL Tavanı: 7.620 m (25.000 ft / FL250) • Maks. Kabin İrtifası: 2.438 m (8.000 ft)",
+                  coords: "STA 13.400–16.000 mm (528–630 in) • LBL 650 mm • WL 1.650 mm (Karın Pack Yuvası)",
+                  reg: "EASA CS-25.841 / EASA MMEL (Cat C — 10 Takvim Günü)"
+                }
+              },
+              "02": {
+                tr: "Sağ Air Cycle Machine (Pack 2)",
+                en: "Right Air Cycle Machine (Pack 2)",
+                zone: "PACK_RIGHT",
+                specs: {
+                  desc_tr: "Sağ gövde altı iklimlendirme soğutma paketi (ACM) ve HEPA resirkülasyon fanı besleme hattı.",
+                  desc_en: "Right belly Air Cycle Machine cooling pack and HEPA recirculation supply interface.",
+                  limits: "Tek Pack MMEL Tavanı: 7.620 m (25.000 ft / FL250) • Normal ΔP: 0,59 bar (8.6 PSI)",
+                  coords: "STA 13.400–16.000 mm (528–630 in) • RBL 650 mm • WL 1.650 mm",
+                  reg: "EASA CS-25.841 / FAA §25.841"
+                }
+              }
+            }
+          }
+        }
+      },
+      "30": {
+        tr: "Kabin Basınç Kontrolü (Pressurization Control)",
+        en: "Cabin Pressurization Control",
+        zone: "OUTFLOW_VALVE",
+        children: {
+          "02": {
+            tr: "Outflow Valve & Emniyet Valfi Grubu",
+            en: "Outflow Valve & Safety Relief Assembly",
+            zone: "OUTFLOW_VALVE",
+            children: {
+              "01": {
+                tr: "Çift Motorlu Outflow Valve",
+                en: "Dual-Motorized Outflow Valve",
+                zone: "OUTFLOW_VALVE",
+                specs: {
+                  desc_tr: "2 dijital kontrolcü tarafından sürülen, kabin diferansiyel basıncını regüle eden arka basınç perdesi tahliye valfi.",
+                  desc_en: "Aft bulkhead modulating outflow valve driven by 2 digital controllers to regulate cabin differential pressure.",
+                  limits: "Maks. Normal ΔP: 0,59 bar (8.6 PSI) • Emniyet Tahliye: 0,63 bar (9.1 PSI) • EICAS Uyarı: 3.048 m (10.000 ft)",
+                  coords: "STA 28.400 mm (1.118 in) • BL 0 • WL 1.850 mm (Arka Basınç Perdesi Altı)",
+                  reg: "EASA CS-25.841 / FAA §25.841"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "24": {
+    tr: "Elektrik Güç Sistemi (Electrical Power)",
+    en: "Electrical Power System",
+    zone: "ELEC_BROAD",
+    children: {
+      "20": {
+        tr: "AC Üretim (AC Generation — IDG)",
+        en: "AC Generation (IDG & GCU)",
+        zone: "ELEC_AC_GEN",
+        children: {
+          "01": {
+            tr: "Integrated Drive Generator (IDG)",
+            en: "Integrated Drive Generator (IDG)",
+            zone: "ELEC_AC_GEN",
+            children: {
+              "01": {
+                tr: "Sol Motor IDG 1 (Engine 1 Accessory Gearbox)",
+                en: "Left Engine IDG 1 (90 kVA)",
+                zone: "IDG_LEFT",
+                specs: {
+                  desc_tr: "Sol motor dişli kutusuna monteli sabit hızlı tahrik jeneratörü; GCU tarafından izlenir.",
+                  desc_en: "Constant-frequency engine-driven Integrated Drive Generator mounted on Engine 1 accessory gearbox.",
+                  limits: "115V AC / 400 Hz / 3-Faz • Kapasite: 90 kVA (RAT Acil Yedek: 15 kVA)",
+                  coords: "STA 12.100 mm (476 in) • LBL 4.850 mm • WL 1.480 mm (Motor 1 Aksesuar Kutusu)",
+                  reg: "EASA CS-25.1351 / FAA §25.1351"
+                }
+              },
+              "02": {
+                tr: "Sağ Motor IDG 2 (Engine 2 Accessory Gearbox)",
+                en: "Right Engine IDG 2 (90 kVA)",
+                zone: "IDG_RIGHT",
+                specs: {
+                  desc_tr: "Sağ motor dişli kutusuna monteli birincil AC güç üreteci.",
+                  desc_en: "Primary AC power generator mounted on Engine 2 accessory gearbox.",
+                  limits: "115V AC / 400 Hz / 3-Faz • Kapasite: 90 kVA",
+                  coords: "STA 12.100 mm (476 in) • RBL 4.850 mm • WL 1.480 mm (Motor 2 Aksesuar Kutusu)",
+                  reg: "EASA CS-25.1351 / FAA §25.1351"
+                }
+              }
+            }
+          }
+        }
+      },
+      "30": {
+        tr: "DC Üretim & Bataryalar (DC Power & Batteries)",
+        en: "DC Generation & Main Batteries",
+        zone: "BATTERY_BAY",
+        children: {
+          "01": {
+            tr: "Ana Batarya Grubu (Ni-Cd)",
+            en: "Main Battery Assembly (Ni-Cd)",
+            zone: "BATTERY_BAY",
+            children: {
+              "01": {
+                tr: "24V / 40Ah Ni-Cd Ana Batarya 1 & 2",
+                en: "24V / 40Ah Ni-Cd Main Battery Set",
+                zone: "BATTERY_BAY",
+                specs: {
+                  desc_tr: "Ön aviyonik kompartımanda konumlanan 2 adet Nikel-Kadmiyum ana batarya ve 28V DC bara beslemesi.",
+                  desc_en: "Two Nickel-Cadmium main batteries in the forward E&E bay supplying 28V DC & Standby Inverter.",
+                  limits: "DC Bara: 28V DC • Batarya: 2× 24V / 40Ah Ni-Cd • Essential Bus Süresi: Min. 60 dk",
+                  coords: "STA 4.800 mm (189 in) • BL 0 • WL 1.720 mm (Ön Aviyonik Kompartımanı)",
+                  reg: "EASA CS-25.1351 / Part-66 M11.5"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "26": {
+    tr: "Yangın Koruma Sistemi (Fire Protection)",
+    en: "Fire Protection System",
+    zone: "FIRE_BROAD",
+    children: {
+      "20": {
+        tr: "Yangın Söndürme (Extinguishing — Halon 1301)",
+        en: "Fire Extinguishing (Halon 1301)",
+        zone: "CARGO_FIRE_ZONE",
+        children: {
+          "02": {
+            tr: "Kargo Bölümü Halon Söndürme Sistemi",
+            en: "Cargo Compartment Halon System",
+            zone: "CARGO_FIRE_ZONE",
+            children: {
+              "01": {
+                tr: "Ön Kargo Dump + Metered Halon 1301 Tüpleri",
+                en: "Forward Cargo Dump + Metered Halon 1301 Bottles",
+                zone: "FWD_CARGO_HALON",
+                specs: {
+                  desc_tr: "Optik duman dedektörleriyle tetiklenen, 1 Dump ve 1 Metered Halon 1301 tüplü ETOPS-180 bastırma sistemi.",
+                  desc_en: "Dual-stage (1 Dump + 1 Metered) Halon 1301 fire suppression bottles triggered via optical smoke detectors.",
+                  limits: "Söndürücü: Halon 1301 • Bastırma Süresi: 180 dakika (ETOPS-180 Uyumlu)",
+                  coords: "STA 8.200 mm (323 in) • RBL 500 mm • WL 1.600 mm (Ön Kargo Tavan/Yan Duvar)",
+                  reg: "EASA CS-25.857 / EASA AMC 20-6 (ETOPS-180)"
+                }
+              },
+              "02": {
+                tr: "Arka Kargo Halon 1301 Dağıtım Nozülü",
+                en: "Aft Cargo Halon 1301 Distribution Manifold",
+                zone: "AFT_CARGO_HALON",
+                specs: {
+                  desc_tr: "Arka alt kargo bölümünü 180 dakika boyunca inert tutan kargo yangın bastırma dağıtım hattı.",
+                  desc_en: "Aft lower cargo compartment Halon 1301 discharge nozzle and metering line.",
+                  limits: "Söndürücü: Halon 1301 • Bastırma Süresi: 180 dakika",
+                  coords: "STA 24.100 mm (949 in) • BL 0 • WL 1.780 mm (Arka Kargo Kompartımanı)",
+                  reg: "EASA CS-25.857 / FAA §25.857"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "27": {
+    tr: "Uçuş Kontrolleri (Flight Controls)",
+    en: "Flight Controls (FBW & High-Lift)",
+    zone: "FLIGHT_CTRL_BROAD",
+    children: {
+      "40": {
+        tr: "Yatay Stabilize Trim (THS Control)",
+        en: "Horizontal Stabilizer Trim (THS)",
+        zone: "THS_ZONE",
+        children: {
+          "01": {
+            tr: "THSA (Trimmable Horizontal Stabilizer Actuator)",
+            en: "THS Screwjack Actuator Assembly",
+            zone: "THSA_UNIT",
+            children: {
+              "01": {
+                tr: "Çift Motorlu THSA Vidalı Aktüatör",
+                en: "THSA Ball-Screw Actuator (ATA 27/55)",
+                zone: "THSA_UNIT",
+                specs: {
+                  desc_tr: "Tamamı hareketli yatay stabilizeye (THS) Fly-by-Wire veya mekanik geri dönüş yedekli pitch trim açısı veren aktüatör.",
+                  desc_en: "Hydraulically/electrically actuated ball-screw jack driving the Trimmable Horizontal Stabilizer with mechanical backup.",
+                  limits: "Hidrolik Besleme: 207 bar (3.000 PSI) • Temiz Yük Faktörü: +2.5g / -1.0g",
+                  coords: "STA 33.400 mm (1.315 in) • BL 0 • WL 3.120 mm (Kuyruk Empennage Kökü)",
+                  reg: "EASA CS-25.671 / FAA §25.671"
+                }
+              }
+            }
+          }
+        }
+      },
+      "50": {
+        tr: "Firar Kenarı Flapları (Trailing Edge Flaps)",
+        en: "Trailing Edge Flaps",
+        zone: "FLAP_ZONE",
+        children: {
+          "01": {
+            tr: "Flap PDU (Power Drive Unit)",
+            en: "Flap Power Drive Unit (PDU)",
+            zone: "FLAP_ZONE",
+            children: {
+              "01": {
+                tr: "Hidrolik/Elektrik Flap PDU & Tork Şaftı",
+                en: "Hydraulic/Electric Flap PDU Assembly",
+                zone: "FLAP_ZONE",
+                specs: {
+                  desc_tr: "Kanat başına 2 adet Double-Slotted Flap yüzeyini asimetri korumalı tahrik eden merkezi PDU.",
+                  desc_en: "Central Power Drive Unit driving 2 double-slotted flaps per wing with asymmetry braking.",
+                  limits: "VFE Flap 1–5: 426 km/h (230 KIAS) • Flap 15: 370 km/h (200 KIAS) • Flap 30/Full: 324 km/h (175 KIAS)",
+                  coords: "STA 18.200 mm (717 in) • BL 0 • WL 1.750 mm (Arka Kanat Kökü Yuvası)",
+                  reg: "EASA CS-25.335(e) / CS-25.671"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "28": {
+    tr: "Yakıt Sistemi & FTS (Fuel System)",
+    en: "Fuel System & FTS",
+    zone: "FUEL_BROAD",
+    children: {
+      "20": {
+        tr: "Yakıt Dağıtım & Pompalar (Fuel Distribution)",
+        en: "Fuel Distribution & Boost Pumps",
+        zone: "CENTER_TANK_ZONE",
+        children: {
+          "01": {
+            tr: "Merkez Tank Dalgıç Boost Pompaları",
+            en: "Center Tank Submersible Boost Pumps",
+            zone: "CENTER_BOOST_PUMP",
+            children: {
+              "01": {
+                tr: "Merkez Tank 115V AC Boost Pump + CDCCL Bağlantısı",
+                en: "Center Tank 115V AC Boost Pump (CDCCL)",
+                zone: "CENTER_BOOST_PUMP",
+                specs: {
+                  desc_tr: "16.300 L kapasiteli merkez tanktan motorlara basınçlı Jet A-1 sağlayan dalgıç pompa; SFAR 88 CDCCL topraklamalı.",
+                  desc_en: "115V AC submersible boost pump inside the 16,300 L center tank with SFAR 88 CDCCL bonding.",
+                  limits: "Merkez Tank: 16.300 L / 13.040 kg (4.306 US gal) • FTS Direnç: ≤ 2,5 mΩ (birincil) / ≤ 10 mΩ • NGS O₂: ≤ %12",
+                  coords: "STA 15.800 mm (622 in) • BL 0 • WL 1.820 mm (Merkez Kanat Kutusu)",
+                  reg: "EASA CS-25.981 / SFAR 88 / Part-M"
+                }
+              }
+            }
+          }
+        }
+      },
+      "10": {
+        tr: "Yakıt Depolama Tankları (Storage Tanks)",
+        en: "Integral Fuel Storage",
+        zone: "WING_TANK_LEFT",
+        children: {
+          "01": {
+            tr: "Sol Kanat Entegre Tankı (Left Wing Tank)",
+            en: "Left Wing Integral Tank",
+            zone: "WING_TANK_LEFT",
+            specs: {},
+            children: {
+              "01": {
+                tr: "Sol Kanat FQIS Kapasitans Probu & Densitometer",
+                en: "Left Wing FQIS Capacitance Probe & Densitometer",
+                zone: "WING_TANK_LEFT",
+                specs: {
+                  desc_tr: "Sol kanat entegre yakıt tankında kütle ve seviye ölçen kapasitans FQIS probu ve yoğunluk sensörü.",
+                  desc_en: "Capacitance Fuel Quantity Indicating System probe and densitometer in left wing integral tank.",
+                  limits: "Sol Kanat: 4.850 L / 3.880 kg (1.281 US gal / 8.554 lb) • Toplam: 26.000 L / 20.800 kg @ 0.80 kg/L",
+                  coords: "STA 16.256 mm (640 in) • LBL 4.191–11.500 mm • Kanat Kutusu İçi",
+                  reg: "EASA CS-25.951 / CS-25.981"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "29": {
+    tr: "Hidrolik Güç Sistemi (Hydraulic Power)",
+    en: "Hydraulic Power System",
+    zone: "HYD_BROAD",
+    children: {
+      "10": {
+        tr: "Ana Hidrolik Sistem A & B (Green / Yellow)",
+        en: "Main Hydraulic Supply (System A & B)",
+        zone: "HYD_MAIN_SYS",
+        children: {
+          "01": {
+            tr: "EDP (Engine-Driven Pump) Grubu",
+            en: "Engine-Driven Pump (EDP) Assembly",
+            zone: "HYD_EDP_LEFT",
+            children: {
+              "01": {
+                tr: "System A (Green) Sol Motor EDP Pompası",
+                en: "System A (Green) Left Engine EDP",
+                zone: "HYD_EDP_LEFT",
+                specs: {
+                  desc_tr: "Sol motor tarafından tahrik edilen System A (Green) ana hidrolik pompası; iniş takımları ve birincil kontrolleri besler.",
+                  desc_en: "Engine 1 driven hydraulic pump pressurizing System A (Green) for landing gear and primary flight controls.",
+                  limits: "Nominal Basınç: 207 bar (3.000 PSI) • Sıvı: Fosfat Ester Type IV (Mor) • Akümülatör Ön Şarjı: 69 bar (1.000 PSI)",
+                  coords: "STA 12.250 mm (482 in) • LBL 4.850 mm • WL 1.460 mm (Motor 1 Aksesuar Kutusu)",
+                  reg: "EASA CS-25.1435 / FAA §25.1435"
+                }
+              },
+              "02": {
+                tr: "System B (Yellow) Sağ Motor EDP Pompası",
+                en: "System B (Yellow) Right Engine EDP",
+                zone: "HYD_EDP_RIGHT",
+                specs: {
+                  desc_tr: "Sağ motor tarafından tahrik edilen System B (Yellow) ana hidrolik pompası.",
+                  desc_en: "Engine 2 driven hydraulic pump pressurizing System B (Yellow).",
+                  limits: "Nominal Basınç: 207 bar (3.000 PSI) • Sıvı: Fosfat Ester Type IV (Mor)",
+                  coords: "STA 12.250 mm (482 in) • RBL 4.850 mm • WL 1.460 mm (Motor 2 Aksesuar Kutusu)",
+                  reg: "EASA CS-25.1435 / FAA §25.1435"
+                }
+              }
+            }
+          },
+          "03": {
+            tr: "Güç Transfer Ünitesi (PTU)",
+            en: "Power Transfer Unit (PTU)",
+            zone: "HYD_PTU",
+            children: {
+              "01": {
+                tr: "Çift Yönlü System A ↔ B Hidrolik PTU",
+                en: "Bidirectional System A ↔ B PTU",
+                zone: "HYD_PTU",
+                specs: {
+                  desc_tr: "Sıvı karışımı olmaksızın System A ve System B arasında mekanik şaftla hidrolik basınç aktaran ünite.",
+                  desc_en: "Bidirectional hydraulic motor-pump unit transferring pressure between System A and B without fluid mixing.",
+                  limits: "Çalışma Basıncı: 207 bar (3.000 PSI) • Devreye Girme: Basınç farkı > 34,5 bar (500 PSI)",
+                  coords: "STA 16.891 mm (665 in) • BL 0 • WL 1.740 mm (Ana İniş Takımı Yuvası)",
+                  reg: "EASA CS-25.1435 / FAA §25.1435"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "32": {
+    tr: "İniş Takımları Sistemi (Landing Gear)",
+    en: "Landing Gear System",
+    zone: "GEAR_BROAD",
+    children: {
+      "50": {
+        tr: "Burun Tekerlek Yönlendirme (Nose Wheel Steering)",
+        en: "Nose Wheel Steering (NWS)",
+        zone: "NOSE_GEAR_ZONE",
+        children: {
+          "01": {
+            tr: "NWS Hidrolik Aktüatör & Torsion Link",
+            en: "NWS Steering Actuator & Torsion Link",
+            zone: "NOSE_STEERING",
+            children: {
+              "01": {
+                tr: "Burun Dikmesi ±75° Steering Aktüatörü",
+                en: "Nose Gear ±75° Steering Actuator",
+                zone: "NOSE_STEERING",
+                specs: {
+                  desc_tr: "System A (207 bar) ile çalışan burun iniş takımı yönlendirme aktüatörü; çekme (towing) için Torsion Link bağlantılı.",
+                  desc_en: "System A powered nose gear steering collar allowing ±75° tiller / towing angle without torsion-link disconnect.",
+                  limits: "Tiller/Towing Açısı: ±75° (Pedal: ±7°) • Burun Lastik Azotu: 11,4 bar (165 PSI) • VLO: 463 km/h (250 KIAS)",
+                  coords: "STA 5.461 mm (215 in) • BL 0 • WL 1.250 mm (Burun İniş Takımı Yuvası)",
+                  reg: "EASA CS-25.729 / ATA 09 Çekme Limiti"
+                }
+              }
+            }
+          }
+        }
+      },
+      "40": {
+        tr: "Tekerlek ve Frenler (Wheels & Brakes)",
+        en: "Wheels & Carbon Brakes",
+        zone: "MAIN_GEAR_BRAKES",
+        children: {
+          "01": {
+            tr: "Ana Takım Karbon Fren & Anti-Skid Grubu",
+            en: "Main Gear Carbon Brake & Anti-Skid",
+            zone: "MAIN_GEAR_BRAKES",
+            children: {
+              "01": {
+                tr: "Çok Diskli Karbon Fren & 4 Kademeli Autobrake",
+                en: "Multi-Disc Carbon Brake & 4-Level Autobrake",
+                zone: "MAIN_GEAR_BRAKES",
+                specs: {
+                  desc_tr: "Çift tekerlekli ana iniş takımlarında 4 kademeli Autobrake ve Anti-Skid kontrollü karbon fren paketi.",
+                  desc_en: "Carbon multi-disc brake stack with Anti-Skid protection and 4-level Autobrake on dual-wheel main gear.",
+                  limits: "Ana Lastik Azotu: 14,1 bar (205 PSI) • MLW: 66.300 kg (146.166 lb) • VLE: 500 km/h (270 KIAS)",
+                  coords: "STA 16.891 mm (665 in) • LBL/RBL 2.850 mm • WL 950 mm",
+                  reg: "EASA CS-25.729 / CS-25.473"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "34": {
+    tr: "Seyrüsefer & Aviyonik (Navigation / Part-IS)",
+    en: "Navigation & Avionics (Part-IS)",
+    zone: "NAV_BROAD",
+    children: {
+      "10": {
+        tr: "Hava Veri & Ataletsel Referans (ADIRU / Pitot)",
+        en: "Air Data & Inertial Reference (ADIRU)",
+        zone: "ADIRU_ZONE",
+        children: {
+          "01": {
+            tr: "Pitot-Statik & AOA Prob Grubu",
+            en: "Pitot-Static & AOA Probe Group",
+            zone: "PITOT_STATIC_LEFT",
+            children: {
+              "01": {
+                tr: "Elektrikli Isıtmalı Kaptan Pitot Probu (3 Pitot / 6 Statik)",
+                en: "Electrically Heated Captain Pitot Probe",
+                zone: "PITOT_STATIC_LEFT",
+                specs: {
+                  desc_tr: "Çift ADIRU sistemine toplam basınç sağlayan elektrikli buz korumalı (ATA 30) ön gövde Pitot probu.",
+                  desc_en: "Electrically anti-iced forward fuselage Pitot probe feeding dual ADIRU channels.",
+                  limits: "Konfigürasyon: 2 ADIRU, 3 Pitot, 6 Statik, 2 AOA • VMO/MMO: 340 KIAS / M 0.82 • ACD Data Diode İzolasyonu",
+                  coords: "STA 2.450 mm (96 in) • LBL 1.050 mm • WL 2.280 mm (Ön Burun Yan Gövde)",
+                  reg: "EASA CS-25.1309 / EASA Part-IS (EU 2023/203)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "40": {
+        tr: "Bağımsız Çevre Gözetimi (Weather Radar / TAWS)",
+        en: "Independent Environment (Weather Radar)",
+        zone: "WX_RADAR_RADOME",
+        children: {
+          "01": {
+            tr: "Burun Radomu Meteoroloji Radarı (WXR)",
+            en: "Weather Radar Transceiver & Antenna",
+            zone: "WX_RADAR_RADOME",
+            children: {
+              "01": {
+                tr: "Radom İçi X-Band Weather Radar Anteni",
+                en: "Nose Radome Weather Radar Flat-Plate Antenna",
+                zone: "WX_RADAR_RADOME",
+                specs: {
+                  desc_tr: "STA 0 burun radomu içinde yer alan ileri görüşlü hava durumu ve rüzgar kesmesi (Windshear) radarı.",
+                  desc_en: "Forward-looking weather & windshear radar antenna housed inside the composite nose radome.",
+                  limits: "Radyo Altimetre Eşiği: 0–762 m (0–2.500 ft) • CAT IIIB DH < 15 m (50 ft)",
+                  coords: "STA 0 – 1.150 mm (0–45 in) • BL 0 • WL 2.350 mm (Burun Radomu İçi)",
+                  reg: "EASA CS-25.1309 / CS-AWO"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "49": {
+    tr: "Yardımcı Güç Ünitesi (APU)",
+    en: "Auxiliary Power Unit (APU)",
+    zone: "APU_BROAD",
+    children: {
+      "10": {
+        tr: "APU Ana Güç Ünitesi (Tailcone Power Plant)",
+        en: "APU Core & Fire Containment",
+        zone: "APU_TAILCONE",
+        children: {
+          "01": {
+            tr: "Kuyruk Konisi Tek Şaftlı Gaz Türbini APU",
+            en: "Tailcone Single-Shaft Gas Turbine APU",
+            zone: "APU_TAILCONE",
+            children: {
+              "01": {
+                tr: "APU Jeneratör & Pnömatik Bleed Modülü (ECB Kontrollü)",
+                en: "APU 90 kVA Generator & Bleed Unit (ECB)",
+                zone: "APU_TAILCONE",
+                specs: {
+                  desc_tr: "Titanyum yangın duvarı içinde kuyruk konisine monteli, yerde ve uçuşta elektrik/bleed sağlayan tek şaftlı APU.",
+                  desc_en: "Single-shaft gas turbine inside titanium tailcone firewall controlled by Electronic Control Box (ECB).",
+                  limits: "Elektrik: 115V AC / 400 Hz / 90 kVA • Çalıştırma Tavanı: 12.497 m (FL410) • Bleed Desteği: 6.096 m (FL200)",
+                  coords: "STA 35.800–39.200 mm (1.409–1.543 in) • BL 0 • WL 2.650 mm (Kuyruk Konisi)",
+                  reg: "EASA CS-APU / FAA TSO-C77b"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "78": {
+    tr: "Egzoz & Thrust Reverser (Motor İtki Ters Çevirici)",
+    en: "Exhaust & Thrust Reverser",
+    zone: "POWERPLANT_BROAD",
+    children: {
+      "30": {
+        tr: "Kaskad Tipi İtki Ters Çevirici (Thrust Reverser)",
+        en: "Cascade-Type Thrust Reverser",
+        zone: "REVERSER_LEFT",
+        children: {
+          "01": {
+            tr: "Sol Motor Hidrolik Thrust Reverser Kovanı",
+            en: "Left Engine Hydraulic Thrust Reverser Cowl",
+            zone: "REVERSER_LEFT",
+            specs: {},
+            children: {
+              "01": {
+                tr: "3 Kilitli (Primary/Secondary/Tertiary) Kaskad Reverser",
+                en: "Triple-Lock Cascade Thrust Reverser (Eng 1)",
+                zone: "REVERSER_LEFT",
+                specs: {
+                  desc_tr: "Hidrolik tahrikli kaskad tipi itki ters çevirici; 3 bağımsız kilitle yalnızca yerde (WOW) ve rölantide açılır.",
+                  desc_en: "Hydraulically actuated cascade-type thrust reverser with 3 independent locks; deploys only on ground (WOW) at idle.",
+                  limits: "Bypass: 8,5:1 • Maks. TOGA İtki: 120 kN (27.000 lbf) • Max EGT TOGA: 950°C (1.742°F) • %100 N1: 5.200 RPM",
+                  coords: "STA 13.800–15.600 mm (543–614 in) • LBL 4.850 mm • WL 1.480 mm (Motor 1 Kaportası)",
+                  reg: "EASA CS-25.933 / FAA §25.933"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+};
+
+// 10 Curated Challenge Targets grounded in T66-TwinJet v1.2
+const TARGETS = [
+  {
+    code: ["29", "10", "01", "01"],
+    name_tr: "System A (Green) Sol Motor Hidrolik Pompası (EDP)",
+    name_en: "System A (Green) Left Engine-Driven Hydraulic Pump (EDP)",
+    prompt_tr: "207 bar (3.000 PSI) nominal basınç ve mor renkli Type IV fosfat ester sıvısı ile çalışan Sol Motor Hidrolik Pompası'nın (EDP) 4 kademeli ATA kodunu bulun.",
+    prompt_en: "Locate the 4-level ATA code for the Left Engine-Driven Hydraulic Pump (EDP) operating at 207 bar (3,000 PSI) with purple Type IV phosphate ester fluid.",
+    hint_tr: "İpucu: Hidrolik Güç (ATA 29) → Ana Hidrolik Sistem (10) → Sol Motor EDP (01 / 01).",
+    hint_en: "Hint: Hydraulic Power (ATA 29) → Main Supply (10) → Left Engine EDP (01 / 01)."
+  },
+  {
+    code: ["21", "50", "01", "01"],
+    name_tr: "Sol Air Cycle Machine (Pack 1)",
+    name_en: "Left Air Cycle Machine (Pack 1)",
+    prompt_tr: "Tek Pack gayrifaal iken MMEL irtifa sınırını FL250 (7.620 m) olarak kısıtlayan Sol İklimlendirme Paketi'nin (Pack 1) ATA kodunu seçin.",
+    prompt_en: "Find the 4-level ATA code for the Left Air Cycle Machine (Pack 1), whose MMEL failure limits ceiling to FL250 (7,620 m).",
+    hint_tr: "İpucu: İklimlendirme (ATA 21) → Soğutma / ACM (50) → Sol Pack 1 (01 / 01).",
+    hint_en: "Hint: Air Conditioning (ATA 21) → Cooling / ACM (50) → Left Pack 1 (01 / 01)."
+  },
+  {
+    code: ["28", "20", "01", "01"],
+    name_tr: "Merkez Tank Dalgıç Boost Pump (115V AC / CDCCL)",
+    name_en: "Center Tank Submersible Boost Pump (115V AC / CDCCL)",
+    prompt_tr: "16.300 L (13.040 kg) kapasiteli merkez yakıt tankının içinde bulunan ve ≤ 2,5 mΩ CDCCL topraklama şartına tabi dalgıç yakıt pompasını bulun.",
+    prompt_en: "Identify the 4-level ATA code for the 115V AC submersible boost pump inside the 16,300 L center tank subject to ≤ 2.5 mΩ CDCCL bonding.",
+    hint_tr: "İpucu: Yakıt Sistemi (ATA 28) → Dağıtım & Pompalar (20) → Merkez Tank Boost Pump (01 / 01).",
+    hint_en: "Hint: Fuel System (ATA 28) → Fuel Distribution (20) → Center Tank Boost Pump (01 / 01)."
+  },
+  {
+    code: ["24", "20", "01", "01"],
+    name_tr: "Sol Motor IDG 1 (115V AC / 400 Hz / 90 kVA)",
+    name_en: "Left Engine IDG 1 (115V AC / 400 Hz / 90 kVA)",
+    prompt_tr: "Sol motor aksesuar dişli kutusuna monteli, 115V AC / 400 Hz / 90 kVA üç fazlı güç üreten entegre jeneratörün (IDG 1) ATA kodunu bulun.",
+    prompt_en: "Find the 4-level ATA code for the 115V AC / 400 Hz / 90 kVA Integrated Drive Generator mounted on Engine 1.",
+    hint_tr: "İpucu: Elektrik Güç (ATA 24) → AC Üretim (20) → Sol Motor IDG 1 (01 / 01).",
+    hint_en: "Hint: Electrical Power (ATA 24) → AC Generation (20) → Left IDG 1 (01 / 01)."
+  },
+  {
+    code: ["49", "10", "01", "01"],
+    name_tr: "Kuyruk Konisi Yardımcı Güç Ünitesi (APU)",
+    name_en: "Tailcone Auxiliary Power Unit (APU)",
+    prompt_tr: "Kuyruk konisindeki titanyum yangın duvarı içinde çalışan, FL410'a kadar çalıştırılabilen ve FL200'e kadar Bleed Air veren ünitenin ATA kodunu seçin.",
+    prompt_en: "Locate the 4-level ATA code for the tailcone gas turbine inside a titanium firewall rated for start up to FL410 and bleed support up to FL200.",
+    hint_tr: "İpucu: Yardımcı Güç Ünitesi (ATA 49) → Ana Güç Ünitesi (10) → Kuyruk Konisi APU (01 / 01).",
+    hint_en: "Hint: Auxiliary Power Unit (ATA 49) → APU Core (10) → Tailcone APU (01 / 01)."
+  },
+  {
+    code: ["32", "50", "01", "01"],
+    name_tr: "Burun İniş Takımı ±75° Steering Aktüatörü",
+    name_en: "Nose Landing Gear ±75° Steering Actuator",
+    prompt_tr: "Pedalla ±7°, tiller veya towbar çekmede Torsion Link ayrılmadan ±75° dönüş sağlayan burun tekerlek yönlendirme aktüatörünün ATA kodunu bulun.",
+    prompt_en: "Find the 4-level ATA code for the Nose Wheel Steering actuator providing ±75° towing angle without torsion-link disconnect.",
+    hint_tr: "İpucu: İniş Takımları (ATA 32) → Burun Yönlendirme (50) → ±75° Aktüatör (01 / 01).",
+    hint_en: "Hint: Landing Gear (ATA 32) → Nose Wheel Steering (50) → ±75° Actuator (01 / 01)."
+  },
+  {
+    code: ["26", "20", "02", "01"],
+    name_tr: "Ön Kargo Dump + Metered Halon 1301 Tüpleri",
+    name_en: "Forward Cargo Dump + Metered Halon 1301 Bottles",
+    prompt_tr: "ETOPS-180 sertifikasyonu gereği 180 dakikalık kargo yangın bastırma süresi sunan Ön Kargo Halon 1301 söndürme tüplerinin ATA kodunu bulun.",
+    prompt_en: "Identify the 4-level ATA code for the Forward Cargo Halon 1301 suppression bottles providing 180-minute ETOPS-180 protection.",
+    hint_tr: "İpucu: Yangın Koruma (ATA 26) → Söndürme (20) → Kargo Halon / Ön Kargo (02 / 01).",
+    hint_en: "Hint: Fire Protection (ATA 26) → Extinguishing (20) → Forward Cargo Halon (02 / 01)."
+  },
+  {
+    code: ["27", "40", "01", "01"],
+    name_tr: "THSA (Yatay Stabilize Trim Vidalı Aktüatörü)",
+    name_en: "THSA (Trimmable Horizontal Stabilizer Actuator)",
+    prompt_tr: "Kuyruk empennage kökünde yer alan ve tamamı hareketli yatay stabilizeye (THS) trim açısı veren vidalı aktüatörün ATA kodunu seçin.",
+    prompt_en: "Find the 4-level ATA code for the Trimmable Horizontal Stabilizer ball-screw actuator at the tail empennage root.",
+    hint_tr: "İpucu: Uçuş Kontrolleri (ATA 27) → THS Trim (40) → THSA Aktüatör (01 / 01).",
+    hint_en: "Hint: Flight Controls (ATA 27) → Horizontal Stabilizer Trim (40) → THSA (01 / 01)."
+  },
+  {
+    code: ["34", "10", "01", "01"],
+    name_tr: "Elektrikli Isıtmalı Kaptan Pitot Probu",
+    name_en: "Electrically Heated Captain Pitot Probe",
+    prompt_tr: "Uçaktaki 3 Pitot probundan biri olup çift ADIRU'ya toplam hava basıncı ileten ve ACD veri diyodu mimarisiyle izole edilen sensörün ATA kodunu bulun.",
+    prompt_en: "Locate the 4-level ATA code for the heated Captain Pitot probe feeding the dual ADIRU system isolated via ACD hardware data diode.",
+    hint_tr: "İpucu: Seyrüsefer (ATA 34) → Hava Veri & ADIRU (10) → Pitot-Statik / Kaptan Pitot (01 / 01).",
+    hint_en: "Hint: Navigation (ATA 34) → Air Data & ADIRU (10) → Captain Pitot Probe (01 / 01)."
+  },
+  {
+    code: ["78", "30", "01", "01"],
+    name_tr: "Sol Motor Kaskad Tipi Thrust Reverser",
+    name_en: "Left Engine Cascade-Type Thrust Reverser",
+    prompt_tr: "8,5:1 yüksek bypass oranlı sol turbofan motorda bulunan, 3 bağımsız kilitli ve yalnızca yerde (WOW) açılan itki ters çeviricinin ATA kodunu bulun.",
+    prompt_en: "Find the 4-level ATA code for the triple-lock cascade thrust reverser on the 8.5:1 bypass Left Engine (WOW & idle interlock).",
+    hint_tr: "İpucu: Egzoz & Reverser (ATA 78) → Thrust Reverser (30) → Sol Motor Kaskad (01 / 01).",
+    hint_en: "Hint: Exhaust & Reverser (ATA 78) → Thrust Reverser (30) → Left Engine Cascade (01 / 01)."
+  }
+];
+
+// =========================================================================
+// 2. APPLICATION STATE & BILINGUAL UI DICTIONARY
+// =========================================================================
+let appState = {
+  lang: 'tr',
+  mode: 'easy', // 'easy' | 'pro'
+  targetIndex: 0,
+  score: 0,
+  streak: 0,
+  completedCodes: [],
+  hintUsedForCurrent: false,
+  selected: ['', '', '', '']
+};
+
+const I18N = {
+  tr: {
+    appTitle: `T66-TwinJet ATA X / X / X / X Challenge`,
+    appSub: `T66-TwinJet Master Teknik Spesifikasyon Anayasası (v1.2) • Eğitim ve simülasyon amaçlıdır; gerçek uçak bakımında referans doküman yerine geçmez.`,
+    easyMode: `Kolay Mod`,
+    proMode: `Profesyonel Mod`,
+    statTarget: `Hedef`,
+    statScore: `Doğru`,
+    statStreak: `Seri`,
+    targetKicker: `HEDEF ÜNİTE / PARÇA BULMA GÖREVİ`,
+    hintBtn: `İpucu Al (1/1)`,
+    hintBtnUsed: `İpucu Kullanıldı (0/1)`,
+    resetBtn: `Sıfırla`,
+    resetConfirm: `Onay için tekrar tıkla`,
+    blueprintTitle: `T66-TWINJET 3-GÖRÜNÜŞ TEKNİK ÇİZİM ALTLIĞI (ATA iSpec 2200)`,
+    svgTop: `01 / ÜST GÖRÜNÜŞ (PLANFORM) — KANAT AÇIKLIĞI: 35,80 m`,
+    svgFront: `02 / ÖN GÖRÜNÜŞ — GÖVDE & İNİŞ TAKIMLARI`,
+    svgSide: `03 / YAN GÖRÜNÜŞ — YÜKSEKLİK: 12,55 m • UZUNLUK: 39,50 m`,
+    legendText: `Seçili ATA Hanesi İzdüşüm Alanı (Seviye 1 → 4 Daralan Vurgu)`,
+    aircraftLimits: `MTOW: 79.000 kg • MLW: 66.300 kg • Tavan: FL410 • ETOPS-180`,
+    selectorTitle: `ATA X / X / X / X Kod Seçici`,
+    lblL1: `1. Hane — Ana ATA Bölümü`,
+    lblL2: `2. Hane — Alt Sistem`,
+    lblL3: `3. Hane — Ünite / Montaj`,
+    lblL4: `4. Hane — Parça / İstasyon`,
+    placeholder: `-- Seçiniz --`,
+    specTitle: `Ünite Tanımı & T66-TwinJet v1.2 Özellikleri`,
+    emptySpec: `Yukarıdaki hedef üniteyi bulmak için 4 kademeli ATA dropdown menülerini seçin. İlk haneden son haneye kadar her seçimde 3 görünüşlü teknik şemadaki ilgili alan aşamalı olarak daralacaktır.`,
+    successTitle: `Tebrikler! Hedef Ünite Doğru Bulundu`,
+    successMsg: `Seçtiğiniz ATA kodu hedef ünite ile birebir eşleşiyor.`,
+    nextTargetBtn: `Sonraki Hedefe Geç`,
+    errorTitle: `Yanlış ATA Kodu Seçildi`,
+    errorMsg: `Seçilen parça hedef ünite ile eşleşmiyor. İsterseniz aynı hedefi tekrar deneyebilir veya sonraki hedefe ilerleyebilirsiniz.`,
+    retryBtn: `Tekrar Dene`,
+    skipBtn: `İlerle`,
+    lblDesc: `Sistem & Parça Açıklaması`,
+    lblLimits: `T66-TwinJet v1.2 Sabit Limitler`,
+    lblCoords: `İstasyon Koordinatları (STA / BL / WL)`,
+    lblReg: `Mevzuat & Standart Referansı`,
+    footerLeft: `Kaynak: T66-TwinJet Master Teknik Spesifikasyon Anayasası (v1.2) • EASA CS-25 / Part-66 • ATA iSpec 2200`,
+    footerRight: `EICAS Mimarisi • Jenerik Transport Category Çift Motorlu Jet`,
+    completeTitle: `Tüm T66-TwinJet Hedefleri Tamamlandı!`,
+    completeDesc: `10 parçalık ATA X/X/X/X Challenge oturumunu tamamladınız. Tekrar pratik yapmak için Sıfırla düğmesini kullanabilirsiniz.`
+  },
+  en: {
+    appTitle: `T66-TwinJet ATA X / X / X / X Challenge`,
+    appSub: `T66-TwinJet Master Technical Specification Constitution (v1.2) • For training and simulation purposes only; not a substitute for approved maintenance manuals.`,
+    easyMode: `Easy Mode`,
+    proMode: `Professional Mode`,
+    statTarget: `Target`,
+    statScore: `Correct`,
+    statStreak: `Streak`,
+    targetKicker: `TARGET UNIT / COMPONENT MISSION`,
+    hintBtn: `Get Hint (1/1)`,
+    hintBtnUsed: `Hint Used (0/1)`,
+    resetBtn: `Reset`,
+    resetConfirm: `Click again to reset`,
+    blueprintTitle: `T66-TWINJET 3-VIEW TECHNICAL DRAFTING BASE (ATA iSpec 2200)`,
+    svgTop: `01 / TOP VIEW (PLANFORM) — WINGSPAN: 35.80 m (117 ft 5 in)`,
+    svgFront: `02 / FRONT VIEW — FUSELAGE & LANDING GEAR`,
+    svgSide: `03 / SIDE VIEW — HEIGHT: 12.55 m • LENGTH: 39.50 m`,
+    legendText: `Active ATA Projection Zone (Progressive Level 1 → 4 Narrowing)`,
+    aircraftLimits: `MTOW: 79,000 kg • MLW: 66,300 kg • Ceiling: FL410 • ETOPS-180`,
+    selectorTitle: `ATA X / X / X / X Code Selector`,
+    lblL1: `Digit 1 — ATA Chapter`,
+    lblL2: `Digit 2 — Sub-System`,
+    lblL3: `Digit 3 — Unit / Assembly`,
+    lblL4: `Digit 4 — Component / Station`,
+    placeholder: `-- Select --`,
+    specTitle: `Unit Definition & T66-TwinJet v1.2 Specs`,
+    emptySpec: `Select the 4-tier cascading ATA dropdowns to pinpoint the target component above. Each tier progressively narrows the translucent highlight on the 3-view blueprint.`,
+    successTitle: `Correct! Target Component Identified`,
+    successMsg: `Your selected ATA code matches the target unit.`,
+    nextTargetBtn: `Next Target`,
+    errorTitle: `Incorrect ATA Code`,
+    errorMsg: `The selected component does not match the target unit. You can retry this target or advance to the next one.`,
+    retryBtn: `Try Again`,
+    skipBtn: `Advance`,
+    lblDesc: `System & Component Role`,
+    lblLimits: `T66-TwinJet v1.2 Fixed Limits`,
+    lblCoords: `Station Coordinates (STA / BL / WL)`,
+    lblReg: `Regulatory & Standard Reference`,
+    footerLeft: `Source: T66-TwinJet Master Technical Specification Constitution (v1.2) • EASA CS-25 / Part-66 • ATA iSpec 2200`,
+    footerRight: `EICAS Architecture • Generic Transport Category Twin-Jet`,
+    completeTitle: `All T66-TwinJet Targets Completed!`,
+    completeDesc: `You finished the 10-target ATA X/X/X/X Challenge session. Use Reset to start a fresh round.`
+  }
+};
+
+// =========================================================================
+// 3. STATE PERSISTENCE HELPERS (notebookAppApi)
+// =========================================================================
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Safe fallback in standalone preview
+    }
+  }
+}
+
+async function restoreState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          lang: saved.lang === 'en' ? 'en' : 'tr',
+          mode: saved.mode === 'pro' ? 'pro' : 'easy',
+          targetIndex: Number.isInteger(saved.targetIndex) ? Math.min(Math.max(saved.targetIndex, 0), TARGETS.length - 1) : 0,
+          score: Number.isInteger(saved.score) ? saved.score : 0,
+          streak: Number.isInteger(saved.streak) ? saved.streak : 0,
+          completedCodes: Array.isArray(saved.completedCodes) ? saved.completedCodes : [],
+          hintUsedForCurrent: Boolean(saved.hintUsedForCurrent),
+          selected: Array.isArray(saved.selected) && saved.selected.length === 4 ? saved.selected : ['', '', '', '']
+        };
+      }
+    } catch (e) {
+      // Ignore if unavailable
+    }
+  }
+}
+
+// =========================================================================
+// 4. UI RENDERING & CASCADING DROPDOWN LOGIC
+// =========================================================================
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function setLanguage(lang) {
+  appState.lang = lang === 'en' ? 'en' : 'tr';
+  document.documentElement.lang = appState.lang;
+  renderAll();
+  persistState();
+}
+
+function setMode(mode) {
+  appState.mode = mode === 'pro' ? 'pro' : 'easy';
+  renderAll();
+  persistState();
+}
+
+function useHint() {
+  if (appState.mode !== 'pro' || appState.hintUsedForCurrent) return;
+  appState.hintUsedForCurrent = true;
+  renderTargetBanner();
+  persistState();
+}
+
+function populateSelect(selectEl, entries, currentValue, placeholderText) {
+  if (!selectEl) return;
+  selectEl.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = placeholderText;
+  selectEl.appendChild(ph);
+
+  const keys = Object.keys(entries).sort();
+  for (const key of keys) {
+    const opt = document.createElement('option');
+    opt.value = key;
+    if (appState.mode === 'easy') {
+      const labelText = appState.lang === 'en' ? entries[key].en : entries[key].tr;
+      opt.textContent = `${key} — ${labelText}`;
+    } else {
+      opt.textContent = `${key}`;
+    }
+    if (key === currentValue) opt.selected = true;
+    selectEl.appendChild(opt);
+  }
+}
+
+function onSelectLevel(level, value) {
+  appState.selected[level - 1] = value;
+  for (let i = level; i < 4; i++) {
+    appState.selected[i] = '';
+  }
+  renderDropdowns();
+  renderOverlay();
+  renderSpecAndFeedback();
+  persistState();
+}
+
+function retryCurrentTarget() {
+  appState.selected = ['', '', '', ''];
+  renderDropdowns();
+  renderOverlay();
+  renderSpecAndFeedback();
+  persistState();
+}
+
+function advanceToNextTarget(isSuccess) {
+  if (isSuccess) {
+    const target = TARGETS[appState.targetIndex];
+    const key = target.code.join('-');
+    if (!appState.completedCodes.includes(key)) {
+      appState.completedCodes.push(key);
+      appState.score += 1;
+    }
+    appState.streak += 1;
+  } else {
+    appState.streak = 0;
+  }
+
+  if (appState.targetIndex < TARGETS.length - 1) {
+    appState.targetIndex += 1;
+  } else {
+    appState.targetIndex = 0;
+  }
+  appState.hintUsedForCurrent = false;
+  appState.selected = ['', '', '', ''];
+  renderAll();
+  persistState();
+}
+
+function handleResetProgress(btn) {
+  const t = I18N[appState.lang];
+  if (btn && btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = t.resetConfirm;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = 'false';
+    btn.textContent = t.resetBtn;
+  }
+  appState.targetIndex = 0;
+  appState.score = 0;
+  appState.streak = 0;
+  appState.completedCodes = [];
+  appState.hintUsedForCurrent = false;
+  appState.selected = ['', '', '', ''];
+  renderAll();
+  persistState();
+}
+
+function renderDropdowns() {
+  const t = I18N[appState.lang];
+  const [s1, s2, s3, s4] = appState.selected;
+
+  const el1 = document.getElementById('sel-l1');
+  const el2 = document.getElementById('sel-l2');
+  const el3 = document.getElementById('sel-l3');
+  const el4 = document.getElementById('sel-l4');
+
+  populateSelect(el1, ATA_TREE, s1, t.placeholder);
+
+  if (s1 && ATA_TREE[s1]) {
+    if (el2) el2.disabled = false;
+    populateSelect(el2, ATA_TREE[s1].children, s2, t.placeholder);
+  } else {
+    if (el2) { el2.disabled = true; populateSelect(el2, {}, '', t.placeholder); }
+  }
+
+  if (s1 && s2 && ATA_TREE[s1] && ATA_TREE[s1].children[s2]) {
+    if (el3) el3.disabled = false;
+    populateSelect(el3, ATA_TREE[s1].children[s2].children, s3, t.placeholder);
+  } else {
+    if (el3) { el3.disabled = true; populateSelect(el3, {}, '', t.placeholder); }
+  }
+
+  if (s1 && s2 && s3 && ATA_TREE[s1] && ATA_TREE[s1].children[s2] && ATA_TREE[s1].children[s2].children[s3]) {
+    if (el4) el4.disabled = false;
+    populateSelect(el4, ATA_TREE[s1].children[s2].children[s3].children, s4, t.placeholder);
+  } else {
+    if (el4) { el4.disabled = true; populateSelect(el4, {}, '', t.placeholder); }
+  }
+
+  const readout = `${s1 || '--'} / ${s2 || '--'} / ${s3 || '--'} / ${s4 || '--'}`;
+  setText('ui-code-readout', readout);
+
+  // Update breadcrumb pills
+  const c1 = document.getElementById('crumb-1');
+  const c2 = document.getElementById('crumb-2');
+  const c3 = document.getElementById('crumb-3');
+  const c4 = document.getElementById('crumb-4');
+  if (c1) { c1.textContent = s1 ? `ATA ${s1}` : `ATA --`; c1.classList.toggle('active', Boolean(s1)); }
+  if (c2) { c2.textContent = s2 || `--`; c2.classList.toggle('active', Boolean(s2)); }
+  if (c3) { c3.textContent = s3 || `--`; c3.classList.toggle('active', Boolean(s3)); }
+  if (c4) { c4.textContent = s4 || `--`; c4.classList.toggle('active', Boolean(s4)); }
+}
+
+function renderOverlay() {
+  const layer = document.getElementById('overlay-layer');
+  if (!layer) return;
+  layer.innerHTML = '';
+
+  const [s1, s2, s3, s4] = appState.selected;
+  let activeZoneKey = null;
+  let activeDepth = 0;
+
+  if (s1 && ATA_TREE[s1]) {
+    activeZoneKey = ATA_TREE[s1].zone;
+    activeDepth = 1;
+    const n2 = s2 && ATA_TREE[s1].children[s2];
+    if (n2) {
+      activeZoneKey = n2.zone;
+      activeDepth = 2;
+      const n3 = s3 && n2.children[s3];
+      if (n3) {
+        activeZoneKey = n3.zone;
+        activeDepth = 3;
+        const n4 = s4 && n3.children[s4];
+        if (n4) {
+          activeZoneKey = n4.zone;
+          activeDepth = 4;
+        }
+      }
+    }
+  }
+
+  if (!activeZoneKey || !ZONES[activeZoneKey]) return;
+
+  const shapes = ZONES[activeZoneKey];
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const fillColor = activeDepth >= 3 ? 'var(--overlay-fill-deep)' : 'var(--overlay-fill)';
+
+  for (const sh of shapes) {
+    let node = null;
+    if (sh.type === 'rect') {
+      node = document.createElementNS(svgNS, 'rect');
+      node.setAttribute('x', sh.x);
+      node.setAttribute('y', sh.y);
+      node.setAttribute('width', sh.w);
+      node.setAttribute('height', sh.h);
+      if (sh.rx) node.setAttribute('rx', sh.rx);
+    } else if (sh.type === 'circle') {
+      node = document.createElementNS(svgNS, 'circle');
+      node.setAttribute('cx', sh.cx);
+      node.setAttribute('cy', sh.cy);
+      node.setAttribute('r', sh.r);
+    }
+    if (node) {
+      node.setAttribute('fill', fillColor);
+      node.setAttribute('stroke', 'var(--overlay-stroke)');
+      node.setAttribute('stroke-width', activeDepth === 4 ? '1.8' : '1.2');
+      if (activeDepth < 4) node.setAttribute('stroke-dasharray', '5 3');
+      node.classList.add('ata-overlay-zone');
+      layer.appendChild(node);
+
+      // Pinpoint crosshair reticle on final digit (Level 4)
+      if (activeDepth === 4) {
+        const cx = sh.type === 'circle' ? sh.cx : sh.x + sh.w / 2;
+        const cy = sh.type === 'circle' ? sh.cy : sh.y + sh.h / 2;
+        const cross = document.createElementNS(svgNS, 'path');
+        cross.setAttribute('d', `M ${cx - 8} ${cy} L ${cx + 8} ${cy} M ${cx} ${cy - 8} L ${cx} ${cy + 8}`);
+        cross.setAttribute('stroke', 'var(--primary)');
+        cross.setAttribute('stroke-width', '1.2');
+        layer.appendChild(cross);
+      }
+    }
+  }
+}
+
+function renderTargetBanner() {
+  const t = I18N[appState.lang];
+  const target = TARGETS[appState.targetIndex];
+
+  setText('ui-target-kicker', t.targetKicker);
+  setText('ui-target-name', appState.lang === 'en' ? target.name_en : target.name_tr);
+  setText('ui-target-prompt', appState.lang === 'en' ? target.prompt_en : target.prompt_tr);
+
+  const hintBtn = document.getElementById('btn-hint');
+  const hintBox = document.getElementById('ui-hint-box');
+
+  if (hintBtn && hintBox) {
+    if (appState.mode === 'pro') {
+      hintBtn.hidden = false;
+      hintBtn.disabled = appState.hintUsedForCurrent;
+      hintBtn.textContent = appState.hintUsedForCurrent ? t.hintBtnUsed : t.hintBtn;
+      if (appState.hintUsedForCurrent) {
+        hintBox.hidden = false;
+        hintBox.innerHTML = `<strong>${appState.lang === 'en' ? 'PRO HINT' : 'PRO İPUCU'}:</strong> ${appState.lang === 'en' ? target.hint_en : target.hint_tr}`;
+      } else {
+        hintBox.hidden = true;
+        hintBox.textContent = '';
+      }
+    } else {
+      hintBtn.hidden = true;
+      hintBox.hidden = true;
+      hintBox.textContent = '';
+    }
+  }
+}
+
+function renderSpecAndFeedback() {
+  const t = I18N[appState.lang];
+  const fbSlot = document.getElementById('ui-feedback-slot');
+  const specSlot = document.getElementById('ui-spec-slot');
+  if (!fbSlot || !specSlot) return;
+
+  fbSlot.innerHTML = '';
+  const [s1, s2, s3, s4] = appState.selected;
+
+  if (!s1 || !s2 || !s3 || !s4) {
+    specSlot.innerHTML = `<div class="empty-spec">${t.emptySpec}</div>`;
+    return;
+  }
+
+  const item = ATA_TREE[s1]?.children[s2]?.children[s3]?.children[s4];
+  if (!item || !item.specs) {
+    specSlot.innerHTML = `<div class="empty-spec">${t.emptySpec}</div>`;
+    return;
+  }
+
+  const target = TARGETS[appState.targetIndex];
+  const isMatch = s1 === target.code[0] && s2 === target.code[1] && s3 === target.code[2] && s4 === target.code[3];
+  const fullCode = `${s1} / ${s2} / ${s3} / ${s4}`;
+
+  // Evaluation Feedback Banner
+  if (isMatch) {
+    fbSlot.innerHTML = `
+      <div class="feedback-banner success">
+        <h3 class="feedback-title">${t.successTitle}</h3>
+        <p class="feedback-msg">${t.successMsg}</p>
+        <div class="btn-row">
+          <button type="button" class="action-btn primary" onclick="advanceToNextTarget(true)">${t.nextTargetBtn}</button>
+        </div>
+      </div>
+    `;
+  } else {
+    fbSlot.innerHTML = `
+      <div class="feedback-banner error">
+        <h3 class="feedback-title">${t.errorTitle}</h3>
+        <p class="feedback-msg">${t.errorMsg}</p>
+        <div class="btn-row">
+          <button type="button" class="action-btn" onclick="retryCurrentTarget()">${t.retryBtn}</button>
+          <button type="button" class="action-btn primary" onclick="advanceToNextTarget(false)">${t.skipBtn}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Component Name & T66-TwinJet v1.2 Technical Specs
+  const unitName = appState.lang === 'en' ? item.en : item.tr;
+  const unitDesc = appState.lang === 'en' ? item.specs.desc_en : item.specs.desc_tr;
+
+  specSlot.innerHTML = `
+    <div class="spec-card-header">
+      <span class="spec-ata-tag">ATA ${fullCode}</span>
+      <h3 class="spec-unit-name">${unitName}</h3>
+      <p class="spec-unit-desc">${unitDesc}</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-row">
+        <span class="spec-key">${t.lblLimits}</span>
+        <span class="spec-val">${item.specs.limits}</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">${t.lblCoords}</span>
+        <span class="spec-val">${item.specs.coords}</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">${t.lblReg}</span>
+        <span class="spec-val">${item.specs.reg}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  const t = I18N[appState.lang];
+
+  // Top Header & Controls
+  setText('ui-app-title', t.appTitle);
+  setText('ui-app-sub', t.appSub);
+  setText('btn-mode-easy', t.easyMode);
+  setText('btn-mode-pro', t.proMode);
+  setText('lbl-stat-target', t.statTarget);
+  setText('lbl-stat-score', t.statScore);
+  setText('lbl-stat-streak', t.statStreak);
+  setText('val-stat-target', `${appState.targetIndex + 1} / ${TARGETS.length}`);
+  setText('val-stat-score', `${appState.score}`);
+  setText('val-stat-streak', `${appState.streak}`);
+
+  const resetBtn = document.getElementById('btn-reset-progress');
+  if (resetBtn) {
+    resetBtn.dataset.armed = 'false';
+    resetBtn.textContent = t.resetBtn;
+  }
+
+  // Toggle active pills
+  const bTr = document.getElementById('btn-lang-tr');
+  const bEn = document.getElementById('btn-lang-en');
+  if (bTr) bTr.classList.toggle('active', appState.lang === 'tr');
+  if (bEn) bEn.classList.toggle('active', appState.lang === 'en');
+
+  const bEasy = document.getElementById('btn-mode-easy');
+  const bPro = document.getElementById('btn-mode-pro');
+  if (bEasy) bEasy.classList.toggle('active', appState.mode === 'easy');
+  if (bPro) bPro.classList.toggle('active', appState.mode === 'pro');
+
+  // Blueprint Labels & SVG View Titles
+  setText('ui-blueprint-title', t.blueprintTitle);
+  setText('svg-lbl-top', t.svgTop);
+  setText('svg-lbl-front', t.svgFront);
+  setText('svg-lbl-side', t.svgSide);
+  setText('ui-legend-text', t.legendText);
+  setText('ui-aircraft-limits', t.aircraftLimits);
+
+  // Side Panel Labels
+  setText('ui-selector-title', t.selectorTitle);
+  setText('lbl-l1', t.lblL1);
+  setText('lbl-l2', t.lblL2);
+  setText('lbl-l3', t.lblL3);
+  setText('lbl-l4', t.lblL4);
+  setText('ui-spec-title', t.specTitle);
+
+  // Footer
+  setText('ui-footer-left', t.footerLeft);
+  setText('ui-footer-right', t.footerRight);
+
+  renderTargetBanner();
+  renderDropdowns();
+  renderOverlay();
+  renderSpecAndFeedback();
+}
+
+// =========================================================================
+// 5. BOOTSTRAP
+// =========================================================================
+window.addEventListener('DOMContentLoaded', async () => {
+  await restoreState();
+  document.documentElement.lang = appState.lang;
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>
