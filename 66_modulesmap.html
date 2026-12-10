@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>HBL-66 / EASA Part-66 Zihin Haritası ve Sınav Standartları (2025–2026)</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Semantic */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --purple-container: #f6f2ff;
+      --teal-container: #d9fbfb;
+      --backdrop: rgb(22 22 22 / 0.56);
+
+      /* Focus */
+      --focus: #0f62fe;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type Scale (Dashboard) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-positive: 3px solid var(--positive);
+      --indicator-error: 3px solid var(--error);
+      --indicator-warning: 3px solid var(--warning);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .status-tag--purple {
+      background: var(--purple-container);
+      color: var(--data-2);
+    }
+
+    .status-tag--teal {
+      background: var(--teal-container);
+      color: var(--data-3);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+      cursor: pointer;
+      text-align: left;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kpi-tile:hover { background: var(--surface-container-high); }
+    .kpi-tile--key { border-bottom: var(--indicator); }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Knowledge Level Legend Strip */
+    .level-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator);
+    }
+    .level-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .lvl-1 { background: var(--surface-container-high); color: var(--on-surface); }
+    .lvl-2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .lvl-3 { background: var(--primary); color: var(--on-primary); }
+
+    .level-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: block;
+    }
+    .level-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tabs & Controls */
+    .controls-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-2xl) 0 var(--space-md);
+      border-radius: 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input:hover { background: var(--surface-container-high); }
+    .search-input:focus { background: var(--background); }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 44px;
+      height: 40px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-search-btn.is-visible { display: inline-flex; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: 0;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+      color: var(--on-primary);
+    }
+
+    .cat-strip-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .cat-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-btn:hover { background: var(--surface-container-high); }
+    .cat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .cat-btn--new::after {
+      content: 'YENİ';
+      font-size: 0.625rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 4px;
+      margin-left: 2px;
+      font-weight: 600;
+    }
+    .cat-btn.is-active.cat-btn--new::after {
+      background: var(--background);
+      color: var(--primary);
+    }
+
+    /* Active Category Context Banner */
+    .cat-context {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .cat-context-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .stat-chip {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Mind Map Root & Branches */
+    .mindmap-canvas {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .root-node {
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .root-node .label { color: var(--outline-variant); }
+    .root-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .branches-tree {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline);
+    }
+
+    .branch-card {
+      position: relative;
+      background: var(--surface-container);
+      border-top: var(--rule);
+    }
+    .branch-card::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-md) - 2px);
+      top: 26px;
+      width: var(--space-md);
+      height: 2px;
+      background: var(--outline);
+    }
+
+    .branch-header {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md);
+      min-height: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .branch-header:hover { background: var(--surface-container-high); }
+
+    .branch-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .branch-index {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-primary);
+      background: var(--data-1);
+      flex-shrink: 0;
+    }
+    .branch-card[data-color="2"] .branch-index { background: var(--data-2); }
+    .branch-card[data-color="3"] .branch-index { background: var(--data-3); }
+    .branch-card[data-color="4"] .branch-index { background: var(--data-4); }
+    .branch-card[data-color="5"] .branch-index { background: var(--tertiary); }
+
+    .branch-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .branch-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .branch-head-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .branch-card.is-open .chevron { transform: rotate(180deg); }
+
+    .branch-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      border-top: var(--rule);
+    }
+    .branch-card.is-open .branch-body { display: block; }
+
+    /* Module Grid inside Branch */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+    }
+
+    .module-node {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .module-node.is-selected {
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .module-node.is-passed {
+      background: var(--positive-container);
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .module-trigger {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .module-trigger:hover .module-name { color: var(--primary); }
+
+    .module-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .module-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .module-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .module-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .subexam-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .subexam-pill {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 2px 6px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .subexam-pill--req {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .subexam-pill--essay {
+      background: var(--warning-container);
+      color: var(--on-surface);
+      border-color: var(--warning);
+    }
+
+    /* Sub-module toggle inside card */
+    .submod-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-xs);
+    }
+    .submod-toggle-btn {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .pass-toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      font-size: 0.75rem;
+      font-family: var(--font-label);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pass-toggle-btn.is-passed {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .submod-list {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: var(--space-xs);
+    }
+    .module-node.show-subs .submod-list { display: flex; }
+
+    .submod-chip {
+      width: 100%;
+      background: var(--surface-container);
+      border: 0;
+      border-left: 2px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .submod-chip:hover {
+      background: var(--surface-container-high);
+      border-left-color: var(--primary);
+    }
+    .submod-chip.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+    .submod-q {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Desktop Detail Panel */
+    .detail-panel {
+      position: sticky;
+      top: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--indicator);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+
+    .detail-section {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .detail-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .level-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: var(--space-xs);
+    }
+    .level-cell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .callout-strip {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .callout-strip--warning { border-left-color: var(--warning); background: var(--warning-container); }
+    .callout-strip--positive { border-left-color: var(--positive); background: var(--positive-container); }
+    .callout-strip--error { border-left-color: var(--error); background: var(--error-container); }
+
+    /* Table View (Matrix) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--rule);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--surface-container); }
+    tbody tr.is-row-clickable { cursor: pointer; }
+    tbody tr.is-row-clickable:hover { background: var(--primary-container); }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Roadmap View */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .step-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .comp-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--data-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile Touch Bottom Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 90;
+    }
+    .drawer-backdrop.is-open { display: block; }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 86vh;
+      background: var(--background);
+      border-top: 3px solid var(--primary);
+      box-shadow: var(--shadow-2);
+      z-index: 100;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .mobile-drawer.is-open {
+      display: flex;
+      transform: translateY(0);
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+      flex-shrink: 0;
+    }
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--outline);
+      margin: 0 auto var(--space-xs);
+    }
+    .drawer-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--surface-container-high);
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      padding: 0 var(--space-sm);
+    }
+    .drawer-content {
+      padding: var(--space-md);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      border-left: 3px solid var(--warning);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .detail-panel {
+        display: none;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .level-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .branches-tree {
+        padding-left: var(--space-sm);
+      }
+      .branch-card::before {
+        left: calc(-1 * var(--space-sm) - 2px);
+        width: var(--space-sm);
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span class="label">SHY-CA • SHT-66 Rev.01 (2026) • UED-2023-2 Rev.04 • EASA Part-66</span>
+        <span class="status-tag">13 Şubat 2026: B1.E &amp; Modül 18 Yürürlükte</span>
+        <span class="status-tag status-tag--positive">12 Haziran 2026: (EU) 2023/989 Geçiş Sonu</span>
+      </div>
+      <h1 class="headline">Hava Aracı Bakım Lisansı <strong>Zihin Haritası &amp; Sınav Matrisi</strong></h1>
+      <p class="lede">
+        Sıfırdan başlayan adaylar için kuş bakışı rehber; teknisyen ve eğitmenler için Modül 1–18, 1L–13L, Ek-3 bölünmüş alt sınavlar, bilgi seviyeleri (Seviye 1–3), deneyim şartları ve KDM-ORG / KDM-ERP başvuru yol haritası.
+      </p>
+
+      <!-- KPI STRIP -->
+      <div class="kpi-grid" role="region" aria-label="Temel Sınav Kuralları">
+        <button type="button" class="kpi-tile kpi-tile--key" onclick="selectRuleNode('rule-pass')">
+          <span class="label">Geçme Barajı &amp; Süre</span>
+          <span class="kpi-value">%75 • 75 sn</span>
+          <span class="kpi-sub">Modül 7 yazılı: 20 dk/soru • Yanlış götürmez</span>
+        </button>
+        <button type="button" class="kpi-tile" onclick="selectRuleNode('rule-retake')">
+          <span class="label">Tekrar &amp; Bekleme</span>
+          <span class="kpi-value">90 Gün / 3 Hak</span>
+          <span class="kpi-sub">Ardışık 3 başarısızlıkta 1 yıl bekleme</span>
+        </button>
+        <button type="button" class="kpi-tile" onclick="selectRuleNode('rule-validity')">
+          <span class="label">Sınav Geçerliliği &amp; Sistem</span>
+          <span class="kpi-value">10 Yıl</span>
+          <span class="kpi-sub">KDM-ORG (sınav) • KDM-ERP (lisans)</span>
+        </button>
+        <button type="button" class="kpi-tile" onclick="selectRuleNode('rule-b1e')">
+          <span class="label">Elektrikli İtki (2026)</span>
+          <span class="kpi-value">B1.E &amp; M18</span>
+          <span class="kpi-sub">MTOM &lt; 5.700 kg • 76 soru / 95 dk</span>
+        </button>
+      </div>
+
+      <!-- KNOWLEDGE LEVELS LEGEND -->
+      <div class="level-strip" aria-label="Bilgi Seviyeleri Açıklaması">
+        <div class="level-item">
+          <span class="level-badge lvl-1">S1</span>
+          <div>
+            <span class="level-title">Seviye 1 — Genel Bakış</span>
+            <span class="level-desc">Temel terimler, basit tanım, genel yerleşim ve emniyet kuralları (Ağırlıklı: Kat. A).</span>
+          </div>
+        </div>
+        <div class="level-item">
+          <span class="level-badge lvl-2">S2</span>
+          <div>
+            <span class="level-title">Seviye 2 — Sistem &amp; Servis</span>
+            <span class="level-desc">Teorik esaslar, komponent lokasyonu, servis ve küçük arıza giderme (MEL/CDL).</span>
+          </div>
+        </div>
+        <div class="level-item">
+          <span class="level-badge lvl-3">S3</span>
+          <div>
+            <span class="level-title">Seviye 3 — Bakım El Kitabı Düzeyi</span>
+            <span class="level-desc">Detaylı çalışma, söküm/takım, test, ölçüm yorumlama ve kapsamlı arıza teşhisi.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <section class="controls-shell" aria-label="Görünüm ve Filtreleme Kontrolleri">
+      <div class="view-tabs" role="tablist" aria-label="Ana Görünümler">
+        <button type="button" role="tab" id="tab-mindmap" class="tab-btn is-active" aria-selected="true" onclick="switchView('mindmap')">
+          Zihin Haritası (Kuş Bakışı)
+        </button>
+        <button type="button" role="tab" id="tab-matrix" class="tab-btn" aria-selected="false" onclick="switchView('matrix')">
+          Ek-3 Alt Sınav Matrisi
+        </button>
+        <button type="button" role="tab" id="tab-roadmap" class="tab-btn" aria-selected="false" onclick="switchView('roadmap')">
+          Deneyim &amp; Lisanslama Yol Haritası
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-group">
+          <label for="search-input" class="label">Anlık Arama (Modül, Alt Başlık, ATA, B1.E, Kural)</label>
+          <div class="search-input-wrap">
+            <input type="text" id="search-input" class="search-input" placeholder="Örn: Matematik-2, 18.4.1, EWIS, Eklemeli Üretim, 11-2, 13L, SMS…" oninput="handleSearch(this.value)">
+            <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Aramayı temizle" onclick="clearSearch()">✕</button>
+          </div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn" id="toggle-expand-btn" onclick="toggleAllBranches()">Tüm Dalları Aç</button>
+          <button type="button" class="btn" id="toggle-subs-btn" onclick="toggleAllSubmodules()">Alt Başlıkları Göster</button>
+          <button type="button" class="btn" id="reset-progress-btn" onclick="resetProgress(this)">İlerlemeyi Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="cat-strip-wrap">
+        <span class="label">Lisans Kategorisine Göre Filtrele (HBL-66 / EASA Part-66)</span>
+        <div class="cat-pills" id="category-pills" role="group" aria-label="Lisans Kategorileri"></div>
+      </div>
+
+      <div class="cat-context" id="category-context-banner"></div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <main class="workspace">
+      <div id="main-content-area"></div>
+
+      <!-- DESKTOP STICKY DETAIL PANEL -->
+      <aside class="detail-panel" id="desktop-detail" aria-live="polite" aria-label="Seçili Öğe Detayı"></aside>
+    </main>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="sources-footer">
+      <span class="label">Kaynakça (Doğrulanmış Güncel Mevzuat ve Rehberler — Aralık 2026)</span>
+      <span>• <strong>Türkiye (SHGM):</strong> SHY-CA Sürekli Uçuşa Elverişlilik Yönetmeliği (05.11.2022) · SHT-66 Hava Aracı Bakım Personeli Lisansı Talimatı Ana Metin (22.09.2025) &amp; Rev.01 (2026) · SHT-66 Değişiklik Talimatı (2026) · UED-2023-2 Rev.04 Lisans Başvuru Genelgesi · İnavitech SHT-66 Modül Sınav Standartları Rehberi (Kasım 2026).</span>
+      <span>• <strong>Avrupa (EASA):</strong> EASA Easy Access Rules for Continuing Airworthiness (Eylül 2025) · Komisyon Uygulama Yönetmeliği (EU) 2023/989 (Geçiş Sonu: 12.06.2026) · Komisyon Uygulama Yönetmeliği (EU) 2025/111 (Uygulama: 13.02.2026) · ED Decision 2026/002/R (AMC &amp; GM Issue 2, Amendment 9 — 30.01.2026) · Sofema Aviation (66.A.25 / Appendix II) &amp; 360 Aviation Life (B1.E &amp; Modül 18 Teknik Analiz).</span>
+    </footer>
+  </div>
+
+  <!-- MOBILE TOUCH DETAIL DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeMobileDrawer()"></div>
+  <section class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title-label">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <span class="label" id="drawer-title-label">Modül / Kural Detayı</span>
+      </div>
+      <button type="button" class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Detay penceresini kapat">Kapat ✕</button>
+    </div>
+    <div class="drawer-content" id="mobile-drawer-body"></div>
+  </section>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. CATEGORIES METADATA (66.A.3 & 66.A.5 & 66.A.30)
+    // =========================================================
+    const CATEGORIES = [
+      {
+        id: 'ALL',
+        code: 'Tümü',
+        group: 'Genel Bakış',
+        scope: `Tüm HBL-66 ve EASA Part-66 lisans kategorilerini (A, B1, B1.E, B2, B2L, B3, C ve L) ve Modül 1–18 + 1L–13L yapısını bir arada gösterir.`,
+        exp: `Kategoriye göre 1–5 yıl operasyonel bakım deneyimi`,
+        notes: `Kuş bakışı görünümde herhangi bir modüle tıklayarak kategori bazlı zorunlu bilgi seviyelerini ve bölünmüş alt sınavları inceleyebilirsiniz.`
+      },
+      {
+        id: 'A1',
+        code: 'A1',
+        group: 'Hat Bakım — Türbinli Uçak',
+        scope: `Türbinli uçaklarda planlı küçük hat bakımı ve basit kusur giderme işlemleri için bakım çıkış sertifikası (CRS) düzenleme yetkisi.`,
+        exp: `Sadece teorik eğitim: 3 yıl | SHT-147 / Part-147 teorik+pratik eğitim: 1 yıl`,
+        notes: `Modül 4'ten sorumlu değildir. Modül 11 için alt sınav sıra kuralı gereği 11-1, 11-2 ve 11-3'e girer; ağırlıklı Seviye 1 bilgi düzeyi.`
+      },
+      {
+        id: 'A2',
+        code: 'A2',
+        group: 'Hat Bakım — Pistonlu Uçak',
+        scope: `Piston motorlu uçaklarda planlı küçük hat bakımı ve basit kusur giderme yetkisi.`,
+        exp: `Sadece teorik: 3 yıl | Yetkili EKS teorik+pratik: 1 yıl`,
+        notes: `Modül 4 yoktur. Modül 11'de 11-1 + 11-2, Modül 16 (Piston) ve Modül 17 (Pervane) sınavlarına girer.`
+      },
+      {
+        id: 'A3',
+        code: 'A3',
+        group: 'Hat Bakım — Türbinli Helikopter',
+        scope: `Türbin motorlu helikopterlerde planlı küçük hat bakımı ve basit kusur giderme yetkisi.`,
+        exp: `Sadece teorik: 3 yıl | Yetkili EKS teorik+pratik: 1 yıl`,
+        notes: `Modül 4 ve Modül 17 yoktur. Modül 12 (Helikopter) ve Modül 15-1 (Gaz Türbin-1) sınavlarına girer.`
+      },
+      {
+        id: 'A4',
+        code: 'A4',
+        group: 'Hat Bakım — Pistonlu Helikopter',
+        scope: `Piston motorlu helikopterlerde planlı küçük hat bakımı ve basit kusur giderme yetkisi.`,
+        exp: `Sadece teorik: 3 yıl | Yetkili EKS teorik+pratik: 1 yıl`,
+        notes: `Modül 4 ve Modül 17 yoktur. Modül 12 (Helikopter) ve Modül 16 (Piston) sınavlarına girer.`
+      },
+      {
+        id: 'B1.1',
+        code: 'B1.1',
+        group: 'Mekanik — Türbinli Uçak',
+        scope: `Türbinli uçakların gövde, güç ünitesi, mekanik ve elektrik sistemlerinde bakım çıkış sertifikası (CRS) ve aviyonik basit test yetkisi. İlgili A1 yetkisini otomatik kapsar.`,
+        exp: `Sadece teorik: 5 yıl | Yetkili EKS teorik+pratik: 2 yıl`,
+        notes: `Üst kategori sıra kuralı: Matematik 1+2, Elektrik 1+2, Dijital 1+2, Malzeme 1+2, Bakım 1+2+Yazılı, Modül 11-1/2/3, Modül 15-1/2 ve Modül 17'nin tamamından sorumludur.`
+      },
+      {
+        id: 'B1.2',
+        code: 'B1.2',
+        group: 'Mekanik — Pistonlu Uçak',
+        scope: `Pistonlu uçakların gövde, motor, mekanik ve elektrik sistemlerinde bakım ve CRS yetkisi. A2 yetkisini otomatik kapsar.`,
+        exp: `Sadece teorik: 5 yıl (SHT-66 66.A.30'da B1.2/B1.E/B1.4/B3 için teorik: 3 yıl, EKS teorik+pratik: 1 yıl)`,
+        notes: `SHT-66 66.A.30(a)(1) kapsamında A, B1.2, B1.E, B1.4 ve B3 için 3 yıl (teorik) veya 1 yıl (teorik+pratik) deneyim istenir. Modül 11-1 + 11-2, Modül 16 ve Modül 17'ye girer.`
+      },
+      {
+        id: 'B1.3',
+        code: 'B1.3',
+        group: 'Mekanik — Türbinli Helikopter',
+        scope: `Türbin motorlu helikopterlerin gövde, motor, mekanik ve elektrik sistemleri CRS ve destek personeli yetkisi. A3 yetkisini kapsar.`,
+        exp: `Sadece teorik: 5 yıl | Yetkili EKS teorik+pratik: 2 yıl`,
+        notes: `Modül 12 (128 soru) ve Modül 15-1 + 15-2 sınavlarından sorumludur.`
+      },
+      {
+        id: 'B1.4',
+        code: 'B1.4',
+        group: 'Mekanik — Pistonlu Helikopter',
+        scope: `Piston motorlu helikopterlerin gövde, motor, mekanik ve elektrik sistemleri yetkisi. A4 yetkisini kapsar.`,
+        exp: `Sadece teorik: 3 yıl | Yetkili EKS teorik+pratik: 1 yıl (66.A.30)`,
+        notes: `Modül 12 (Helikopter) ve Modül 16 (Piston Motorlar) sınavlarından sorumludur.`
+      },
+      {
+        id: 'B1.E',
+        code: 'B1.E',
+        group: 'Elektrikli Uçaklar (MTOM < 5.700 kg)',
+        isNew: true,
+        scope: `13 Şubat 2026'da (EU) 2025/111 ve SHT-66 Rev.01 ile yürürlüğe giren yeni alt kategori: Elektrik motorlu ve azami kalkış ağırlığı (MTOM) 5.700 kg altı uçaklar. Elektrikli helikopterleri kapsamaz.`,
+        exp: `Sıfırdan: B1.2 ile aynı (SHT-66: 3 yıl teorik / 1 yıl EKS). Mevcut B1.1/B1.2 sahibi: 6 ay deneyim + yalnızca Modül 18 (13.02.2028'e kadar geçici tip işleme imkanı).`,
+        notes: `Yeni Modül 18 (Elektrikli Motorlar — 76 soru, 95 dk, tüm alt başlıklar Seviye 3) yalnızca B1.E için zorunludur. Ayrıca Modül 11-1 + 11-2 ve Modül 17 (Pervane) dahildir.`
+      },
+      {
+        id: 'B2',
+        code: 'B2',
+        group: 'Aviyonik & Elektrik — Tüm Hava Araçları',
+        scope: `Tüm hava araçlarında (Grup 1–4) aviyonik ve elektrik sistemleri bakım/CRS yetkisi ve güç/mekanik sistemlerde basit test işlemleri.`,
+        exp: `Sadece teorik: 5 yıl | Yetkili EKS teorik+pratik: 2 yıl`,
+        notes: `Sıra kuralı gereği Modül 13-1 + 13-2 + 13-3 alt sınavlarının hepsine ve Modül 14'e girer. Elektronik-2 ve Dijital-1/2/3 kapsamında yüksek derinlik.`
+      },
+      {
+        id: 'B2L',
+        code: 'B2L',
+        group: 'Aviyonik (Grup 1 Hariç — Sistem Bazlı)',
+        scope: `Grup 1 harici hava araçlarında en az 1 sistem konusu içerecek şekilde düzenlenir: (1) Haberleşme/Seyrüsefer, (2) Göstergeler, (3) Otopilot, (4) Gözetim, (5) Gövde Sistemleri.`,
+        exp: `Sistem konularına bağlı deneyim (2 veya 3 yıl / EKS ile 1 yıl — Grup 2/3/4 bazlı)`,
+        notes: `Modül 14 yalnızca "Göstergeler" ve "Gövde Sistemleri" konularında zorunludur. EASA (EU) 2023/989 ile yerleşmiştir; SHT-66U UB2L dönüşümlerinde temel bilgi gereklilikleri sonradan tamamlanmalıdır.`
+      },
+      {
+        id: 'B3',
+        code: 'B3',
+        group: 'Hafif Pistonlu Uçaklar (MTOM ≤ 2.000 kg)',
+        scope: `Azami kalkış ağırlığı 2.000 kg ve altında olan, kabini basınçlandırılmayan piston motorlu uçaklar.`,
+        exp: `Sadece teorik: 3 yıl | Yetkili EKS teorik+pratik: 1 yıl (66.A.30)`,
+        notes: `Modül 11'de yalnızca 11-1 (98 soru, 125 dk) sınavına girer; Modül 16 (Piston) ve Modül 17 (Pervane) içerir.`
+      },
+      {
+        id: 'C',
+        code: 'C',
+        group: 'Üs Bakım Onaylayıcı (Base Maintenance)',
+        scope: `Üs bakımı sonrası tüm hava aracı için bakım çıkış sertifikası düzenler. Kompleks motorlu hava aracı için alınan C lisansı, kompleks olmayanları da otomatik kapsar.`,
+        exp: `B1/B2 deneyimi üzerine 3 yıl C seviyesi üs bakım deneyimi (veya akademik yol)`,
+        notes: `Temel bilgi gereksinimi, adayın kökenine göre B1.1, B1.2, B1.E, B1.3, B1.4 veya B2 kategorilerinin modül paketini tam olarak karşılamasına dayanır.`
+      },
+      {
+        id: 'L',
+        code: 'L (1L–13L)',
+        group: 'Planör, Balon, Hava Gemisi, Çok Hafif Döner Kanatlı',
+        scope: `L1C, L1 (Planör), L2C, L2 (Motorlu Planör/ELA1), L3H/L3G (Balon), L4H/L4G/L5 (Hava Gemisi), L6 (Çok Hafif Döner Kanatlı — SHT-66 Ek-8).`,
+        exp: `66.A.30(a)(2b) kapsamında 1 veya 2 yıl bakım deneyimi (hafta sonu bakımları dahil)`,
+        notes: `Ek-8 ve Ek-9 uyarınca 1L–13L modüllerinden sorumludur. L5 için bir B1 alt kategorisine ek olarak 8L (B1.1/B1.3), 10L, 11L, 12L gerekir (M12 ve M18 birlikte seçilemez).`
+      }
+    ];
+
+    // =========================================================
+    // 2. COMPLETE MODULES DATA (M1–M18 + 1L–13L)
+    // =========================================================
+    const MODULES = [
+      {
+        id: 'M1',
+        branch: 'core',
+        code: 'Modül 1',
+        name: 'Matematik',
+        summary: `Hava aracı bakım hesaplamaları için gereken aritmetik, cebir, denklem çözme, geometri, grafik okuma ve temel trigonometri becerileri.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M1-1', name: 'Matematik-1', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4'], q: 16, min: 20, essay: 0 },
+          { id: 'M1-2', name: 'Matematik-2', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 18, min: 25, essay: 0 }
+        ],
+        sequenceNote: `SHT-66 Ek-3 Sıra Kuralı: B1, B1.E, B2, B2L ve B3 adayları Matematik-2'ye ek olarak alt grup sınavı olan Matematik-1'i de geçmek zorundadır (Toplam 34 soru / 45 dk).`,
+        diffNote: `Müfredat tek modül olarak kalsa da SHT-66 Ek-3'te soru setleri kategoriye göre Matematik-1 ve Matematik-2 alt sınavlarına bölünmüştür. EASA Part-66'da kategori başına tek sınav olarak uygulanır.`,
+        submodules: [
+          { code: '1.1', name: 'Aritmetik (İşlemler, kesirler, oran-orantı, alan/hacim, yüzde)', q: '6 soru (Mat-1)', info: `Aritmetik terimler, kesir/ondalık çevrimleri, oran-orantı, ortalama, yüzde ve alan-hacim hesapları.` },
+          { code: '1.2(a)', name: 'Cebir — Basit cebirsel ifadeler', q: '5 soru (Mat-1)', info: `Toplama, çıkarma, çarpma, bölme, parantez kullanımı ve basit cebirsel kesirler.` },
+          { code: '1.2(b)', name: 'Cebir — Denklemler (Doğrusal/ikinci dereceden, indeksler, logaritma)', q: '12 soru (Mat-2)', info: `B1/B2/B2L/B3 adaylarının sorumlu olduğu denklem, ikili/ikinci dereceden denklem ve sayı sistemleri.` },
+          { code: '1.3(a)', name: 'Geometri — Basit geometrik yapılar', q: '3 soru (Mat-2)', info: `Temel geometrik şekiller, açılar ve üçgen/çember bağıntıları.` },
+          { code: '1.3(b)', name: 'Geometri — Grafiksel gösterim', q: '5 soru (Mat-1)', info: `Grafiklerin doğası, X-Y koordinatları ve teknik grafiklerin okunması.` },
+          { code: '1.3(c)', name: 'Geometri — Trigonometri', q: '3 soru (Mat-2)', info: `Dik üçgende sinüs, kosinüs, tanjant ilişkileri ve polar koordinatlar.` }
+        ]
+      },
+      {
+        id: 'M2',
+        branch: 'core',
+        code: 'Modül 2',
+        name: 'Fizik',
+        summary: `Maddenin yapısı, mekanik (statik, kinetik, dinamik), akışkanlar dinamiği, termodinamik, optik ve dalga/ses fiziği esasları.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M2-1', name: 'Fizik (Tek Sınav)', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 52, min: 65, essay: 0 }
+        ],
+        sequenceNote: `Tüm kategoriler (A, B1, B1.E, B2, B2L, B3) tek sınav olarak 52 soru / 65 dk sınava girer.`,
+        diffNote: `SHT-66 Ek-3 güncel yapısında Modül 2 alt sınavlara bölünmemiştir; tüm kategoriler 52 soruluk ortak sınavı çözer.`,
+        submodules: [
+          { code: '2.1', name: 'Madde', q: '5 soru', info: `Kimyasal elementler, atomik yapı, bileşikler ve maddenin katı/sıvı/gaz halleri.` },
+          { code: '2.2.1', name: 'Mekanik — Statik', q: '7 soru', info: `Kuvvetler, momentler, vektörler, ağırlık merkezi, gerilme/kesme/burulma ve denge şartları.` },
+          { code: '2.2.2', name: 'Mekanik — Kinetik', q: '7 soru', info: `Doğrusal ve dairesel hareket, hız, ivme, periyodik hareket ve titreşim.` },
+          { code: '2.2.3(a)', name: 'Dinamik — Kütle, güç ve enerji', q: '5 soru', info: `Kütle, kuvvet, atalet, iş, güç ve potansiyel/kinetik enerji dönüşümleri.` },
+          { code: '2.2.3(b)', name: 'Dinamik — Momentum ve devinirlik sakınımı', q: '4 soru', info: `Doğrusal/açısal momentum, çarpışma ve sürtünme esasları.` },
+          { code: '2.2.4(a)', name: 'Akışkanlar Dinamiği — Spesifik kütleçekim ve yoğunluk', q: '2 soru', info: `Özgül ağırlık, yoğunluk ve sıvı/gaz basınç temelleri.` },
+          { code: '2.2.4(b)', name: 'Akışkanlar Dinamiği — Viskozite, sıkıştırılabilirlik, statik/dinamik/toplam basınç', q: '3 soru', info: `Bernoulli prensibi, Venturi etkisi ve viskozite.` },
+          { code: '2.3(a)', name: 'Termodinamik — Sıcaklık', q: '2 soru', info: `Sıcaklık ölçekleri (Santigrat, Fahrenhayt, Kelvin) ve termometreler.` },
+          { code: '2.3(b)', name: 'Termodinamik — Isı kapasitesi ve ısı transferi', q: '8 soru', info: `Özgül ısı, genleşme, iletim/taşınım/ışınım ve gaz kanunları.` },
+          { code: '2.4', name: 'Optik (Işık)', q: 'Ek-2 başlığı', info: `Işığın doğası, yansıma, kırılma ve fiber optik altyapısına temel teşkil eden optik kurallar.` },
+          { code: '2.5', name: 'Dalga Hareketi ve Ses', q: '4 soru', info: `Ses hızı, Mach sayısı, Doppler etkisi ve dalga yayılımı.` }
+        ]
+      },
+      {
+        id: 'M3',
+        branch: 'core',
+        code: 'Modül 3',
+        name: 'Elektriksel Esaslar',
+        summary: `Elektron teorisinden DC devrelere, kapasitans, manyetizma, transformatörler, AC jeneratör ve motor teorisine kadar tüm elektrik mühendisliği temelleri.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M3-1', name: 'Elektriksel Esaslar-1', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4'], q: 21, min: 30, essay: 0 },
+          { id: 'M3-2', name: 'Elektriksel Esaslar-2', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 35, min: 45, essay: 0 }
+        ],
+        sequenceNote: `Üst kategori adayları (B1, B1.E, B2, B2L, B3) Elektriksel Esaslar-1 ve Elektriksel Esaslar-2 sınavlarının ikisini de geçmek zorundadır (Toplam 56 soru / 75 dk).`,
+        diffNote: `Elektrikli itki sistemlerine (B1.E / Modül 18) temel oluşturması bakımından DC/AC motor, jeneratör ve güç devreleri kritik öneme sahiptir.`,
+        submodules: [
+          { code: '3.1', name: 'Elektron Teorisi', q: '2 soru (E-1)', info: `Atom yapısı, iletken, yarı iletken ve yalıtkan kavramları.` },
+          { code: '3.2', name: 'Statik Elektrik ve İletim', q: '3 soru (E-1)', info: `Elektrostatik yük dağılımı, Coulomb yasası ve hava aracında statik boşaltma.` },
+          { code: '3.3', name: 'Elektriksel Terminoloji', q: '3 soru (E-1)', info: `Voltaj, akım, direnç, iletkenlik ve temel birimler.` },
+          { code: '3.4', name: 'Elektrik Üretimi', q: '3 soru (E-1)', info: `Sürtünme, kimyasal, termal, ışık, basınç ve manyetizma ile elektrik üretimi.` },
+          { code: '3.5', name: 'DC Elektrik Kaynakları', q: '3 soru (E-1)', info: `Birincil ve ikincil piller, aküler, seri/paralel bağlantılar ve termokupllar.` },
+          { code: '3.6', name: 'DC Devreler', q: '2 soru (E-1)', info: `Ohm ve Kirchhoff yasaları, seri-paralel devre hesaplamaları.` },
+          { code: '3.7(a/b)', name: 'Direnç / Rezistans ve Dirençler', q: '3+2 soru (E-2)', info: `Özgül direnç, sıcaklık katsayısı, renk kodları, potansiyometre ve Wheatstone köprüsü.` },
+          { code: '3.8', name: 'Güç', q: '3 soru (E-2)', info: `Elektriksel güç (Watt), iş ve enerji kaybı hesaplamaları.` },
+          { code: '3.9', name: 'Kapasitans / Kapasitör', q: '4 soru (E-2)', info: `Kondansatör yapısı, dielektrik sabiti, RC zaman sabiti ve seri/paralel kapasitans.` },
+          { code: '3.10(a/b)', name: 'Manyetizma ve Manyetik İtici Kuvvet', q: '3+1 soru (E-2)', info: `Manyetik alan, elektromıknatıslar, histerezis ve koruma (shielding).` },
+          { code: '3.11', name: 'İndüktans / İndüktör', q: '4 soru (E-2)', info: `Faraday/Lenz yasaları, öz indüktans ve karşılıklı indüktans.` },
+          { code: '3.12', name: 'DC Motor / Jeneratör Teorisi', q: '3 soru (E-2)', info: `Komütatör, endüvi, şönt/seri/kompund sargı tipleri ve DC makine çalışması.` },
+          { code: '3.13', name: 'AC Teorisi', q: '5 soru (E-1)', info: `Sinüzoidal dalga formu, frekans, periyot, RMS/ortalama değer ve faz farkı.` },
+          { code: '3.14', name: 'Rezistif (R), Kapasitif (C) ve Endüktif (L) Devreler', q: '3 soru (E-2)', info: `Empedans, reaktans, rezonans ve güç faktörü.` },
+          { code: '3.15', name: 'Transformatörler', q: '3 soru (E-2)', info: `Dönüştürme oranı, kayıplar, oto-transformatörler ve üç fazlı bağlantılar.` },
+          { code: '3.16', name: 'Filtreler', q: '1 soru (E-2)', info: `Alçak geçiren, yüksek geçiren ve bant geçiren filtre devreleri.` },
+          { code: '3.17', name: 'AC Jeneratörler', q: '3 soru (E-2)', info: `Tek ve üç fazlı alternatörler, yıldız (Y) ve üçgen (Delta) bağlantılar.` },
+          { code: '3.18', name: 'AC Motorlar', q: '2 soru (E-2)', info: `Senkron ve asenkron (indüksiyon) motorların çalışma esasları.` }
+        ]
+      },
+      {
+        id: 'M4',
+        branch: 'core',
+        code: 'Modül 4',
+        name: 'Elektronik Esaslar',
+        summary: `Yarı iletkenler (diyot, transistör, entegre devreler), baskılı devre kartları (PCB) ve servomekanik/senkro sistemleri.`,
+        categories: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'Yok', B1: 'S1', 'B1.E': 'S1', B2: 'S2', B2L: 'S2', B3: 'S1' },
+        subExams: [
+          { id: 'M4-1', name: 'Elektronik Esaslar-1', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B3','B2','B2L'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B3'], q: 21, min: 30, essay: 0 },
+          { id: 'M4-2', name: 'Elektronik Esaslar-2', cats: ['B2','B2L'], directCats: ['B2','B2L'], q: 21, min: 30, essay: 0 }
+        ],
+        sequenceNote: `Kategori A (A1–A4) Modül 4'ten muaf tutulur. B1/B3 adayları Elektronik Esaslar-1'e; B2/B2L adayları ise alt seviye kapsamı ve Elektronik Esaslar-2'ye tabidir.`,
+        diffNote: `Elektronik Esaslar-1 (21 soru) daha çok açıklama ve temel karakteristikleri, Elektronik Esaslar-2 (21 soru) ise çalışma, entegratör/diferansiyel devreler ve senkro bileşenleri ölçer.`,
+        submodules: [
+          { code: '4.1.1(a/b)', name: 'Yarı İletkenler — Diyotlar (PN, Zener, LED, Doğrultucu, Tristör)', q: 'M4-1: 8 | M4-2: 7', info: `Diyot karakteristikleri, doğrultma, regülasyon ve özel amaçlı yarı iletkenler.` },
+          { code: '4.1.2(a/b)', name: 'Yarı İletkenler — Transistörler (BJT, FET, Yükselteçler)', q: 'M4-1: 4 | M4-2: 7', info: `Transistör yapısı, anahtarlama ve yükseltme çalışma bölgeleri.` },
+          { code: '4.1.3(a/b)', name: 'Entegre Devreler (Op-Amp, Mantık & Doğrusal Devreler)', q: 'M4-1: 3 | M4-2: 4', info: `İşlemsel yükselteçler (Op-Amp), entegratör/diferansiyel devreler ve lojik aileler.` },
+          { code: '4.2', name: 'Baskılı Devre Kartları (PCB)', q: '3 soru (M4-1)', info: `Tek/çok katmanlı PCB yapısı, onarım sınırları ve hasar tespiti.` },
+          { code: '4.3(a/b)', name: 'Servomekanikler ve Senkro Sistemler', q: 'M4-1: 3 | M4-2: 3', info: `Açık/kapalı çevrim servo sistemler, resolver, LVDT ve senkro bileşenleri.` }
+        ]
+      },
+      {
+        id: 'M5',
+        branch: 'core',
+        code: 'Modül 5',
+        name: 'Dijital Teknikler / Elektronik Aletli Sistemler',
+        summary: `EFIS, ECAM/EICAS, veri yolları (ARINC 429), sayı sistemleri, mantık kapıları, mikroişlemciler, fiber optik, ESD ve yazılım yönetimi.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S3', B2L: 'S3', B3: 'S1' },
+        subExams: [
+          { id: 'M5-1', name: 'Dijital Teknikler-1', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B3'], q: 33, min: 45, essay: 0 },
+          { id: 'M5-2', name: 'Dijital Teknikler-2', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E'], q: 21, min: 30, essay: 0 },
+          { id: 'M5-3', name: 'Dijital Teknikler-3', cats: ['B2','B2L'], directCats: ['B2','B2L'], q: 23, min: 30, essay: 0 }
+        ],
+        sequenceNote: `Sıra Kuralı: A ve B3 adayları yalnız 5-1'e; B1/B1.E adayları 5-1 + 5-2'ye; B2 ve B2L adayları ise 5-1 + 5-2 + 5-3'ün tamamına girer.`,
+        diffNote: `Güncel SHT-66 Ek-3 ile Modül 5 üç alt sınava bölünmüş olup B2 adayı toplamda 77 soru / 105 dk üzerinden değerlendirilir.`,
+        submodules: [
+          { code: '5.1', name: 'Elektronik Alet Sistemleri (EFIS, EICAS, ECAM)', q: '4 soru (5-1)', info: `Kokpit gösterge mimarisi ve birincil uçuş/motor ekran düzeni.` },
+          { code: '5.2', name: 'Numaralandırma Sistemleri', q: '5 soru (5-2)', info: `İkili (binary), sekizli, onaltılı (hex) ve BCD sayı dönüşümleri.` },
+          { code: '5.3', name: 'Veri Dönüştürme (ADC / DAC)', q: '4 soru (5-2)', info: `Analogdan dijitale ve dijitalden analoğa sinyal dönüşüm esasları.` },
+          { code: '5.4', name: 'Veri Yolları (Data Buses — ARINC 429/629)', q: '5 soru (5-2)', info: `Havacılık veri yolu standartları, seri veri iletimi ve protokoller.` },
+          { code: '5.5(a/b)', name: 'Mantık Devreleri (Semboller ve Diyagram Yorumlama)', q: '5-2: 4 | 5-3: 4', info: `AND, OR, NOT, NAND, NOR, XOR doğruluk tabloları ve devre analizi.` },
+          { code: '5.6(a/b)', name: 'Temel Bilgisayar Yapısı ve Terminoloji', q: '5-1: 6 | 5-3: 6', info: `CPU, bellek türleri (RAM/ROM/EEPROM), giriş-çıkış birimleri.` },
+          { code: '5.7', name: 'Mikro İşlemciler', q: '4 soru (5-3)', info: `Mikroişlemci mimarisi, saat frekansı, adres/veri yolları.` },
+          { code: '5.8', name: 'İleri Bilgisayar Yapısı & Bellek Yönetimi', q: '5 soru (5-3)', info: `Entegre aviyonik bilgisayar mimarileri ve arıza toleransı.` },
+          { code: '5.9', name: 'Çoklayıcı (Multiplexer / Demultiplexer)', q: '4 soru (5-3)', info: `Zaman ve frekans bölmeli çoklama teknikleri.` },
+          { code: '5.10', name: 'Fiber Optik', q: '3 soru (5-2)', info: `Fiber kablolar, konnektörler, zayıflama ve bakım güvenlik kuralları.` },
+          { code: '5.11', name: 'Elektronik Ekranlar (LCD, LED, CRT)', q: '4 soru (5-1)', info: `Modern kokpit ekran teknolojileri ve kullanım ilkeleri.` },
+          { code: '5.12', name: 'Elektrostatik Hassas Cihazlar (ESD)', q: '6 soru (5-1)', info: `ESD bileklikleri, koruyucu ambalajlar ve atölye önlemleri.` },
+          { code: '5.13', name: 'Yazılım Yönetim Kontrolü', q: '3 soru (5-1)', info: `Uçak yazılım yükleme (LSAP), doğrulama ve konfigürasyon kontrolü.` },
+          { code: '5.14', name: 'Elektromanyetik Çevre (EMI / EMC / HIRF)', q: '4 soru (5-1)', info: `Elektromanyetik girişim, ekranlama ve yüksek yoğunluklu radyo frekansı koruması.` },
+          { code: '5.15', name: 'Tipik Elektronik / Dijital Hava Aracı Sistemleri', q: '6 soru (5-1)', info: `ACARS, FMS, EGPWS, TCAS, BITE ve DFDR genel sistem yapıları.` }
+        ]
+      },
+      {
+        id: 'M6',
+        branch: 'core',
+        code: 'Modül 6',
+        name: 'Malzeme ve Donanım',
+        summary: `Demir/demir dışı metaller, kompozitler, ahşap/kumaş yapılar, korozyon, bağlantı elemanları, borular, rulmanlar ve elektrik kabloları.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M6-1', name: 'Malzeme ve Donanım-1', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4'], q: 69, min: 90, essay: 0 },
+          { id: 'M6-2', name: 'Malzeme ve Donanım-2', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 16, min: 20, essay: 0 }
+        ],
+        sequenceNote: `Üst kategoriler (B1, B1.E, B2, B2L, B3) Malzeme ve Donanım-1 (69 soru) ve Malzeme ve Donanım-2 (16 soru) sınavlarının ikisine de girer (Toplam 85 soru / 110 dk).`,
+        diffNote: `Malzeme-1 temel tanımlama ve donanım bilgisini ölçerken; Malzeme-2 ısıl işlem, tamir ve kontrol prosedürlerini kapsar.`,
+        submodules: [
+          { code: '6.1', name: 'Hava Aracı Materyalleri — Ferro (Demir ve Alaşımlı Çelikler)', q: 'M6-1: 3 | M6-2: 4', info: `Çelik alaşımları, ısıl işlem, sertlik testleri ve tamir/kontrol prosedürleri.` },
+          { code: '6.2', name: 'Hava Aracı Materyalleri — Nonferro (Alüminyum, Titanyum, Magnezyum)', q: 'M6-1: 4 | M6-2: 5', info: `Demir dışı metaller, alüminyum alaşımları ve ısıl/mekanik muayeneleri.` },
+          { code: '6.3.1', name: 'Kompozit ve Metalik Olmayanlar (Karbon, Cam Elyaf, Aramid)', q: 'M6-1: 8 | M6-2: 2', info: `Sandviç yapılar, delaminasyon/kusur tespiti ve tamir prosedürleri.` },
+          { code: '6.3.2', name: 'Ahşap Yapılar', q: '4 soru (M6-1)', info: `Hava aracı ahşap türleri, yapıştırma ve çürüme/kusur kontrolü.` },
+          { code: '6.3.3', name: 'Kumaş Kaplama', q: '4 soru (M6-2)', info: `Kumaş kaplı gövdelerde gerginlik, dikiş ve bozulma muayenesi.` },
+          { code: '6.4', name: 'Korozyon (Kimyasal esaslar ve türler)', q: '8 soru (M6-1: 3+5)', info: `Galvanik, taneler arası, gerilim, eksfoliasyon korozyonu ve önleme yöntemleri.` },
+          { code: '6.5.1', name: 'Bağlama Elemanları — Vida Dişleri', q: '4 soru (M6-1)', info: `UNC, UNF, metrik diş standartları ve tolerans sınıfları.` },
+          { code: '6.5.2', name: 'Cıvatalar, Saplamalar ve Vidalar', q: '6 soru (M6-1)', info: `AN/MS/NAS cıvata tanımları, baş işaretlemeleri ve somun türleri.` },
+          { code: '6.5.3', name: 'Kilitleme Cihazları', q: '2 soru (M6-1)', info: `Emniyet teli, kopilya, fiberli/metal kilitli somunlar ve rondelalar.` },
+          { code: '6.5.4', name: 'Hava Aracı Perçinleri', q: '3 soru (M6-1)', info: `Dolu (solid) ve kör (blind/Hi-Lok) perçin malzemeleri ve kodları.` },
+          { code: '6.6', name: 'Borular ve Bağlantıları', q: '3 soru (M6-1: 1+2)', info: `Hidrolik, yakıt, yağ ve pnömatik rijit/esnek borular ve rekorlar.` },
+          { code: '6.7', name: 'Yaylar', q: '1 soru (M6-2)', info: `Yay çeşitleri, malzemeleri ve test edilmesi.` },
+          { code: '6.8', name: 'Yataklar (Rulmanlar)', q: '4 soru (M6-1)', info: `Bilyalı, makaralı, iğneli yataklar, yük tipleri ve yağlama.` },
+          { code: '6.9', name: 'Transmisyonlar', q: '4 soru (M6-1)', info: `Dişliler, kayışlar, zincirler ve hareket aktarım elemanları.` },
+          { code: '6.10', name: 'Kumanda Kabloları', q: '5 soru (M6-1)', info: `Uçuş kumanda çelik halatları, gerdirmeler (turnbuckle) ve makaralar.` },
+          { code: '6.11', name: 'Elektrik Kabloları ve Konnektörler', q: '11 soru (M6-1)', info: `Kablo ölçüleri (AWG), yalıtkanlar, koaksiyel kablolar ve konnektör pinleri.` }
+        ]
+      },
+      {
+        id: 'M7',
+        branch: 'core',
+        code: 'Modül 7',
+        name: 'Bakım Uygulamaları',
+        summary: `Atölye güvenliği, aletler, EWIS, eklemeli üretim, ağırlık-denge, NDT, olağan dışı olaylar ve SHT-66 sistemindeki TEK yazılı (essay) sınav modülü.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S2', B1: 'S3', 'B1.E': 'S3', B2: 'S3', B2L: 'S3', B3: 'S3' },
+        subExams: [
+          { id: 'M7-1', name: 'Bakım Uygulamaları-1', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B2','B2L'], q: 64, min: 80, essay: 0 },
+          { id: 'M7-2', name: 'Bakım Uygulamaları-2', cats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B3'], directCats: ['B1.1','B1.2','B1.3','B1.4','B1.E','B3'], q: 29, min: 40, essay: 0 },
+          { id: 'M7-W', name: 'Bakım Uygulamaları (Yazılı)', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 2, min: 40, essay: 2 }
+        ],
+        sequenceNote: `B1/B1.E/B3 adayları Bakım Uygulamaları-1 + 2 + Yazılı (toplam 93 çoktan seçmeli + 2 yazılı); A/B2/B2L adayları Bakım Uygulamaları-1 + Yazılı girer. Yalnızca başarısız olunan bölüm (test veya yazılı) tekrarlanır!`,
+        diffNote: `Kritik Kural: Yazılı (essay) sorular YALNIZCA Modül 7'den sorulur (her soru 20 dk; kilit noktaların %75'i zorunlu). EASA (EU) 2025/111 ayrıca Modül 7.4 (Genel Test Ekipmanları) güncellemesi getirmiştir; (EU) 2023/989 ise Eklemeli Üretim (7.14.3) ve EWIS vurgusunu artırmıştır.`,
+        submodules: [
+          { code: '7.1', name: 'Emniyet Önlemleri — Hava Aracı ve Atölye', q: '4 soru (7-1)', info: `Yüksek voltaj, oksijen, yakıt, basınçlı gazlar ve yangın önlemleri.` },
+          { code: '7.2', name: 'Atölye Uygulamaları', q: '4 soru (7-1)', info: `Takım kontrolü (FOD), temizlik ve atölye düzeni.` },
+          { code: '7.3', name: 'Aletler / Takımlar', q: '6 soru (7-1)', info: `El aletleri, tork anahtarları, kumpas/mikrometre ve kalibrasyon.` },
+          { code: '7.4', name: 'Aviyonik Genel Test Ekipmanları', q: 'EASA 2025/111', info: `Multimetre, osiloskop, izolasyon test cihazı (yüksek gerilim/elektrikli uçak güncellemesi).` },
+          { code: '7.5', name: 'Mühendislik Çizimleri, Diyagramlar ve Standartlar', q: '6 soru (7-1)', info: `ATA 100 / iSpec 2200, elektrik şemaları ve teknik resim okuma.` },
+          { code: '7.6', name: 'Uyumlar ve Açıklıklar (Fits and Clearances)', q: '5 soru (7-1)', info: `Geçme toleransları, boşluk ölçümleri ve aşınma limitleri.` },
+          { code: '7.7', name: 'Elektrik Kablolama Bağlantı Sistemi (EWIS)', q: '8 soru (7-1)', info: `Kablo demetleme, ayırma, kıvırma (crimping), EWIS denetimleri.` },
+          { code: '7.8', name: 'Perçinleme', q: '4 soru (7-2)', info: `Perçin delme, havşa açma, çakma ve kalite muayenesi.` },
+          { code: '7.9', name: 'Borular ve Hortumlar', q: '4 soru (7-2)', info: `Boru bükme, havşa açma (flaring), basınç testi ve hortum montajı.` },
+          { code: '7.10', name: 'Yaylar', q: '1 soru (7-2)', info: `Yay muayenesi ve gerilim/yük kontrolleri.` },
+          { code: '7.11', name: 'Yataklar (Rulman Bakımı)', q: '4 soru (7-2)', info: `Yatak temizliği, yağlama, boşluk ve hasar tespiti.` },
+          { code: '7.12', name: 'Transmisyonlar / Aktarımlar', q: '3 soru (7-2)', info: `Dişli temas (backlash) kontrolü ve kasnak/zincir ayarları.` },
+          { code: '7.13', name: 'Kontrol Kabloları', q: '4 soru (7-2)', info: `Kablo gerginlik ölçümü (tansiyometre) ve rigging.` },
+          { code: '7.14.1', name: 'Malzemenin İşlenmesi — Sac / Metal Levha', q: '2 soru (7-2)', info: `Sac bükme payları, kesme ve şekillendirme.` },
+          { code: '7.14.2', name: 'Malzemenin İşlenmesi — Kompozit ve Metal Olmayan', q: '2 soru (7-2)', info: `Kompozit onarım yöntemleri ve vakum torbalama.` },
+          { code: '7.14.3', name: 'Eklemeli Üretim (3D Baskı / Additive Manufacturing)', q: '4 soru (7-1)', info: `(EU) 2023/989 & SHT-66 güncel başlığı: Havacılıkta eklemeli üretim esasları ve sınırlamaları.` },
+          { code: '7.15', name: 'Kaynak, Lehimleme ve Yapıştırma', q: 'Ek-2 başlığı', info: `Lehimleme standartları, gaz/TIG kaynağı ve yapısal yapıştırma.` },
+          { code: '7.16', name: 'Hava Aracı Ağırlık ve Denge (CG)', q: '2+ soru (7-1/7-2)', info: `Ağırlık merkezi hesaplama ve tartım hazırlığı.` },
+          { code: '7.17', name: 'Hava Aracının Elleçlenmesi (Handling) ve Depolanması', q: '7 soru (7-1)', info: `Towing, jacking, yakıt ikmali, buz çözme ve hangarlama.` },
+          { code: '7.18', name: 'Sökme, Muayene, Onarım ve Montaj (NDT dahil)', q: '6 soru (7-1)', info: `Görsel muayene, tahribatsız muayene (NDT: Penetrant, Manyetik, Eddy, Ultrasonik, Radyografi) ve arıza giderme.` },
+          { code: '7.19', name: 'Olağan Dışı Olaylar (Yıldırım Çarpması ve HIRF)', q: '2 soru (7-1)', info: `Yıldırım çarpması, sert iniş ve yüksek türbülans sonrası kontroller.` },
+          { code: '7.20', name: 'Bakım Prosedürleri', q: '6 soru (7-1)', info: `Bakım planlama, kritik görevler (CDCCL/Eİİ), modifikasyonlar ve yaşam ömürlü parçalar.` },
+          { code: '7.21', name: 'Dokümantasyon ve İletişim', q: '4 soru (7-1)', info: `Bakım kayıtları, CRS düzenleme ve vardiya devir iletişimi.` },
+          { code: '7.W', name: 'Modül 7 Yazılı Sınav (Essay)', q: '2 yazılı soru • 40 dk', info: `Soru başına 20 dakika; geçmek için cevap anahtarındaki kilit noktaların en az %75'i ve sıfır kritik hata şartı.` }
+        ]
+      },
+      {
+        id: 'M8',
+        branch: 'core',
+        code: 'Modül 8',
+        name: 'Temel Aerodinamik',
+        summary: `Atmosfer fiziği, kanat profili aerodinamiği, taşıma-sürükleme, uçuş teorisi ve uçuş stabilitesi/dinamiği.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M8-1', name: 'Temel Aerodinamik', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 24, min: 30, essay: 0 }
+        ],
+        sequenceNote: `Tüm A, B1, B1.E, B2, B2L ve B3 kategorileri için tek sınavdır (24 soru / 30 dk).`,
+        diffNote: `EASA ve SHT-66 arasında tam uyumludur; sabit ve döner kanatlı ileri aerodinamik konularına (Modül 11, 12, 13) temel oluşturur.`,
+        submodules: [
+          { code: '8.1', name: 'Atmosfer Fiziği (ISA)', q: 'Ortak', info: `Uluslararası Standart Atmosfer, basınç, sıcaklık ve yoğunluk değişimleri.` },
+          { code: '8.2', name: 'Aerodinamik (Taşıma, Sürükleme, Hücum Açısı, Stall)', q: 'Ortak', info: `Hava akışı, sınır tabaka, aerodinamik kuvvetler ve perdövites.` },
+          { code: '8.3', name: 'Uçuş Teorisi (Düz uçuş, tırmanış, alçalma, dönüş)', q: 'Ortak', info: `Yük faktörü, süzülme ve temel uçuş manevra dengeleri.` },
+          { code: '8.4', name: 'Uçuş Stabilitesi ve Dinamiği', q: 'Ortak', info: `Boylamsal, yanal ve yönsel statik/dinamik kararlılık.` }
+        ]
+      },
+      {
+        id: 'M9',
+        branch: 'core',
+        code: 'Modül 9',
+        name: 'Havacılıkta İnsan Faktörleri',
+        summary: `İnsan performansı, Dirty Dozen (Kirli Düzine), iletişim, yorgunluk, işyeri tehlikeleri ve Emniyet Yönetim Sistemi (SMS).`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M9-1', name: 'Havacılıkta İnsan Faktörleri', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 28, min: 35, essay: 0 }
+        ],
+        sequenceNote: `Tüm kategoriler için 28 çoktan seçmeli soru / 35 dakika (0 yazılı).`,
+        diffNote: `(EU) 2023/989 Değişikliği (Geçiş Sonu: 12.06.2026): EASA'da Modül 9'daki klasik yazılı (essay) sorular kaldırılmış ve SMS (Emniyet Yönetim Sistemi) müfredata eklenmiştir. SHT-66 Rev.01'de de Modül 9 (9A) 28 çoktan seçmeli / 0 yazılı olarak uygulanmaktadır.`,
+        submodules: [
+          { code: '9.1', name: 'Genel (İnsan Faktörleri İhtiyacı ve Murphy Kanunu)', q: 'Ortak', info: `Havacılık kazalarında insan hatası istatistikleri ve temel modeller.` },
+          { code: '9.2', name: 'İnsan Performansı ve Sınırlamaları', q: 'Ortak', info: `Görme, işitme, bilgi işleme, dikkat, algı, hafıza ve klostrofobi.` },
+          { code: '9.3', name: 'Sosyal Psikoloji', q: 'Ortak', info: `Sorumluluk, motivasyon, akran baskısı, liderlik ve ekip çalışması.` },
+          { code: '9.4', name: 'Performansı Etkileyen Faktörler', q: 'Ortak', info: `Zindelik, stres, uyku, yorgunluk, sirkadiyen ritim, alkol/ilaç.` },
+          { code: '9.5', name: 'Fiziksel Çevre', q: 'Ortak', info: `Gürültü, duman, aydınlatma, iklim ve hareket/titreşim etkileri.` },
+          { code: '9.6', name: 'Görevler (Fiziksel iş, tekrarlı görevler, görsel muayene)', q: 'Ortak', info: `Karmaşık sistemlerde iş yükü ve görev planlama.` },
+          { code: '9.7', name: 'İletişim (Vardiya devri, kayıt tutma)', q: 'Ortak', info: `Takım içi/dışı yazılı ve sözlü iletişim standartları.` },
+          { code: '9.8', name: 'İnsan Hatası ve Dirty Dozen', q: 'Ortak', info: `12 temel hata etkeni (iletişim eksikliği, rehavet, dikkat dağınıklığı vb.) ve Reason (İsviçre Peyniri) modeli.` },
+          { code: '9.9', name: 'İşyeri Tehlikeleri', q: 'Ortak', info: `Tehlikelerin tanımlanması ve acil durum müdahale farkındalığı.` },
+          { code: '9.10', name: 'SMS — Emniyet Yönetim Sistemi', q: 'Güncel (2023/989)', info: `Adil kültür (Just Culture), tehlike bildirimi ve risk yönetimi esasları.` }
+        ]
+      },
+      {
+        id: 'M10',
+        branch: 'core',
+        code: 'Modül 10',
+        name: 'Havacılık Mevzuatı',
+        summary: `SHY-CA, SHT-66, SHT-145, SHT-CAM, SHT-21 ile EASA Part-66/145/CAMO/ML/21 kuralları, CDCCL, EWIS ve sertifikasyon sorumlulukları.`,
+        categories: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3','C'],
+        levels: { A: 'S1', B1: 'S2', 'B1.E': 'S2', B2: 'S2', B2L: 'S2', B3: 'S2' },
+        subExams: [
+          { id: 'M10-1', name: 'Havacılık Mevzuatı', cats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], directCats: ['A1','A2','A3','A4','B1.1','B1.2','B1.3','B1.4','B1.E','B2','B2L','B3'], q: 44, min: 55, essay: 0 }
+        ],
+        sequenceNote: `Tüm kategoriler için 44 çoktan seçmeli soru / 55 dakika (0 yazılı).`,
+        diffNote: `(EU) 2023/989 ile Modül 10'daki klasik yazılı soru kaldırılmış; EWIS, CDCCL (Kritik Tasarım Konfigürasyon Kontrol Sınırlamaları) ve SMS kapsamı güçlendirilmiştir. Türkiye'de eski SHY-66/M/145/147 kaldırılarak SHY-CA ve SHT-66/145/CAM yapısına geçilmiştir.`,
+        submodules: [
+          { code: '10.1', name: 'Düzenleyici Çerçeve (ICAO, EASA, SHGM, SHY-CA)', q: 'Ortak', info: `Uluslararası konvansiyonlar, Avrupa Komisyonu ve SHGM yetki yapısı.` },
+          { code: '10.2', name: 'Onaylayıcı Personel — Bakım (SHT-66 / Part-66)', q: 'Ortak', info: `HBL-66 lisans kategorileri, imtiyazlar, geçerlilik ve dönüşüm kuralları.` },
+          { code: '10.3', name: 'Onaylı Bakım Kuruluşları (SHT-145 / Part-145 / Part-CAO)', q: 'Ortak', info: `Bakım kuruluşu onay şartları, MOE, CRS ve kalite/uyumluluk izleme.` },
+          { code: '10.4', name: 'Hava Operasyonları (SHY-6A / Part-OPS)', q: 'Ortak', info: `AOC, MEL/CDL, teknik kayıt defteri ve uçuş operasyon gereksinimleri.` },
+          { code: '10.5', name: 'Hava Araçları ve Parça Sertifikasyonu (SHT-21 / Part-21)', q: 'Ortak', info: `Tip sertifikası, ETSO, DOA/POA, Form 1, modifikasyon ve tamir onayları.` },
+          { code: '10.6', name: 'Sürekli Uçuşa Elverişlilik (SHT-CAM / Part-CAMO / Part-ML)', q: 'Ortak', info: `AMP, ARC (Uçuşa Elverişlilik Gözden Geçirme), AD/SB takibi ve grup esasları.` },
+          { code: '10.7', name: 'Uygulanabilir Ulusal ve Uluslararası Gereklilikler', q: 'Ortak', info: `EWIS, CDCCL (yakıt tankı güvenliği), ETOPS, RVSM, CAT II/III ve SMS kuralları.` }
+        ]
+      },
+      {
+        id: 'M11',
+        branch: 'airframe',
+        code: 'Modül 11',
+        name: 'Uçak Aerodinamiği, Yapı ve Sistemleri (Güncel Tek Modül)',
+        summary: `Eski 11A/11B ayrımı kaldırılarak tek çatı altında toplanan uçak gövde, aerodinamik ve ATA 21–46 sistemleri (3 alt sınava bölünmüştür).`,
+        categories: ['A1','A2','B1.1','B1.2','B1.E','B3','C'],
+        levels: { A1: 'S1–S2', A2: 'S1–S2', 'B1.1': 'S3', 'B1.2': 'S3', 'B1.E': 'S3', B3: 'S2–S3' },
+        subExams: [
+          { id: 'M11-1', name: 'Modül 11-1 (Temel/B3)', cats: ['A1','A2','B1.1','B1.2','B1.E','B3'], directCats: ['B3'], q: 98, min: 125, essay: 0 },
+          { id: 'M11-2', name: 'Modül 11-2 (Piston/Elektrikli)', cats: ['A1','A2','B1.1','B1.2','B1.E'], directCats: ['A2','B1.2','B1.E'], q: 13, min: 20, essay: 0 },
+          { id: 'M11-3', name: 'Modül 11-3 (Türbinli Uçak)', cats: ['A1','B1.1'], directCats: ['A1','B1.1'], q: 31, min: 40, essay: 0 }
+        ],
+        sequenceNote: `Güncel Sıra Kuralı: Eski "11A / 11B" yerine tek Modül 11 vardır. B1.1 ve A1 adayı 11-1 + 11-2 + 11-3'e (142 soru); B1.2, B1.E ve A2 adayı 11-1 + 11-2'ye (111 soru); B3 adayı yalnız 11-1'e (98 soru) girer.`,
+        diffNote: `İnternetteki eski 11A/11B tabloları artık geçersizdir. SHT-66 Rev.01 Ek-3'te Modül 11 üç ardışık alt sınava ayrılmıştır ve B1.E kategorisi 11-2 kapsamına dahil edilmiştir.`,
+        submodules: [
+          { code: '11.1', name: 'Uçuş Teorisi & Yüksek Hız Aerodinamiği', q: 'Ortak', info: `Ses altı ve ses üstü uçuş, şok dalgaları ve yüksek kaldırma tertibatları.` },
+          { code: '11.2', name: 'Gövde Yapıları — Genel Kavramlar', q: 'Ortak', info: `Fail-safe, safe-life, damage tolerance, korozyon ve yapısal sınıflandırma.` },
+          { code: '11.3', name: 'Gövde Yapıları — Uçak (Gövde, Kanat, Kuyruk, Pencereler)', q: 'Ortak', info: `Monokok/yarı monokok gövde, kabin basınç duvarları ve motor mount.` },
+          { code: '11.4', name: 'İklimlendirme ve Kabin Basınçlandırma (ATA 21)', q: 'Ortak', info: `ACM, hava döngülü soğutma, basınç kontrol valfleri ve nem gidericiler.` },
+          { code: '11.5', name: 'Aletler / Aviyonik Sistemler (ATA 31)', q: 'Ortak', info: `Pitot-statik, jiroskopik aletler, pusula, EFIS/ECAM ve kayıt sistemleri.` },
+          { code: '11.6', name: 'Elektrik Gücü (ATA 24)', q: 'Ortak', info: `Batarya, DC/AC üretim, CSD/IDG, bara dağıtımı ve harici güç.` },
+          { code: '11.7', name: 'Donanım ve Mefruşat (ATA 25)', q: 'Ortak', info: `Koltuklar, acil durum ekipmanları, slaytlar ve kargo yükleme sistemleri.` },
+          { code: '11.8', name: 'Yangın Koruma (ATA 26)', q: 'Ortak', info: `Motor, APU ve kargo yangın/duman algılama ve söndürme sistemleri.` },
+          { code: '11.9', name: 'Uçuş Kumandaları (ATA 27)', q: 'Ortak', info: `Birincil/ikincil kumandalar, hidrolik aktüatörler ve fly-by-wire temelleri.` },
+          { code: '11.10', name: 'Yakıt Sistemleri (ATA 28)', q: 'Ortak', info: `Yakıt depoları, besleme, çapraz besleme, inerting ve CDCCL güvenliği.` },
+          { code: '11.11', name: 'Hidrolik Güç (ATA 29)', q: 'Ortak', info: `Hidrolik sıvılar, rezervuarlar, akümülatörler, pompalar ve filtreler.` },
+          { code: '11.12', name: 'Buz ve Yağmur Koruması (ATA 30)', q: 'Ortak', info: `Pnömatik botlar, termal sıcak hava, elektrikli ısıtıcılar ve silecekler.` },
+          { code: '11.13', name: 'İniş Takımları (ATA 32)', q: 'Ortak', info: `Dikmeler, geri çekme mekanizmaları, tekerlek/frenler, anti-skid ve burun yönlendirme.` },
+          { code: '11.14', name: 'Işıklar (ATA 33)', q: 'Ortak', info: `Harici seyrüsefer/iniş/çarpışma önleyici ve dahili/acil durum aydınlatma.` },
+          { code: '11.15', name: 'Oksijen (ATA 35)', q: 'Ortak', info: `Kokpit ekip oksijeni, yolcu kimyasal/gaz oksijen sistemleri ve emniyet.` },
+          { code: '11.16', name: 'Pnömatik / Vakum (ATA 36)', q: 'Ortak', info: `Motor bleed air, APU pnömatik besleme ve vakum sistemleri.` },
+          { code: '11.17', name: 'Su / Atık (ATA 38)', q: 'Ortak', info: `İçme suyu dağıtımı, vakum tuvalet ve drenaj sistemleri.` },
+          { code: '11.18', name: 'Bakım Üstü Sistemler (ATA 45)', q: 'Ortak', info: `Merkezi bakım bilgisayarı (CMC), arıza raporlama ve veri yükleme.` },
+          { code: '11.19', name: 'Entegre Modüler Aviyonik (ATA 42)', q: 'Ortak', info: `IMA kabinleri, paylaşımlı işlemci modülleri ve ağ omurgası.` },
+          { code: '11.20', name: 'Kabin Sistemleri (ATA 44)', q: 'Ortak', info: `Kabin içi eğlence (IFE), interkom ve kabin yönetim sistemleri.` },
+          { code: '11.21', name: 'Bilgi Sistemleri (ATA 46)', q: 'Ortak', info: `EFB, elektronik kayıt defterleri ve hava-yer bilgi ağları.` }
+        ]
+      },
+      {
+        id: 'M12',
+        branch: 'airframe',
+        code: 'Modül 12',
+        name: 'Helikopter Aerodinamiği, Yapı ve Sistemleri',
+        summary: `Döner kanat aerodinamiği, rotor başları, swashplate, bıçak izleme/titreşim, transmisyonlar ve helikopter ATA sistemleri.`,
+        categories: ['A3','A4','B1.3','B1.4','C'],
+        levels: { A3: 'S1–S2', A4: 'S1–S2', 'B1.3': 'S3', 'B1.4': 'S3' },
+        subExams: [
+          { id: 'M12-1', name: 'Helikopter Aerodinamiği, Yapı ve Sistemleri', cats: ['A3','A4','B1.3','B1.4'], directCats: ['A3','A4','B1.3','B1.4'], q: 128, min: 160, essay: 0 }
+        ],
+        sequenceNote: `A3, A4, B1.3 ve B1.4 adayları için tek sınav: 128 soru / 160 dakika. B1.E elektrikli helikopterleri kapsamadığından Modül 12'ye girmez.`,
+        diffNote: `SHT-66'da B1.E yalnızca sabit kanatlı uçaklar (<5.700 kg) içindir; helikopter mekaniği A3/A4 ve B1.3/B1.4 kapsamındadır.`,
+        submodules: [
+          { code: '12.1', name: 'Uçuş Teorisi — Döner Kanat Aerodinamiği', q: 'Ortak', info: `Hover, ileri uçuş, otorotasyon, translasyonel kaldırma ve zemin etkisi.` },
+          { code: '12.2', name: 'Uçuş Kumanda Sistemleri (Collective, Cyclic, Anti-Torque)', q: 'Ortak', info: `Swashplate, karıştırıcı üniteler, servo aktüatörler ve kuyruk rotoru.` },
+          { code: '12.3', name: 'Bıçak İzleme ve Titreşim Analizi', q: 'Ortak', info: `Track & balance, spektrum analizi ve düşük/yüksek frekans titreşimleri.` },
+          { code: '12.4', name: 'Transmisyonlar (Ana, Ara, Kuyruk Dişli Kutuları)', q: 'Ortak', info: `Serbest tekerlek kavraması (freewheel), şaftlar ve yağ soğutma.` },
+          { code: '12.5', name: 'Gövde Yapıları (Pilon, Kuyruk Bomu, İniş Kızakları)', q: 'Ortak', info: `Helikopter yapısal yük yolları, kompozit paneller ve acil durum şamandıraları.` },
+          { code: '12.6', name: 'İklimlendirme (ATA 21)', q: 'Ortak', info: `Helikopter kabin ısıtma, havalandırma ve buğu çözme.` },
+          { code: '12.7', name: 'Aletler / Aviyonik Sistemler (ATA 31)', q: 'Ortak', info: `Motor tork/Nr göstergeleri, EFIS ve otomatik uçuş göstergeleri.` },
+          { code: '12.8', name: 'Elektrik Gücü (ATA 24)', q: 'Ortak', info: `Starter-jeneratörler, AC/DC baralar ve acil durum güç kaynakları.` },
+          { code: '12.9', name: 'Donanım ve Mefruşat (ATA 25)', q: 'Ortak', info: `Vinç (hoist), harici yük kancası ve kabin ekipmanları.` },
+          { code: '12.10', name: 'Yangın Koruma (ATA 26)', q: 'Ortak', info: `Motor ve APU kompartıman yangın algılama ve söndürme.` },
+          { code: '12.11', name: 'Yakıt Sistemleri (ATA 28)', q: 'Ortak', info: `Çarpışmaya dayanıklı (crashworthy) yakıt hücreleri ve transfer.` },
+          { code: '12.12', name: 'Hidrolik Güç (ATA 29)', q: 'Ortak', info: `Çift/üçlü yedekli uçuş kontrol hidrolik sistemleri.` },
+          { code: '12.13', name: 'Buz ve Yağmur Koruması (ATA 30)', q: 'Ortak', info: `Rotor bıçağı buz çözme ve ön cam silecekleri.` },
+          { code: '12.14', name: 'İniş Takımları (ATA 32)', q: 'Ortak', info: `Kızaklar (skid), tekerlekli geri çekilebilir takımlar ve frenler.` },
+          { code: '12.15', name: 'Işıklar (ATA 33)', q: 'Ortak', info: `Arama/iniş projektörleri, gece görüş (NVG) uyumlu aydınlatma.` },
+          { code: '12.16', name: 'Pnömatik / Vakum (ATA 36)', q: 'Ortak', info: `Sızdırmazlık ve yardımcı pnömatik hatlar.` },
+          { code: '12.17', name: 'Entegre Modüler Aviyonik (ATA 42)', q: 'Ortak', info: `Modüler aviyonik üniteler ve veri ağları.` },
+          { code: '12.18', name: 'Kabin Sistemleri (ATA 44)', q: 'Ortak', info: `Görev ekipmanı ve kabin haberleşme sistemleri.` },
+          { code: '12.19', name: 'Bilgi Sistemleri (ATA 46)', q: 'Ortak', info: `HUMS (Sağlık ve Kullanım İzleme) ve görev veri sistemleri.` }
+        ]
+      },
+      {
+        id: 'M13',
+        branch: 'airframe',
+        code: 'Modül 13',
+        name: 'Hava Aracı Aerodinamiği, Yapı ve Sistemleri (Aviyonik)',
+        summary: `B2 ve B2L aviyonik adayları için otomatik uçuş (ATA 22), haberleşme/seyrüsefer (ATA 23/34), gözetim, elektrik ve gövde sistemleri entegrasyonu.`,
+        categories: ['B2','B2L','C'],
+        levels: { B2: 'S2–S3', B2L: 'S2–S3' },
+        subExams: [
+          { id: 'M13-1', name: 'Modül 13-1 (B2L / Temel Aviyonik)', cats: ['B2','B2L'], directCats: ['B2L'], q: 84, min: 105, essay: 0 },
+          { id: 'M13-2', name: 'Modül 13-2 (B2L / İleri Sistemler)', cats: ['B2','B2L'], directCats: ['B2L'], q: 102, min: 130, essay: 0 },
+          { id: 'M13-3', name: 'Modül 13-3 (B2 Tam Kapsam)', cats: ['B2'], directCats: ['B2'], q: 21, min: 30, essay: 0 }
+        ],
+        sequenceNote: `Sıra Kuralı: B2 adayı 13-1 + 13-2 + 13-3 alt sınavlarının tamamını (toplam 207 soru / 265 dk) geçmek zorundadır. B2L adayı ise seçtiği sistem konularına (Com/Nav, Instruments, Autopilot, Surveillance, Airframe Systems) karşılık gelen 13-1/13-2 alt setlerinden sorumludur.`,
+        diffNote: `EASA (EU) 2023/989 ile yerleşen B2L yapısı, SHT-66 Rev.01 Ek-3'te 13-1, 13-2 ve 13-3 alt sınavlarına bölünerek uygulanmaktadır.`,
+        submodules: [
+          { code: '13.1', name: 'Uçuş Teorisi (Sabit/Döner Kanat ve Yüksek Hız)', q: 'Ortak', info: `Aviyonik sensörlerin referans aldığı temel aerodinamik ve uçuş dinamiği.` },
+          { code: '13.2', name: 'Yapılar — Genel Kavramlar', q: 'Ortak', info: `Anten yerleşimleri, yıldırım/HIRF koruması ve yapısal bağlama (bonding).` },
+          { code: '13.3', name: 'Otomatik Uçuş — Otopilot (ATA 22)', q: 'B2L Konusu', info: `Otopilot, Flight Director, Autothrottle, Yaw Damper ve CAT III otomatik iniş.` },
+          { code: '13.4', name: 'Haberleşme / Seyrüsefer ve Gözetim (ATA 23/34)', q: 'B2L Konusu', info: `VHF/HF, SATCOM, VOR/ILS/DME, GPS/GNSS, IRS, Radar, TCAS, Transponder, ADS-B.` },
+          { code: '13.5', name: 'Elektrik Gücü (ATA 24)', q: 'Ortak', info: `Aviyonik için kritik AC/DC bara yönetimi, invertörler ve acil durum güç.` },
+          { code: '13.6', name: 'Donanım ve Mefruşat (ATA 25)', q: 'B2L Gövde', info: `Elektrikli koltuklar, mutfak/galley ve acil durum konum vericisi (ELT).` },
+          { code: '13.7', name: 'Uçuş Kumandaları (ATA 27 — Fly-by-Wire dahil)', q: 'Ortak', info: `Elektronik uçuş kontrol bilgisayarları (ELAC/SEC), sensörler ve trim.` },
+          { code: '13.8', name: 'Gösterge Sistemleri (ATA 31)', q: 'B2L Konusu', info: `EIS, FWC, SDAC, CVR/FDR, saat ve merkezi uyarı sistemleri.` },
+          { code: '13.9', name: 'Işıklar (ATA 33)', q: 'B2L Gövde', info: `Kokpit dimmer kontrolleri, harici strobe/LED ve acil kaçış ışıkları.` },
+          { code: '13.10', name: 'Bakım Üstü Sistemler (ATA 45)', q: 'Ortak', info: `CMS/OMS arıza konsolları ve veri yükleme arayüzleri.` },
+          { code: '13.11–13.19', name: 'Gövde Sistemleri (ATA 21, 26, 28, 29, 30, 32, 35, 36, 38)', q: 'B2L Gövde', info: `İklimlendirme, yangın, yakıt miktar/FQIS, hidrolik, buz koruma, iniş takımı uyarı, oksijen ve su/atık sistemlerinin elektriksel/aviyonik kontrolü.` },
+          { code: '13.20', name: 'Entegre Modüler Aviyonik (ATA 42)', q: 'Ortak', info: `IMA platformları, AFDX ağları ve bölümlendirilmiş yazılım.` },
+          { code: '13.21', name: 'Kabin Sistemleri (ATA 44)', q: 'Ortak', info: `IFE, kabin içi Wi-Fi, CIDS ve acil durum anons sistemleri.` },
+          { code: '13.22', name: 'Bilgi Sistemleri (ATA 46)', q: 'Ortak', info: `ACARS/ATIMS, EFB ve ağ güvenliği mimarisi.` }
+        ]
+      },
+      {
+        id: 'M14',
+        branch: 'airframe',
+        code: 'Modül 14',
+        name: 'Tahrik (İtme Gücü)',
+        summary: `B2 ve B2L teknisyenleri için türbin, APU, piston ve yeni eklenen elektrikli/hibrit güç üniteleri ile FADEC/motor kontrol ve gösterge sistemleri.`,
+        categories: ['B2','B2L','C'],
+        levels: { B2: 'S1–S2', B2L: 'S1–S2' },
+        subExams: [
+          { id: 'M14-1', name: 'Tahrik (İtme Gücü)', cats: ['B2','B2L'], directCats: ['B2','B2L'], q: 32, min: 40, essay: 0 }
+        ],
+        sequenceNote: `32 soru / 40 dakika. Not: B2L kategorisi için Modül 14 sınavı yalnızca "Göstergeler" ve "Gövde Sistemleri" sistem konularını seçen adaylar için geçerlidir.`,
+        diffNote: `(EU) 2025/111 Güncellemesi (13.02.2026): Modül 14.1 tablosuna 14.1(d) "Elektrikli ve hibrit güç üniteleri ve yardımcı sistemler" (Seviye 2) ile 14.1(e) "Motor kontrolü" (Seviye 2) resmen eklenmiştir.`,
+        submodules: [
+          { code: '14.1(a)', name: 'Türbinli Motorlar (Temel Yerleşim)', q: 'Seviye 1', info: `Turbojet, turbofan ve turboprop temel çalışma ve elektronik arayüzleri.` },
+          { code: '14.1(b)', name: 'Yardımcı Güç Üniteleri (APU)', q: 'Seviye 1', info: `APU elektronik kontrol kutusu (ECB) ve başlatma arayüzleri.` },
+          { code: '14.1(c)', name: 'Pistonlu Motorlar', q: 'Seviye 1', info: `Piston motor ateşleme, yakıt ve elektronik yönetim bağlantıları.` },
+          { code: '14.1(d)', name: 'Elektrikli ve Hibrit Güç Üniteleri ve Yardımcı Sistemler', q: 'Seviye 2 (EU 2025/111)', info: `Elektrik/hibrit tahrik mimarisi, yüksek voltaj enerji depolama ve yardımcı sistemler.` },
+          { code: '14.1(e)', name: 'Motor Kontrolü (FADEC / EEC)', q: 'Seviye 2 (EU 2025/111)', info: `Elektronik yakıt/güç kontrol üniteleri, sensörler ve hız/tork regülasyonu.` },
+          { code: '14.2', name: 'Motor Gösterge Sistemleri', q: 'Seviye 2', info: `EGT/ITT, N1/N2, EPR, yakıt akışı, titreşim ve batarya/inverter göstergeleri.` },
+          { code: '14.3', name: 'Motor Çalıştırma ve Ateşleme Sistemleri', q: 'Seviye 2', info: `Elektrikli/havalı marş ve yüksek enerjili ateşleme devreleri.` }
+        ]
+      },
+      {
+        id: 'M15',
+        branch: 'airframe',
+        code: 'Modül 15',
+        name: 'Gaz Türbinli Motorlar',
+        summary: `Türbinli motor termodinamiği, kompresör, yanma, türbin, egzoz, yakıt/yağlama, FADEC, APU, yangın koruma ve yer operasyonları.`,
+        categories: ['A1','A3','B1.1','B1.3','C'],
+        levels: { A1: 'S1–S2', A3: 'S1–S2', 'B1.1': 'S3', 'B1.3': 'S3' },
+        subExams: [
+          { id: 'M15-1', name: 'Gaz Türbinli Motorlar-1', cats: ['A1','A3','B1.1','B1.3'], directCats: ['A1','A3'], q: 78, min: 100, essay: 0 },
+          { id: 'M15-2', name: 'Gaz Türbinli Motorlar-2', cats: ['B1.1','B1.3'], directCats: ['B1.1','B1.3'], q: 14, min: 20, essay: 0 }
+        ],
+        sequenceNote: `Sıra Kuralı: A1 ve A3 adayları 15-1'e (78 soru / 100 dk); B1.1 ve B1.3 adayları 15-1 + 15-2'ye (toplam 92 soru / 120 dk; Ek-3 metninde B1 toplamı 92 soru / 115 dk olarak özetlenir) girer.`,
+        diffNote: `SHT-66 Ek-3 alt sınav sisteminde Modül 15 iki kademeye bölünmüştür; B1.1 ve B1.3 teknisyenleri A seviye temel soruları da içeren 15-1'i geçmek zorundadır.`,
+        submodules: [
+          { code: '15.1–15.2', name: 'Temeller ve Motor Performansı (Brayton Çevrimi, İtki, SFC)', q: 'Ortak', info: `Gaz türbini termodinamiği, itki formülleri ve performans grafikleri.` },
+          { code: '15.3–15.4', name: 'Hava Girişi ve Kompresörler (Eksenel / Santrifüj, Surge/Stall)', q: 'Ortak', info: `Fan, kompresör kademeleri, VBV/VSV ve kompresör stall önleme.` },
+          { code: '15.5–15.7', name: 'Yanma Bölümü, Türbin Bölümü ve Egzoz (Thrust Reverser)', q: 'Ortak', info: `Yanma odaları, aktif açıklık kontrolü (ACC), egzoz konisi ve itki çevirici.` },
+          { code: '15.8–15.10', name: 'Yataklar, Contalar, Yağlayıcılar ve Yağlama Sistemleri', q: 'Ortak', info: `Labirent/karbon contalar, sentetik yağlar ve çip dedektörleri.` },
+          { code: '15.11–15.13', name: 'Yakıt, Hava (Bleed/Soğutma), Çalıştırma ve Ateşleme Sistemleri', q: 'Ortak', info: `HMU/FADEC yakıt kontrolü, türbin soğutma havası ve marş sistemleri.` },
+          { code: '15.14–15.15', name: 'Motor Gösterge ve Güç Artırma Sistemleri', q: 'Ortak', info: `Sıcaklık/devir/titreşim sensörleri ve su enjeksiyonu/afterburner.` },
+          { code: '15.16–15.18', name: 'Turbo-prop, Turbo-şaft Motorlar ve APU', q: 'Ortak', info: `Redüksiyon dişlileri, serbest türbin ve yardımcı güç üniteleri.` },
+          { code: '15.19–15.22', name: 'Kurulum, Yangın Koruma, Yer Operasyonları ve Depolama', q: 'Ortak', info: `Motor çalıştırma (ground run), boroskopi, yangın koruma ve koruma (preservation).` }
+        ]
+      },
+      {
+        id: 'M16',
+        branch: 'airframe',
+        code: 'Modül 16',
+        name: 'Piston Motorlar',
+        summary: `Dört zamanlı piston motor çevrimi, yapı, karbüratör/yakıt enjeksiyonu, manyeto ateşleme, turboşarj, yağlama ve yer operasyonları.`,
+        categories: ['A2','A4','B1.2','B1.4','B3','C'],
+        levels: { A2: 'S1–S2', A4: 'S1–S2', 'B1.2': 'S3', 'B1.4': 'S3', B3: 'S3' },
+        subExams: [
+          { id: 'M16-1', name: 'Piston Motorlar', cats: ['A2','A4','B1.2','B1.4','B3'], directCats: ['A2','A4','B1.2','B1.4','B3'], q: 76, min: 95, essay: 0 }
+        ],
+        sequenceNote: `A2, A4, B1.2, B1.4 ve B3 adayları için 76 soru / 95 dakika.`,
+        diffNote: `B1.E kategorisi elektrik motorlu uçakları kapsadığı için Modül 16 (Piston Motorlar) yerine Modül 18'den sorumludur.`,
+        submodules: [
+          { code: '16.1–16.3', name: 'Temeller, Motor Performansı ve Motor Yapısı', q: 'Ortak', info: `Otto/Dizel çevrimi, krank mili, biyel, silindir, valf zamanlaması ve sıkıştırma oranı.` },
+          { code: '16.4–16.5', name: 'Yakıt Sistemleri (Karbüratör / Enjeksiyon) ve Ateşleme', q: 'Ortak', info: `Karbüratör buzlanması, mekanik/elektronik enjeksiyon ve çift manyeto ateşleme.` },
+          { code: '16.6–16.7', name: 'İndüksiyon, Egzoz, Soğutma ve Süperşarj / Turboşarj', q: 'Ortak', info: `Hava/sıvı soğutma, intercooler ve irtifa güç dengeleme sistemleri.` },
+          { code: '16.8–16.10', name: 'Yağlayıcılar, Yağlama ve Motor Gösterge Sistemleri', q: 'Ortak', info: `Kuru/ıslak karter, EGT/CHT, manifold basıncı (MAP) ve yağ sıcaklığı.` },
+          { code: '16.11–16.13', name: 'Güç Ünitesi Kurulumu, İzleme, Yer Operasyonları ve Depolama', q: 'Ortak', info: `Kompresyon testi, yer çalıştırması ve korozyona karşı depolama.` }
+        ]
+      },
+      {
+        id: 'M17',
+        branch: 'airframe',
+        code: 'Modül 17',
+        name: 'Pervane',
+        summary: `Pervane aerodinamiği, sabit/değişken hatveli pervaneler, senkronizasyon, buz koruma, balans/bakım ve depolama.`,
+        categories: ['A1','A2','B1.1','B1.2','B1.E','B3','C'],
+        levels: { A1: 'S1', A2: 'S1', 'B1.1': 'S3', 'B1.2': 'S3', 'B1.E': 'S3', B3: 'S3' },
+        subExams: [
+          { id: 'M17-1', name: 'Pervane', cats: ['A1','A2','B1.1','B1.2','B1.E','B3'], directCats: ['A1','A2','B1.1','B1.2','B1.E','B3'], q: 32, min: 40, essay: 0 }
+        ],
+        sequenceNote: `SHT-66 Ek-3 alt sınav tablosunda A1, A2, B1.1, B1.2, B1.E ve B3 için 32 soru / 40 dakika olarak uygulanır (Ek-3 Bölüm 2.17'de A1/A2 için 20 soru / 25 dk notu da yer almakla birlikte güncel AMC1 Ek-3 dağıtım tablosunda 32 soru esastır).`,
+        diffNote: `(EU) 2025/111 ile Modül 17 tablo başlığına B1.E alt kategorisi eklenmiştir; çünkü elektrikli uçakların çoğu pervane tahriklidir (ör. Pipistrel Velis Electro).`,
+        submodules: [
+          { code: '17.1', name: 'Pervanelerin Temelleri (Pala açısı, hatve, aerodinamik kuvvetler)', q: '8 soru', info: `Bükülme momenti, santrifüj kuvveti ve pervane verimi.` },
+          { code: '17.2', name: 'Pervane Yapısı (Ahşap, metal, kompozit, göbek/spinner)', q: '5 soru', info: `Sabit hatveli ve sabit hızlı (constant speed) pervane montajı.` },
+          { code: '17.3', name: 'Pervane Hatve (Pitch) Kontrolü', q: '6 soru', info: `Hidrolik/elektrikli governor, bayrak (feathering) ve ters itki (beta).` },
+          { code: '17.4', name: 'Pervane Senkronizasyonu ve Senkrofaj', q: '2 soru', info: `Çok motorlu uçaklarda RPM ve faz eşitleme.` },
+          { code: '17.5', name: 'Pervane Buzdan Koruma', q: '3 soru', info: `Elektrikli ısıtıcı elemanlar ve sıvı anti-ice sistemleri.` },
+          { code: '17.6', name: 'Pervane Bakımı (Track, statik/dinamik balans, hasar limitleri)', q: '6 soru', info: `Çentik giderme (blending), pala izi ve balans ayarı.` },
+          { code: '17.7', name: 'Pervane Depolama ve Koruma', q: '2 soru', info: `Söküm sonrası korozyon koruma ve uygun depolama pozisyonları.` }
+        ]
+      },
+      {
+        id: 'M18',
+        branch: 'airframe',
+        code: 'Modül 18',
+        name: 'Elektrikli Motorlar (Yeni — B1.E)',
+        isNew: true,
+        summary: `13 Şubat 2026 itibarıyla yürürlüğe giren B1.E lisansı için zorunlu yeni teori modülü: elektrikli motor esasları, batarya/yakıt hücresi sistemleri, yüksek voltaj güç dağıtımı ve elektronik motor kontrolü.`,
+        categories: ['B1.E','C'],
+        levels: { 'B1.E': 'S3' },
+        subExams: [
+          { id: 'M18-1', name: 'Elektrikli Motorlar (Modül 18)', cats: ['B1.E'], directCats: ['B1.E'], q: 76, min: 95, essay: 0 }
+        ],
+        sequenceNote: `Yalnızca B1.E (ve B1.E kökenli C) için zorunludur: 76 çoktan seçmeli soru / 95 dakika / 0 yazılı. Tüm alt başlıklar B1.E için Seviye 3 düzeyindedir.`,
+        diffNote: `EASA (EU) 2025/111 ve ED Decision 2026/002/R ile tanımlanmış; SHT-66 Rev.01 ile birebir Türkiye mevzuatına alınmıştır. Mevcut B1.1 veya B1.2 lisans sahipleri 6 ay deneyim + yalnızca Modül 18 sınavını geçerek B1.E ekleyebilir.`,
+        submodules: [
+          { code: '18.1', name: 'Elektrikli Motor Esasları', q: '7 soru (S3)', info: `Elektromanyetik tork üretimi, AC/DC/BLDC/PMSM motor çalışma ilkeleri ve yüksek voltaj emniyeti.` },
+          { code: '18.2', name: 'Motor Performansı', q: '6 soru (S3)', info: `Tork-devir eğrileri, verimlilik haritaları, termal sınırlar ve güç çıkışı.` },
+          { code: '18.3', name: 'Motor Yapısı', q: '7 soru (S3)', info: `Stator, rotor, kalıcı mıknatıslar, sargı yalıtımı, soğutma ceketleri ve şaft yatakları.` },
+          { code: '18.4', name: 'Elektrik Enerjisi Sistemleri (Genel Mimari)', q: '6 soru (S3)', info: `Yüksek voltaj (HV) bara mimarisi, izolasyon izleme (IMD) ve enerji akış yönetimi.` },
+          { code: '18.4.1', name: 'Bataryalar ve Aksesuarları', q: '6 soru (S3)', info: `Lityum-iyon/katı hal batarya paketleri, BMS (Batarya Yönetim Sistemi), termal kaçak koruması ve şarj.` },
+          { code: '18.4.2', name: 'Yakıt Hücreleri ve Aksesuarları', q: '6 soru (S3)', info: `Hidrojen yakıt hücresi yığınları, yakıt besleme, nem/ısı yönetimi ve güvenlik.` },
+          { code: '18.4.3', name: 'Güç Dağıtım Sistemleri', q: '7 soru (S3)', info: `HV kontaktörler, sigortalar, DC/DC dönüştürücüler, kablolama ve ark/topraklama koruması.` },
+          { code: '18.4.4', name: 'Elektronik Motor Kontrolü (Inverter / MCU)', q: '6 soru (S3)', info: `İnvertörler, IGBT/SiC güç elektroniği, PWM kontrolü ve rejeneratif frenleme/çalışma.` },
+          { code: '18.5', name: 'Motor Gösterge Sistemleri', q: '6 soru (S3)', info: `SoC (şarj durumu), SoH, HV akım/gerilim, motor/batarya sıcaklık ve arıza uyarıları.` },
+          { code: '18.6', name: 'Enerji Santrali Kurulumu', q: '6 soru (S3)', info: `Motor bağlantıları, soğutma hatları, HV ekranlama ve yangın duvarı sızdırmazlığı.` },
+          { code: '18.7', name: 'Motor İzleme ve Yer Operasyonları', q: '6 soru (S3)', info: `HV izolasyon/lockout-tagout prosedürleri, yer çalıştırma testleri ve arıza teşhisi.` },
+          { code: '18.8', name: 'Motorun Depolanması ve Korunması', q: '6 soru (S3)', info: `Batarya depolama şarj oranı (SoC) limitleri, nem koruması ve periyodik kontroller.` }
+        ]
+      },
+      // L CATEGORY MODULES (1L–13L)
+      {
+        id: '1L', branch: 'catl', code: 'Modül 1L', name: 'Temel Bilgiler (L Kategorisi)',
+        summary: `Planör, balon, hava gemisi ve çok hafif döner kanatlı lisansları için matematik, fizik, elektrik, aerodinamik ve iş güvenliği temelleri.`,
+        categories: ['L'], levels: { L: 'S1–S2' },
+        subExams: [{ id: 'L-1L', name: 'Modül 1L', cats: ['L'], directCats: ['L'], q: 20, min: 25, essay: 0 }],
+        sequenceNote: `Tüm L alt kategorileri (L1C, L1, L2C, L2, L3H, L3G, L4H, L4G, L6) için zorunlu; L5 için B1 temel bilgisine ek kurallar geçerlidir.`,
+        diffNote: `SHT-66 Ek-8 & Ek-9 uyarınca 20 çoktan seçmeli soru / 25 dakika (%75 baraj).`,
+        submodules: [
+          { code: '1L.1', name: 'Matematik', q: '4 soru (S1)', info: `Aritmetik, basit cebir, grafik ve temel geometri.` },
+          { code: '1L.2', name: 'Fizik', q: '5 soru (S1)', info: `Madde, mekanik (kuvvet/moment/gerilim) ve sıcaklık.` },
+          { code: '1L.3', name: 'Elektrik (DC Devreler)', q: '4 soru (S1)', info: `Ohm/Kirchhoff yasaları ve direnç renk kodları.` },
+          { code: '1L.4', name: 'Aerodinamik / Aerostatik', q: '2 soru (S1)', info: `ISA, taşıma/sürükleme, stall ve balon kubbesi/rüzgar etkileri.` },
+          { code: '1L.5', name: 'İşyeri Güvenliği ve Çevre Koruma', q: '5 soru (S2)', info: `Elektrik, oksijen/gazlar, kimyasallar ve yangın söndürme önlemleri.` }
+        ]
+      },
+      {
+        id: '2L', branch: 'catl', code: 'Modül 2L', name: 'İnsan Faktörleri (L Kategorisi)',
+        summary: `Hafif ve sportif hava araçları bakımında insan performansı, sosyal psikoloji, fiziksel çevre ve Dirty Dozen risk azaltma.`,
+        categories: ['L'], levels: { L: 'S1' },
+        subExams: [{ id: 'L-2L', name: 'Modül 2L', cats: ['L'], directCats: ['L'], q: 20, min: 25, essay: 0 }],
+        sequenceNote: `Tüm L alt kategorileri için 20 soru / 25 dakika.`,
+        diffNote: `Ek-9 kapsamında tüm alt modüller Seviye 1 düzeyinde ölçülür.`,
+        submodules: [
+          { code: '2L.1', name: 'Genel (İnsan faktörleri ve Murphy kanunu)', q: '3 soru', info: `İnsan hatasına atfedilen olayların önlenmesi.` },
+          { code: '2L.2', name: 'İnsan Performansı ve Sınırlamaları', q: '2 soru', info: `Görme, işitme, dikkat, algı ve hafıza.` },
+          { code: '2L.3', name: 'Sosyal Psikoloji', q: '2 soru', info: `Sorumluluk, motivasyon, çevre baskısı ve takım çalışması.` },
+          { code: '2L.4', name: 'Performansı Etkileyen Faktörler', q: '4 soru', info: `Sağlık, stres, uyku, yorgunluk, alkol ve ilaçlar.` },
+          { code: '2L.5', name: 'Fiziksel Çevre', q: '4 soru', info: `İklim şartları, gürültü ve aydınlatma.` },
+          { code: '2L.6', name: 'Dirty Dozen ve Risk Azaltma', q: '5 soru', info: `12 temel insan hatası faktörü ve önleyici tedbirler.` }
+        ]
+      },
+      {
+        id: '3L', branch: 'catl', code: 'Modül 3L', name: 'Havacılık Mevzuatı (L Kategorisi)',
+        summary: `EASA/SHGM düzenleyici çerçeve, SHT-66/SHT-CAM/SHT-145, standart onarım/değişiklikler, bakım verileri ve L lisans imtiyazları.`,
+        categories: ['L'], levels: { L: 'S1–S2' },
+        subExams: [{ id: 'L-3L', name: 'Modül 3L', cats: ['L'], directCats: ['L'], q: 28, min: 35, essay: 0 }],
+        sequenceNote: `Tüm L alt kategorileri için 28 soru / 35 dakika.`,
+        diffNote: `Bağımsız sertifika personeli ve onaylı kuruluş altında hizmete verme (CRS) prosedürlerini kapsar.`,
+        submodules: [
+          { code: '3L.1', name: 'Düzenleyici Çerçeve (Avrupa Komisyonu, EASA, SHGM)', q: 'S1', info: `Otoritelerin rolü ve SHT-M/SHT-66 bağlantısı.` },
+          { code: '3L.2', name: 'Uçuşa Elverişlilik Mevzuatları (SHT-66, SHT-CAM, SHT-145)', q: 'S1', info: `Temel sürekli uçuşa elverişlilik kuralları.` },
+          { code: '3L.3', name: 'Onarımlar ve Modifikasyonlar', q: 'S2', info: `Standart değişiklikler (21.A.90B) ve standart tamirler (21.A.431B).` },
+          { code: '3L.4', name: 'Bakım Verileri (AD, SB, ICA, AMM, IPC, AFM)', q: 'S2', info: `Bakım kayıtları ve bakım programlarının uygulanması.` },
+          { code: '3L.5', name: 'Lisans İmtiyazları ve Hizmete Geçiş (CRS)', q: 'S2', info: `Bakım kuruluşu içinde ve bağımsız onaylayıcı personel olarak yetki.` }
+        ]
+      },
+      {
+        id: '4L', branch: 'catl', code: 'Modül 4L', name: 'Gövde Yapısı: Ahşap, Metal Boru ve Kumaş',
+        summary: `Ahşap gövdeler, metal boru iskeletler ve kumaş kaplama teknikleri (L1, L2 ve L6 alt kategorileri).`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-4L', name: 'Modül 4L', cats: ['L'], directCats: ['L'], q: 40, min: 50, essay: 0 }],
+        sequenceNote: `L1, L2 ve L6 için zorunludur (L1C/L2C kompozit odaklı olduğundan muaf). 40 soru / 50 dakika.`,
+        diffNote: `Pratik modüllerden biridir; teorik eğitimin yanında pratik değerlendirme gerektirir.`,
+        submodules: [
+          { code: '4L.1', name: 'Ahşap Yapılar ve Yapıştırıcılar', q: 'Pratik Modül', info: `Ahşap gövde onarım ve nem/çürüme kontrolleri.` },
+          { code: '4L.2', name: 'Metal Boru İskelet ve Kumaş Kaplama', q: 'Pratik Modül', info: `Kaynaklı boru iskelet muayenesi ve kumaş germe/dope işlemleri.` }
+        ]
+      },
+      {
+        id: '5L', branch: 'catl', code: 'Modül 5L', name: 'Gövde Yapısı: Kompozit',
+        summary: `Planör ve ELA1/L6 hava araçlarında kompozit gövde yapısı, reçineler, vakum onarımı ve delaminasyon muayenesi.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-5L', name: 'Modül 5L', cats: ['L'], directCats: ['L'], q: 32, min: 40, essay: 0 }],
+        sequenceNote: `L1C, L1, L2C, L2 ve L6 alt kategorileri için zorunludur. 32 soru / 40 dakika.`,
+        diffNote: `L1C ve L2C yalnızca kompozit gövdeli planör/ELA1 yetkisi verir.`,
+        submodules: [
+          { code: '5L.1', name: 'Kompozit Materyaller ve Sandviç Yapılar', q: 'Pratik Modül', info: `Cam/karbon/aramid elyaflar ve epoksi reçine sistemleri.` },
+          { code: '5L.2', name: 'Kompozit Hasar Tespiti ve Yapısal Tamir', q: 'Pratik Modül', info: `Tap test, nem kontrolü ve katmanlı yama onarımları.` }
+        ]
+      },
+      {
+        id: '6L', branch: 'catl', code: 'Modül 6L', name: 'Gövde Yapısı: Metal',
+        summary: `Metal gövdeli planörler, ELA1 uçakları ve L6 hava araçları için sac metal, perçinleme ve korozyon kontrolü.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-6L', name: 'Modül 6L', cats: ['L'], directCats: ['L'], q: 32, min: 40, essay: 0 }],
+        sequenceNote: `L1, L2 ve L6 alt kategorileri için zorunludur (L1C/L2C muaf). 32 soru / 40 dakika.`,
+        diffNote: `Pratik modüldür; teorik + pratik değerlendirme birlikte tamamlanır.`,
+        submodules: [
+          { code: '6L.1', name: 'Metal Alaşımlar ve Korozyon Kontrolü', q: 'Pratik Modül', info: `Alüminyum/çelik gövdelerde korozyon temizliği ve koruma.` },
+          { code: '6L.2', name: 'Sac Metal Şekillendirme ve Perçinleme', q: 'Pratik Modül', info: `Perçin sökme/çakma ve yapısal metal yamalar.` }
+        ]
+      },
+      {
+        id: '7L', branch: 'catl', code: 'Modül 7L', name: 'Genel Gövde Yapısı (Mekanik ve Elektrik)',
+        summary: `Planör, motorlu planör, ELA1 ve L6 araçlarının uçuş kumandaları, iniş takımı, ağırlık-denge ve temel elektrik sistemleri.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-7L', name: 'Modül 7L', cats: ['L'], directCats: ['L'], q: 60, min: 75, essay: 0 }],
+        sequenceNote: `L1C, L1, L2C, L2 ve L6 alt kategorileri için zorunludur. 60 soru / 75 dakika.`,
+        diffNote: `Pratik modüldür; aerodinamik kumanda bağlantıları ve yıllık/100 saatlik kontrolleri içerir.`,
+        submodules: [
+          { code: '7L.1', name: 'Uçuş Kumandaları, Rigging ve İniş Takımı', q: 'Pratik Modül', info: `Kablo/çubuk kumandalar, tekerlek/frenler ve çekme/vinç kancaları.` },
+          { code: '7L.2', name: 'Elektrik Sistemleri, Ağırlık-Denge ve Bakım', q: 'Pratik Modül', info: `Batarya, aydınlatma, ağırlık-denge hesapları ve periyodik muayeneler.` }
+        ]
+      },
+      {
+        id: '8L', branch: 'catl', code: 'Modül 8L', name: 'Güç Sistemleri (Powerplant — L Kategorisi)',
+        summary: `Motorlu planörler, ELA1 uçakları, hava gemileri ve L6 araçları için pistonlu, türbinli ve elektrikli güç sistemleri.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-8L', name: 'Modül 8L', cats: ['L'], directCats: ['L'], q: 64, min: 80, essay: 0 }],
+        sequenceNote: `L2C, L2, L4H, L4G, L6 için zorunludur; L5'te ise B1.1/B1.3 temel bilgisine ek olarak istenir. 64 soru / 80 dakika.`,
+        diffNote: `Pratik modüldür; hafif uçak motorları ve pervanelerinin bakımını kapsar.`,
+        submodules: [
+          { code: '8L.1', name: 'Hafif Hava Aracı Motorları ve Yakıt Sistemleri', q: 'Pratik Modül', info: `Piston/elektrikli motorlar, ateşleme, yağlama ve soğutma.` },
+          { code: '8L.2', name: 'Pervane ve Motor İzleme', q: 'Pratik Modül', info: `Pervane kontrolü, yer çalıştırması ve arıza teşhisi.` }
+        ]
+      },
+      {
+        id: '9L', branch: 'catl', code: 'Modül 9L', name: 'Sıcak Hava Balonu / Hava Gemisi',
+        summary: `Sıcak hava balonları (L3H) ve sıcak havalı hava gemileri (L4H) için kubbe kumaşı, brülör, yakıt tüpleri ve sepet sistemleri.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-9L', name: 'Modül 9L', cats: ['L'], directCats: ['L'], q: 36, min: 45, essay: 0 }],
+        sequenceNote: `L3H ve L4H için zorunludur. Karışık balonlarda hem L3H (9L) hem L3G (10L) gerekir. 36 soru / 45 dakika.`,
+        diffNote: `Pratik modüldür; propan brülör sistemleri ve kubbe çekme (grab) testlerini içerir.`,
+        submodules: [
+          { code: '9L.1', name: 'Balon Kubbesi (Envelope) ve Yük Bantları', q: 'Pratik Modül', info: `Naylon/Nomex kumaş geçirgenlik ve dikiş dayanım testleri.` },
+          { code: '9L.2', name: 'Brülör, LPG/Propan Yakıt Sistemi ve Sepet', q: 'Pratik Modül', info: `Yakıt hortumları, valfler, basınç testleri ve hasır/çelik halat sepet.` }
+        ]
+      },
+      {
+        id: '10L', branch: 'catl', code: 'Modül 10L', name: 'Gaz Balonu / Hava Gemisi (Serbest / Bağlı)',
+        summary: `Helyum/hidrojen gazlı balonlar (L3G) ve gazlı hava gemileri (L4G, L5) için zarf, gaz valfleri ve statik denge sistemleri.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-10L', name: 'Modül 10L', cats: ['L'], directCats: ['L'], q: 44, min: 55, essay: 0 }],
+        sequenceNote: `L3G, L4G ve L5 (ELA2 harici gazlı hava gemileri) için zorunludur. 44 soru / 55 dakika.`,
+        diffNote: `Pratik modüldür; kaldırma gazı güvenliği ve bağlama sistemlerini kapsar.`,
+        submodules: [
+          { code: '10L.1', name: 'Gaz Zarfı, Balonet ve Gaz Valfleri', q: 'Pratik Modül', info: `Gaz sızdırmazlığı, basınç kontrolü ve acil boşaltma panelleri.` },
+          { code: '10L.2', name: 'Bağlı/Serbest Operasyon Donanımı ve Emniyet', q: 'Pratik Modül', info: `Kablo ağları, statik elektrik önlemleri ve gaz saflığı kontrolü.` }
+        ]
+      },
+      {
+        id: '11L', branch: 'catl', code: 'Modül 11L', name: 'Sıcak Havalı / Gazlı Hava Gemisi',
+        summary: `Hava gemilerine (L4H, L4G, L5) özgü yapı, gondol, kumandalar, elektrik gücü (ATA 24), ışıklar, buz/yağmur ve yakıt sistemleri.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-11L', name: 'Modül 11L', cats: ['L'], directCats: ['L'], q: 40, min: 50, essay: 0 }],
+        sequenceNote: `L4H, L4G ve L5 alt kategorileri için zorunludur. 40 soru / 50 dakika.`,
+        diffNote: `Pratik modüldür; SHT-66 Ek-8 içinde 11L.6 (Elektrik), 11L.7 (Işıklar), 11L.8 (Buz/Yağmur) ve 11L.9 (Yakıt) başlıklarını içerir.`,
+        submodules: [
+          { code: '11L.1–11L.5', name: 'Hava Gemisi Yapısı, Gondol, Kumandalar ve Balonet', q: 'Pratik Modül', info: `Yönlendirilebilir kuyruk yüzeyleri ve bağlama direği (mooring) donanımı.` },
+          { code: '11L.6', name: 'Elektrik Gücü (ATA 24)', q: 'Pratik Modül', info: `Piller, DC/AC güç üretimi, gerilim regülasyonu, invertör/redresörler ve harici güç.` },
+          { code: '11L.7', name: 'Işıklar (ATA 33)', q: 'Pratik Modül', info: `Navigasyon, çarpışma önleme, iniş/taksi, kokpit/kabin ve acil ışıklar.` },
+          { code: '11L.8', name: 'Buz ve Yağmur Koruması', q: 'Pratik Modül', info: `Ön cam silecekleri, buğu giderme ve yüzey buz çözme.` },
+          { code: '11L.9', name: 'Yakıt Sistemleri (ATA 28)', q: 'Pratik Modül', info: `Depolar, tedarik, çapraz besleme, göstergeler ve ikmal/boşaltma.` }
+        ]
+      },
+      {
+        id: '12L', branch: 'catl', code: 'Modül 12L', name: 'Radyo Com / ELT / Transponder / Ekipmanlar',
+        summary: `Tüm L alt kategorileri için VHF haberleşme, ELT, transponder, pitot-statik/uçuş aletleri ve basit aviyonik testleri.`,
+        categories: ['L'], levels: { L: 'S2' },
+        subExams: [{ id: 'L-12L', name: 'Modül 12L', cats: ['L'], directCats: ['L'], q: 20, min: 25, essay: 0 }],
+        sequenceNote: `Tüm L alt kategorileri (L1C–L6) için zorunludur. 20 soru / 25 dakika.`,
+        diffNote: `Pratik modüldür; SHY-CA madde 9 uyarınca L teknisyenine Com, ELT ve Transponder üzerinde çalışma yetkisi verir.`,
+        submodules: [
+          { code: '12L.1', name: 'VHF Haberleşme, ELT ve Transponder', q: 'Pratik Modül', info: `ELT batarya/test, anten SWR ve transponder mod C/S kontrolleri.` },
+          { code: '12L.2', name: 'Temel Uçuş Aletleri ve Basit Testler', q: 'Pratik Modül', info: `Altimetre, hız saati, varyometre ve pitot-statik kaçak kontrolü.` }
+        ]
+      },
+      {
+        id: '13L', branch: 'catl', code: 'Modül 13L', name: 'Döner Kanat Aerodinamiği, Yapı ve Sistemleri (L6)',
+        isNew: true,
+        summary: `SHT-66 (22.09.2025 / Rev.01) Ek-8 kapsamında L6 (Çok Hafif Döner Kanatlı Hava Aracı — Very Light Rotorcraft) kategorisi için eklenen özel modül.`,
+        categories: ['L'], levels: { L: 'S2–S3' },
+        subExams: [{ id: 'L-13L', name: 'Modül 13L (L6 Kapsamı)', cats: ['L'], directCats: ['L'], q: 0, min: 0, essay: 0 }],
+        sequenceNote: `L6 alt kategorisi için 1L, 2L, 3L, 4L, 5L, 6L, 7L, 8L, 12L ve 13L birlikte tamamlanır. (Ek-9'da 1L–12L soru sayıları listelenmiş olup 13L L6'ya özel tanımlıdır).`,
+        diffNote: `SHT-66 Ek-8 modül listesinde L6 (Very Light Rotorcraft) için 13L eklenmiştir.`,
+        submodules: [
+          { code: '13L.1', name: 'Çok Hafif Döner Kanat Aerodinamiği ve Rotor Sistemi', q: 'L6 Zorunlu', info: `Hafif helikopter/cayrokopter rotor aerodinamiği, kumandalar ve titreşim kontrolü.` },
+          { code: '13L.2', name: 'L6 Transmisyon ve Yapısal Sistemler', q: 'L6 Zorunlu', info: `Dişli kutusu, kuyruk rotoru tahriki ve hafif döner kanat gövde sistemleri.` }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. EXAM RULES, KDM & TRANSITION NODES (BRANCH 4 & 5)
+    // =========================================================
+    const RULE_NODES = [
+      {
+        id: 'rule-pass',
+        branch: 'exams',
+        code: 'Ek-3 Madde 1.2–1.10',
+        name: 'Geçme Barajı (%75), Süreler (75 sn / 20 dk) ve Ceza Puanı',
+        summary: `Her modülde ve bölünmüş her alt sınavda minimum %75 başarı gerekir. Yanlış cevap doğruyu götürmez; boş bırakmamak avantajdır.`,
+        badges: ['%75 Baraj', '75 sn / Test', '20 dk / Yazılı', 'Ceza Yok'],
+        details: [
+          `Çoktan Seçmeli Format: Her sorunun en az 3 seçeneği ve tek doğru cevabı vardır; soru başına 75 saniye (1,25 dk) verilir.`,
+          `Yazılı (Essay) Formatı: Sadece Modül 7'den 2 yazılı soru gelir. Soru başına 20 dakika (toplam 40 dk) tanınır. Geçmek için cevap anahtarındaki kilit noktaların en az %75'ini kapsamak ve kritik hata yapmamak gerekir.`,
+          `Kısmi Tekrar: Hem test hem yazılı içeren Modül 7'de sadece başarısız olunan bölüm tekrarlanır.`,
+          `Hatalı Soru İptali: Sınavda hatalı soru çıkarsa iptal edilir ve puan kalan geçerli sorular üzerinden hesaplanır.`
+        ],
+        diffNote: `EASA (EU) 2023/989 ile Modül 9 ve 10'daki yazılı sorular tamamen kaldırılmış; SHT-66 Rev.01'de de yazılı soru sadece Modül 7 ile sınırlandırılmıştır.`
+      },
+      {
+        id: 'rule-retake',
+        branch: 'exams',
+        code: 'Ek-3 Madde 1.11–1.13',
+        name: 'Tekrar Sınav Kuralları: 90 Gün, Yılda 3 Hak ve 1 Yıl Bekleme',
+        summary: `Başarısız olunan sınava en az 90 gün sonra girilebilir; 12 ay içinde en fazla 3 hak tanınır, 3 ardışık başarısızlıkta 1 yıl bekleme uygulanır.`,
+        badges: ['90 Gün Bekleme', 'Yılda 3 Hak', '3 Fail = 1 Yıl'],
+        details: [
+          `90 Gün Kuralı: Başarısız olunan bir modül veya alt sınava, sınav tarihinden itibaren en az 90 gün geçmeden yeniden girilemez. (SHT-147 onaylı kuruluşta temel eğitime devam edenler için eksik konulara yönelik eğitim alındığında 30 gün istisnası mevcuttur).`,
+          `Yılda 3 Deneme Hakkı: Aynı sınav için 1 yıllık süre içinde en fazla 3 kez sınava girilebilir.`,
+          `Ardışık 3 Başarısızlık: Üst üste 3 kez başarısız olunursa son sınav tarihinden itibaren 1 yıl süreyle o sınava başvurulamaz. İki deneme arasında 1 yıl veya daha uzun süre varsa sayım baştan başlar.`,
+          `Yazılı Beyan: Sınav başvurusunda son 1 yıl içinde girilen tüm sınav tarihlerinin yazılı olarak beyan edilmesi zorunludur.`
+        ],
+        diffNote: `KDM-ORG sistemi üzerinden yapılan başvurularda son 1 yıllık sınav geçmişi otomatik ve beyan usulüyle kontrol edilir.`
+      },
+      {
+        id: 'rule-sequence',
+        branch: 'exams',
+        code: 'Ek-3 Sıra Kuralı',
+        name: 'Bölünmüş Alt Sınavlar ve Üst Kategori Sıra Zorunluluğu',
+        summary: `SHT-66 Ek-3'te modüller kategoriye göre alt sınavlara bölünmüştür; üst kategori adayları kendi sınavlarıyla birlikte alt grup sınavlarını da geçer.`,
+        badges: ['Matematik-1/2', 'Modül 11-1/2/3', 'Modül 13-1/2/3', 'Modül 15-1/2'],
+        details: [
+          `Alt Sınav Bölünmeleri: Modül 1 (Matematik-1/2), Modül 3 (Elektriksel Esaslar-1/2), Modül 4 (Elektronik Esaslar-1/2), Modül 5 (Dijital Teknikler-1/2/3), Modül 6 (Malzeme-1/2), Modül 7 (Bakım Uygulamaları-1/2/Yazılı), Modül 11 (11-1/2/3), Modül 13 (13-1/2/3), Modül 15 (15-1/2).`,
+          `Neden Alt Gruba da Girilir? KDM-ORG yapılandırması, alt kategorinin bilgisini üst kategorinin ön koşulu sayar. Örneğin B1.1 adayı Modül 11'de 11-1 + 11-2 + 11-3'ü; B2 adayı Modül 13'te 13-1 + 13-2 + 13-3'ü geçer.`,
+          `Süreleri Aşan Sınavların Bölünmesi (Ek-3 1.12): 90 ve 180 dakikayı aşan sınavlar 2 veya 3 kısmi sınava bölünebilir; soru sayısı 4'ün katı olmalıdır.`
+        ],
+        diffNote: `Eski "11A / 11B" ayrımı SHT-66 Rev.01 ile tamamen kaldırılmış; tek Modül 11 (11-1, 11-2, 11-3) yapısına geçilmiştir.`
+      },
+      {
+        id: 'rule-validity',
+        branch: 'roadmap',
+        code: '66.A.25 & UED-2023-2 Rev.04',
+        name: '10 Yıl Geçerlilik, KDM-ORG / KDM-ERP ve Dil Yeterliliği (Ek-13)',
+        summary: `Temel bilgi sınavları 10 yıl geçerlidir. Sınavlar KDM-ORG üzerinden yapılır; HBL-66 lisans ve tip başvuruları KDM-ERP (CTM) üzerinden yürütülür.`,
+        badges: ['10 Yıl Geçerlilik', 'KDM-ORG (Sınav)', 'KDM-ERP (Lisans)', 'Dil ≥ 70 Puan'],
+        details: [
+          `10 Yıl Kuralı (66.A.25(c)): Modül sınavları lisans veya kategori ilavesi başvurusundan önceki 10 yıl içinde tamamlanmalıdır. Kredilendirme raporu da 10 yıl geçerlidir (müfredat değişmediyse +10 yıl uzatılabilir).`,
+          `KDM-ORG: Temel bilgi modül sınavlarının icra edildiği ve sonuçların (15 iş günü içinde) ilan edildiği resmi SHGM sınav sistemidir.`,
+          `KDM-ERP (CTM) — UED-2023-2 Rev.04: Güncel SHT-66 referansıyla HBL-66 ilk tanzim, kategori ekleme ve hava aracı tip işleme başvurularının yapıldığı kurumsal başvuru portalıdır.`,
+          `Ek-13 Dil Yeterliliği (İngilizce): HBL-66 lisans tanzimi için min 70/100; SHT-145 eğitmeni için min 60/100; SHD-T-35/SHT-66U dönüşümünde min 50/100; motor/APU/iniş takımı/komponent CRS için min 45/100.`
+        ],
+        diffNote: `Mevcut lisansına yeni kategori ekleyen teknisyen, önceki lisansında geçmiş olduğu ortak modüller için 10 yıl kuralından muaf tutulur (66.A.25(c)).`
+      },
+      {
+        id: 'rule-b1e',
+        branch: 'roadmap',
+        code: '(EU) 2025/111 & ED 2026/002/R',
+        name: 'B1.E Elektrikli Uçak Lisansı ve 2028 Geçiş Hükümleri',
+        summary: `13 Şubat 2026'da yürürlüğe giren B1.E (MTOM < 5.700 kg) kategorisi için iki geçiş yolu ve Modül 18 (76 soru, 95 dk) gereklilikleri.`,
+        badges: ['13.02.2026 Uygulama', '13.02.2028 Geçiş Sonu', '6 Ay + Modül 18'],
+        details: [
+          `Kapsam: Elektrikli güç ünitesine sahip ve MTOM < 5.700 kg (SHT-66 Tablo-1: 5.700 kg altı) uçaklar. Örnek ilk sertifikalı uçak: Pipistrel Velis Electro (E-811 motor). Elektrikli helikopterleri kapsamaz.`,
+          `Yol 1 — Lisansa B1.E Ekleme (Ek IV): Mevcut B1.1 veya B1.2 lisans sahipleri yalnızca 6 ay elektrikli uçak bakım deneyimi ve Modül 18 sınavını geçerek B1.E alt kategorisini ekleyebilir.`,
+          `Yol 2 — 13 Şubat 2028'e Kadar Geçici Önlem: Mevcut B1.1/B1.2 lisansına doğrudan 5.700 kg altı elektrikli uçak tipi işlenebilir. 3 şart: (1) Son 24 ayda o kategoride en az 6 ay güncel deneyim, (2) Lisansta işlenecek ilk tip kaydı olmaması, (3) Ek-III / Ek-4 uyumlu tip eğitimi.`,
+          `Sıfırdan B1.E Adayı: B1.2 ile aynı temel pratik deneyim (SHT-66: teorik eğitimle 3 yıl; SHT-147 teorik+pratikle 1 yıl) + Modül 1–10, 11-1, 11-2, 17 ve 18.`
+        ],
+        diffNote: `ED Decision 2026/002/R (30 Ocak 2026), Part-66 Issue 2 Amendment 9 kapsamında elektrikli ve hibrit uçaklar için AMC & GM rehberlerini yayımlamıştır.`
+      },
+      {
+        id: 'rule-exp',
+        branch: 'roadmap',
+        code: '66.A.30 & Ek-4 Tip/OJT',
+        name: 'Deneyim Süreleri, EKS, Tip Eğitimi (Seviye 1–3) ve Dönüşümler',
+        summary: `Operasyondaki hava aracında kazanılacak bakım deneyimi (1–5 yıl), Tip Eğitimi Seviye 1–2–3, OJT ve SHD-T-35 / SHT-66U dönüşüm kuralları.`,
+        badges: ['1/2/3/5 Yıl Deneyim', 'Tip Seviye 1–3', 'OJT', 'SHD-T-35 / SHT-66U'],
+        details: [
+          `Temel Deneyim Süreleri (SHT-66 66.A.30): A, B1.2, B1.E, B1.4 ve B3 için yetkili EKS'de teorik eğitimle 3 yıl, teorik+pratik eğitimle 1 yıl; B1.1, B1.3 ve B2 için teorik eğitimle 5 yıl, teorik+pratik eğitimle 2 yıl.`,
+          `Deneyim İçeriği: İkmal (servicing), kontrol (inspection), operasyonel/fonksiyonel test, arıza teşhisi, onarım, modifikasyon, komponent değişimi ve gözetim faaliyetleri gerçek operasyonel hava aracında kazanılmalıdır.`,
+          `İlk Tip Kaydı ve OJT (Ek-4): İlk tip işleme için teorik+pratik tip eğitimi ve onaylı OJT (İş Başı Pratik Eğitim) gereklidir. Tip eğitimi Seviye 1 (genel bakış), Seviye 2 (sistem özeti/servis), Seviye 3 (bakım el kitabı seviyesi detay) olarak verilir.`,
+          `Dönüşümler: SHT-66U (UB1.1–UB2L, UL, UC) lisansları HBL-66'ya dönüştürülür; UL ve UB2L dönüşümlerinde temel bilgi gereklilikleri sonradan tamamlanmalıdır. SHD-T-35 sınırlamaları ilgili fark modülleriyle kaldırılır.`
+        ],
+        diffNote: `(EU) 2023/989 ayrıca Ek-IX kapsamında Multimedya Tabanlı Eğitim (MBT — 66.B.135) değerlendirme yöntemini ve SHT-147/Part-147 olmayan durumlarda tip değerlendirmesi kolaylıklarını getirmiştir.`
+      }
+    ];
+
+    // =========================================================
+    // 4. APPLICATION STATE
+    // =========================================================
+    let appState = {
+      activeView: 'mindmap',
+      selectedCategory: 'ALL',
+      searchQuery: '',
+      selectedItemId: 'M18',
+      selectedSubCode: null,
+      openBranches: { core: true, airframe: true, catl: false, exams: true, roadmap: false },
+      allExpanded: false,
+      allSubsShown: false,
+      passedExams: []
+    };
+
+    const BRANCHES = [
+      { id: 'core', color: '1', num: '01', title: 'Temel Bilimler, Bakım & Mevzuat (Modül 1–10)', desc: `Matematik, Fizik, Elektrik, Elektronik, Dijital, Malzeme, Bakım Uygulamaları (Yazılı dahil), Aerodinamik, İnsan Faktörleri ve Mevzuat.` },
+      { id: 'airframe', color: '2', num: '02', title: 'Hava Aracı Yapı, Sistem & İtki Modülleri (Modül 11–18)', desc: `Güncel Modül 11 (11-1/2/3), Helikopter (M12), Aviyonik (M13/14), Gaz Türbin (M15), Piston (M16), Pervane (M17) ve Elektrikli Motorlar (M18).` },
+      { id: 'catl', color: '3', num: '03', title: 'L Kategorisi Modülleri (1L–13L — Planör, Balon, Hava Gemisi, L6)', desc: `SHT-66 Ek-8 & Ek-9 kapsamında sportif ve hafif hava araçları için 1L–13L modül yapısı.` },
+      { id: 'exams', color: '4', num: '04', title: 'Sınav Standartları ve Bölünmüş Alt Sınav Kuralları (Ek-3 & Ek-9)', desc: `%75 baraj, 75 sn/soru, Modül 7 yazılı (20 dk), 90 gün / yılda 3 hak / 1 yıl bekleme ve üst kategori sıra kuralı.` },
+      { id: 'roadmap', color: '5', num: '05', title: 'Deneyim, KDM-ORG / KDM-ERP ve EASA / SHT-66 Geçişleri', desc: `10 yıl geçerlilik, 1–5 yıl deneyim, Ek-13 dil puanı, B1.E 2028 geçişleri ve SHY-CA / SHT-66 Rev.01 farkları.` }
+    ];
+
+    // =========================================================
+    // 5. PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            activeView: appState.activeView,
+            selectedCategory: appState.selectedCategory,
+            selectedItemId: appState.selectedItemId,
+            selectedSubCode: appState.selectedSubCode,
+            passedExams: appState.passedExams
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeView) appState.activeView = saved.activeView;
+            if (saved.selectedCategory) appState.selectedCategory = saved.selectedCategory;
+            if (saved.selectedItemId) appState.selectedItemId = saved.selectedItemId;
+            if (saved.selectedSubCode !== undefined) appState.selectedSubCode = saved.selectedSubCode;
+            if (Array.isArray(saved.passedExams)) appState.passedExams = saved.passedExams;
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+    }
+
+    // =========================================================
+    // 6. HELPER LOGIC
+    // =========================================================
+    function getCategoryLevelForModule(mod, catId) {
+      if (!catId || catId === 'ALL') {
+        const entries = Object.entries(mod.levels || {});
+        return entries.map(([k, v]) => `${k}: ${v}`).join(' · ');
+      }
+      if (catId === 'L') return mod.levels.L || '—';
+      if (catId === 'C') return 'B1/B2 Köken';
+      if (mod.levels[catId]) return mod.levels[catId];
+      if (catId.startsWith('A') && mod.levels.A) return mod.levels.A;
+      if (catId === 'B1.E' && mod.levels['B1.E']) return mod.levels['B1.E'];
+      if (catId.startsWith('B1.') && mod.levels.B1) return mod.levels.B1;
+      return '—';
+    }
+
+    function moduleMatchesCategory(mod, catId) {
+      if (catId === 'ALL') return true;
+      return mod.categories.includes(catId);
+    }
+
+    function getRequiredSubExamsForCategory(mod, catId) {
+      if (catId === 'ALL' || catId === 'C') return mod.subExams;
+      return mod.subExams.filter(se => se.cats.includes(catId));
+    }
+
+    function computeCategoryTotals(catId) {
+      if (catId === 'ALL') {
+        return { modCount: MODULES.length, subExamCount: 28, totalQ: 'Tümü', totalMin: 'Seçiniz' };
+      }
+      if (catId === 'C') {
+        return { modCount: 'B1/B2 Paketi', subExamCount: 'Kökene Bağlı', totalQ: 'Tam Paket', totalMin: 'Kökene Bağlı' };
+      }
+      let modCount = 0;
+      let subExamCount = 0;
+      let totalQ = 0;
+      let totalMin = 0;
+      let essayQ = 0;
+      MODULES.forEach(mod => {
+        if (moduleMatchesCategory(mod, catId)) {
+          modCount += 1;
+          const reqs = getRequiredSubExamsForCategory(mod, catId);
+          reqs.forEach(se => {
+            subExamCount += 1;
+            if (se.essay && se.essay > 0) {
+              essayQ += se.essay;
+            } else {
+              totalQ += se.q;
+            }
+            totalMin += se.min;
+          });
+        }
+      });
+      return {
+        modCount,
+        subExamCount,
+        totalQ: essayQ > 0 ? `${totalQ} Test + ${essayQ} Yazılı` : `${totalQ} Soru`,
+        totalMin: `${totalMin} dk (~${(totalMin / 60).toFixed(1)} sa)`
+      };
+    }
+
+    function matchesSearch(item, query) {
+      if (!query) return true;
+      const q = query.toLocaleLowerCase('tr-TR');
+      if (item.code && item.code.toLocaleLowerCase('tr-TR').includes(q)) return true;
+      if (item.name && item.name.toLocaleLowerCase('tr-TR').includes(q)) return true;
+      if (item.summary && item.summary.toLocaleLowerCase('tr-TR').includes(q)) return true;
+      if (item.diffNote && item.diffNote.toLocaleLowerCase('tr-TR').includes(q)) return true;
+      if (item.subExams) {
+        if (item.subExams.some(se => se.name.toLocaleLowerCase('tr-TR').includes(q))) return true;
+      }
+      if (item.submodules) {
+        if (item.submodules.some(sm =>
+          sm.code.toLocaleLowerCase('tr-TR').includes(q) ||
+          sm.name.toLocaleLowerCase('tr-TR').includes(q) ||
+          sm.info.toLocaleLowerCase('tr-TR').includes(q)
+        )) return true;
+      }
+      if (item.details) {
+        if (item.details.some(d => d.toLocaleLowerCase('tr-TR').includes(q))) return true;
+      }
+      return false;
+    }
+
+    function isMobileViewport() {
+      return window.innerWidth <= 960;
+    }
+
+    // =========================================================
+    // 7. EVENT HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================
+    function switchView(viewId) {
+      appState.activeView = viewId;
+      ['mindmap', 'matrix', 'roadmap'].forEach(id => {
+        const tab = document.getElementById(`tab-${id}`);
+        if (tab) {
+          tab.classList.toggle('is-active', id === viewId);
+          tab.setAttribute('aria-selected', id === viewId ? 'true' : 'false');
+        }
+      });
+      renderAll();
+      persistState();
+    }
+
+    function setCategory(catId) {
+      appState.selectedCategory = catId;
+      if (catId === 'L') {
+        appState.openBranches.catl = true;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val.trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('is-visible', appState.searchQuery.length > 0);
+      }
+      if (appState.searchQuery.length > 0) {
+        BRANCHES.forEach(b => { appState.openBranches[b.id] = true; });
+      }
+      renderMainContent();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('search-input');
+      if (inp) inp.value = '';
+      appState.searchQuery = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.remove('is-visible');
+      renderMainContent();
+    }
+
+    function toggleBranch(branchId) {
+      appState.openBranches[branchId] = !appState.openBranches[branchId];
+      renderMainContent();
+    }
+
+    function toggleAllBranches() {
+      appState.allExpanded = !appState.allExpanded;
+      BRANCHES.forEach(b => { appState.openBranches[b.id] = appState.allExpanded; });
+      const btn = document.getElementById('toggle-expand-btn');
+      if (btn) btn.textContent = appState.allExpanded ? 'Dalları Daralt' : 'Tüm Dalları Aç';
+      renderMainContent();
+    }
+
+    function toggleAllSubmodules() {
+      appState.allSubsShown = !appState.allSubsShown;
+      if (appState.allSubsShown) {
+        BRANCHES.forEach(b => { appState.openBranches[b.id] = true; });
+      }
+      const btn = document.getElementById('toggle-subs-btn');
+      if (btn) btn.textContent = appState.allSubsShown ? 'Alt Başlıkları Gizle' : 'Alt Başlıkları Göster';
+      renderMainContent();
+    }
+
+    function toggleModuleSubs(modId) {
+      const node = document.getElementById(`mod-node-${modId}`);
+      if (node) {
+        node.classList.toggle('show-subs');
+        const btn = document.getElementById(`sub-btn-${modId}`);
+        if (btn) {
+          const isShown = node.classList.contains('show-subs');
+          btn.textContent = isShown ? 'Alt başlıkları gizle ▲' : `Alt başlıkları gör (${btn.dataset.count}) ▼`;
+        }
+      }
+    }
+
+    function selectModule(modId, subCode) {
+      appState.selectedItemId = modId;
+      appState.selectedSubCode = subCode || null;
+      renderDetail();
+      renderMainContent();
+      if (isMobileViewport()) {
+        openMobileDrawer();
+      }
+      persistState();
+    }
+
+    function selectRuleNode(ruleId) {
+      appState.selectedItemId = ruleId;
+      appState.selectedSubCode = null;
+      renderDetail();
+      renderMainContent();
+      if (isMobileViewport()) {
+        openMobileDrawer();
+      }
+      persistState();
+    }
+
+    function togglePassedExam(modId) {
+      const idx = appState.passedExams.indexOf(modId);
+      if (idx === -1) {
+        appState.passedExams.push(modId);
+      } else {
+        appState.passedExams.splice(idx, 1);
+      }
+      renderCategoryBanner();
+      renderMainContent();
+      renderDetail();
+      persistState();
+    }
+
+    function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Eminsen Tekrar Tıkla';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'İlerlemeyi Sıfırla';
+      }
+      appState.passedExams = [];
+      renderCategoryBanner();
+      renderMainContent();
+      renderDetail();
+      persistState();
+    }
+
+    function openMobileDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('mobile-drawer');
+      if (backdrop) backdrop.classList.add('is-open');
+      if (drawer) drawer.classList.add('is-open');
+    }
+
+    function closeMobileDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('mobile-drawer');
+      if (backdrop) backdrop.classList.remove('is-open');
+      if (drawer) drawer.classList.remove('is-open');
+    }
+
+    // =========================================================
+    // 8. RENDERING FUNCTIONS
+    // =========================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = appState.selectedCategory === cat.id;
+        const newCls = cat.isNew ? 'cat-btn--new' : '';
+        return `<button type="button" class="cat-btn ${isActive ? 'is-active' : ''} ${newCls}" onclick="setCategory('${cat.id}')">${cat.code}</button>`;
+      }).join('');
+    }
+
+    function renderCategoryBanner() {
+      const banner = document.getElementById('category-context-banner');
+      if (!banner) return;
+      const cat = CATEGORIES.find(c => c.id === appState.selectedCategory) || CATEGORIES[0];
+      const totals = computeCategoryTotals(cat.id);
+      const passedCount = appState.passedExams.filter(id => {
+        const m = MODULES.find(x => x.id === id);
+        return m ? moduleMatchesCategory(m, cat.id) : false;
+      }).length;
+
+      banner.innerHTML = `
+        <div style="max-width: 68ch;">
+          <span class="label">Seçili Kategori: ${cat.code} — ${cat.group}</span>
+          <div style="font-weight: 500; margin-top: 4px;">${cat.scope}</div>
+          <div style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 4px;">
+            <strong>Deneyim:</strong> ${cat.exp} · ${cat.notes}
+          </div>
+        </div>
+        <div class="cat-context-stats">
+          <div class="stat-chip">
+            <span class="label">Sorumlu Modül</span>
+            <span class="mono" style="font-size: 1.125rem; font-weight: 600;">${totals.modCount}</span>
+          </div>
+          <div class="stat-chip">
+            <span class="label">Alt Sınav Sayısı</span>
+            <span class="mono" style="font-size: 1.125rem; font-weight: 600;">${totals.subExamCount}</span>
+          </div>
+          <div class="stat-chip">
+            <span class="label">Toplam Soru / Süre</span>
+            <span class="mono" style="font-size: 1.125rem; font-weight: 600;">${totals.totalQ} (${totals.totalMin})</span>
+          </div>
+          <div class="stat-chip">
+            <span class="label">Tamamlanan</span>
+            <span class="mono" style="font-size: 1.125rem; font-weight: 600; color: var(--positive);">${passedCount}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMindMap() {
+      const q = appState.searchQuery;
+      const catId = appState.selectedCategory;
+      let totalMatches = 0;
+
+      const branchesHtml = BRANCHES.map(branch => {
+        let itemsHtml = '';
+        let itemCount = 0;
+
+        if (branch.id === 'core' || branch.id === 'airframe' || branch.id === 'catl') {
+          const filteredMods = MODULES.filter(m =>
+            m.branch === branch.id &&
+            moduleMatchesCategory(m, catId) &&
+            matchesSearch(m, q)
+          );
+          itemCount = filteredMods.length;
+          totalMatches += itemCount;
+
+          if (filteredMods.length > 0) {
+            itemsHtml = `<div class="module-grid">${filteredMods.map(mod => {
+              const reqExams = getRequiredSubExamsForCategory(mod, catId);
+              const isSelected = appState.selectedItemId === mod.id && !appState.selectedSubCode;
+              const isPassed = appState.passedExams.includes(mod.id);
+              const showSubs = appState.allSubsShown || (q.length > 0 && mod.submodules.some(sm =>
+                sm.code.toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')) ||
+                sm.name.toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR'))
+              ));
+              const lvlText = getCategoryLevelForModule(mod, catId);
+
+              const pillsHtml = reqExams.map(se => {
+                const isEssay = se.essay > 0;
+                const qText = isEssay ? `${se.essay} Yazılı • ${se.min} dk` : (se.q > 0 ? `${se.q} soru • ${se.min} dk` : `L6 Kapsamı`);
+                return `<span class="subexam-pill ${isEssay ? 'subexam-pill--essay' : 'subexam-pill--req'}">${se.name}: ${qText}</span>`;
+              }).join('');
+
+              const subsHtml = mod.submodules.map(sm => {
+                const subSel = appState.selectedItemId === mod.id && appState.selectedSubCode === sm.code;
+                return `
+                  <button type="button" class="submod-chip ${subSel ? 'is-selected' : ''}" onclick="selectModule('${mod.id}', '${sm.code}')">
+                    <span><strong class="mono">${sm.code}</strong> ${sm.name}</span>
+                    <span class="submod-q">${sm.q}</span>
+                  </button>
+                `;
+              }).join('');
+
+              return `
+                <article class="module-node ${isSelected ? 'is-selected' : ''} ${isPassed ? 'is-passed' : ''} ${showSubs ? 'show-subs' : ''}" id="mod-node-${mod.id}">
+                  <button type="button" class="module-trigger" onclick="selectModule('${mod.id}')">
+                    <div class="module-code-row">
+                      <span class="module-code">${mod.code}</span>
+                      ${mod.isNew ? `<span class="status-tag">YENİ 2026</span>` : ''}
+                      ${catId !== 'ALL' ? `<span class="status-tag status-tag--teal">${lvlText}</span>` : ''}
+                    </div>
+                    <div class="module-name">${mod.name}</div>
+                    <div class="module-meta">
+                      <span>${mod.submodules.length} alt başlık</span>
+                      <span>•</span>
+                      <span>${reqExams.length} alt sınav</span>
+                    </div>
+                  </button>
+                  <div class="subexam-pills">${pillsHtml}</div>
+                  <div class="submod-toggle-row">
+                    <button type="button" class="submod-toggle-btn" id="sub-btn-${mod.id}" data-count="${mod.submodules.length}" onclick="toggleModuleSubs('${mod.id}')">
+                      ${showSubs ? 'Alt başlıkları gizle ▲' : `Alt başlıkları gör (${mod.submodules.length}) ▼`}
+                    </button>
+                    <button type="button" class="pass-toggle-btn ${isPassed ? 'is-passed' : ''}" onclick="togglePassedExam('${mod.id}')" aria-pressed="${isPassed}">
+                      ${isPassed ? '✓ Geçildi' : 'İşaretle'}
+                    </button>
+                  </div>
+                  <div class="submod-list">${subsHtml}</div>
+                </article>
+              `;
+            }).join('')}</div>`;
+          }
+        } else {
+          const filteredRules = RULE_NODES.filter(r => r.branch === branch.id && matchesSearch(r, q));
+          itemCount = filteredRules.length;
+          totalMatches += itemCount;
+          if (filteredRules.length > 0) {
+            itemsHtml = `<div class="module-grid">${filteredRules.map(rule => {
+              const isSelected = appState.selectedItemId === rule.id;
+              return `
+                <article class="module-node ${isSelected ? 'is-selected' : ''}">
+                  <button type="button" class="module-trigger" onclick="selectRuleNode('${rule.id}')">
+                    <div class="module-code-row">
+                      <span class="module-code">${rule.code}</span>
+                    </div>
+                    <div class="module-name">${rule.name}</div>
+                    <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">${rule.summary}</div>
+                  </button>
+                  <div class="subexam-pills">
+                    ${rule.badges.map(b => `<span class="subexam-pill subexam-pill--req">${b}</span>`).join('')}
+                  </div>
+                </article>
+              `;
+            }).join('')}</div>`;
+          }
+        }
+
+        if (itemCount === 0) return '';
+
+        const isOpen = !!appState.openBranches[branch.id];
+        return `
+          <section class="branch-card ${isOpen ? 'is-open' : ''}" data-color="${branch.color}">
+            <button type="button" class="branch-header" onclick="toggleBranch('${branch.id}')" aria-expanded="${isOpen}">
+              <div class="branch-head-left">
+                <span class="branch-index">${branch.num}</span>
+                <div>
+                  <h2 class="branch-title">${branch.title}</h2>
+                  <div class="branch-sub">${branch.desc}</div>
+                </div>
+              </div>
+              <div class="branch-head-right">
+                <span class="status-tag">${itemCount} düğüm</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/>
+                </svg>
+              </div>
+            </button>
+            <div class="branch-body">
+              ${itemsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      if (totalMatches === 0) {
+        return `
+          <div class="empty-state">
+            <span class="label">Sonuç Bulunamadı</span>
+            <strong>"${appState.searchQuery}" için seçili kategoride eşleşen modül veya alt başlık yok.</strong>
+            <span>Arama ifadenizi sadeleştirebilir veya kategori filtresini "Tümü" yapabilirsiniz.</span>
+            <div class="action-row">
+              <button type="button" class="btn btn--primary" onclick="clearSearch()">Aramayı Temizle</button>
+              <button type="button" class="btn" onclick="setCategory('ALL')">Tüm Kategorileri Göster</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mindmap-canvas">
+          <div class="root-node">
+            <div>
+              <span class="label">Merkez Düğüm — SHT-66 Rev.01 &amp; EASA Part-66</span>
+              <h2 class="root-title">HBL-66 / Part-66 Eğitim, Sınav ve Lisanslama Mimarisi</h2>
+            </div>
+            <span class="status-tag status-tag--positive">${totalMatches} aktif düğüm görüntüleniyor</span>
+          </div>
+          <div class="branches-tree">
+            ${branchesHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatrix() {
+      const catId = appState.selectedCategory;
+      const q = appState.searchQuery;
+      const rows = [];
+
+      MODULES.forEach(mod => {
+        if (!moduleMatchesCategory(mod, catId) || !matchesSearch(mod, q)) return;
+        const reqExams = getRequiredSubExamsForCategory(mod, catId);
+        const lvl = getCategoryLevelForModule(mod, catId);
+        reqExams.forEach((se, idx) => {
+          const isPassed = appState.passedExams.includes(mod.id);
+          rows.push(`
+            <tr class="is-row-clickable ${isPassed ? 'is-passed' : ''}" onclick="selectModule('${mod.id}')">
+              <td><strong class="mono">${mod.code}</strong></td>
+              <td>
+                <strong>${se.name}</strong>
+                ${idx === 0 && mod.subExams.length > 1 ? `<div style="font-size: 0.75rem; color: var(--on-surface-variant);">Üst kategoriler alt sınavı da geçer</div>` : ''}
+              </td>
+              <td><span class="mono" style="font-size: 0.75rem;">${se.directCats.join(', ')}</span></td>
+              <td><span class="status-tag status-tag--teal">${lvl}</span></td>
+              <td class="num-cell">${se.essay > 0 ? `${se.essay} Yazılı` : (se.q > 0 ? `${se.q} Test` : 'L6')}</td>
+              <td class="num-cell">${se.min > 0 ? `${se.min} dk` : '—'}</td>
+              <td class="num-cell">${se.q > 0 ? Math.ceil(se.q * 0.75) : (se.essay > 0 ? '%75 Kilit' : '—')}</td>
+            </tr>
+          `);
+        });
+      });
+
+      if (rows.length === 0) {
+        return `
+          <div class="empty-state">
+            <span class="label">Tabloda Eşleşme Yok</span>
+            <strong>Seçili filtreye uygun alt sınav satırı bulunamadı.</strong>
+            <button type="button" class="btn btn--primary" onclick="clearSearch(); setCategory('ALL');">Filtreleri Sıfırla</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="callout-strip">
+            <strong>SHT-66 Ek-3 Sıra Kuralı Hatırlatması:</strong> Üst kategori (ör. B1.1, B1.E, B2) adayları, aynı modüldeki alt grup sınavlarını da geçmekle yükümlüdür. Modül 11 eski 11A/11B yerine tek modül olarak 11-1, 11-2 ve 11-3 alt sınavlarından oluşur. Her satıra tıklayarak tam detayları inceleyebilirsiniz.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modül</th>
+                  <th>Ek-3 / Ek-9 Alt Sınav</th>
+                  <th>Doğrudan Kategoriler</th>
+                  <th>Bilgi Seviyesi</th>
+                  <th style="text-align: right;">Soru Sayısı</th>
+                  <th style="text-align: right;">Süre</th>
+                  <th style="text-align: right;">%75 Geçme</th>
+                </tr>
+              </thead>
+              <tbody>${rows.join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoadmap() {
+      return `
+        <div class="roadmap-grid">
+          <section>
+            <span class="label">Adım Adım Yol Haritası</span>
+            <h2 style="margin: var(--space-xs) 0 var(--space-md); font-weight: 600;">Sıfırdan HBL-66 / EASA Part-66 Lisansına Giden Süreç</h2>
+            <div class="step-timeline">
+              <article class="step-card">
+                <span class="step-num">ADIM 01 • TEMEL EĞİTİM VE MODÜL SINAVLARI</span>
+                <strong>KDM-ORG / Part-147 Sınavları</strong>
+                <p style="margin: 0; font-size: 0.875rem;">Hedef kategoriye (A, B1, B1.E, B2, B2L, B3 veya L) göre Ek-2/Ek-8 modülleri tamamlanır. KDM-ORG üzerinden %75 başarı, 75 sn/soru ve yılda en fazla 3 hak kuralıyla sınavlar geçilir. Geçilen modüller <strong>10 yıl</strong> geçerlidir.</p>
+              </article>
+              <article class="step-card">
+                <span class="step-num">ADIM 02 • OPERASYONEL BAKIM DENEYİMİ</span>
+                <strong>Gerçek Hava Aracında 1–5 Yıl Deneyim (66.A.30)</strong>
+                <p style="margin: 0; font-size: 0.875rem;">SHT-147 teorik+pratik eğitimle A/B1.2/B1.E/B1.4/B3 için <strong>1 yıl</strong>, B1.1/B1.3/B2 için <strong>2 yıl</strong>; sadece teorik eğitimle sırasıyla <strong>3 yıl</strong> ve <strong>5 yıl</strong> operasyonel bakım deneyimi (Bakım &amp; Kalite Müdürü imzalı) belgelenir.</p>
+              </article>
+              <article class="step-card">
+                <span class="step-num">ADIM 03 • TİP EĞİTİMİ (SEVİYE 1–3) VE OJT</span>
+                <strong>İlk Tip İşleme ve İş Başı Pratik Eğitim</strong>
+                <p style="margin: 0; font-size: 0.875rem;">Grup 1 hava araçlarında lisans üzerine ilk tip yetkisini işlemek için Ek-4 kapsamında teorik+pratik Tip Eğitimi (Seviye 1: Genel Bakış, Seviye 2: Sistem/Servis, Seviye 3: Bakım El Kitabı düzeyi) ve onaylı <strong>OJT</strong> tamamlanır.</p>
+              </article>
+              <article class="step-card">
+                <span class="step-num">ADIM 04 • DİL YETERLİLİĞİ VE KDM-ERP BAŞVURUSU</span>
+                <strong>UED-2023-2 Rev.04 &amp; Ek-13 Dil Şartı</strong>
+                <p style="margin: 0; font-size: 0.875rem;">HBL-66 ilk lisans tanzimi için Ek-13 İngilizce yeterliliğinden <strong>en az 70/100</strong> puan alınır (dönüşümde 50, eğitmende 60, parça CRS'de 45). Başvuru <strong>KDM-ERP (CTM)</strong> portalından yapılır.</p>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <span class="label">Mevzuat Karşılaştırması &amp; Geçiş Hükümleri</span>
+            <h2 style="margin: var(--space-xs) 0 var(--space-md); font-weight: 600;">SHT-66 Rev.01 ile EASA Part-66 (2025–2026) Güncel Farklar ve Geçişler</h2>
+            <div class="comparison-grid">
+              <article class="comp-card">
+                <span class="label">Elektrikli Uçaklar — (EU) 2025/111 &amp; ED 2026/002/R</span>
+                <strong>B1.E Lisansı ve Modül 18 (13 Şubat 2026)</strong>
+                <p style="margin: 0; font-size: 0.875rem;">EASA ve SHT-66 Rev.01 birebir örtüşür: MTOM &lt; 5.700 kg elektrikli uçaklar için B1.E ve Modül 18 (76 soru, 95 dk, Seviye 3) yürürlüğe girdi. Mevcut B1.1/B1.2 sahipleri 6 ay deneyim + yalnız Modül 18 ile B1.E alabilir veya <strong>13 Şubat 2028'e kadar</strong> geçici önlemle doğrudan tip işletebilir.</p>
+                <button type="button" class="btn" style="margin-top: auto;" onclick="selectRuleNode('rule-b1e')">B1.E Detayını Aç</button>
+              </article>
+              <article class="comp-card">
+                <span class="label">Sınav Reformu — (EU) 2023/989</span>
+                <strong>Modül 9 &amp; 10 Yazılı Sorularının Kaldırılması</strong>
+                <p style="margin: 0; font-size: 0.875rem;">EASA'da 12 Haziran 2026 itibarıyla geçiş süreci tamamlanan (EU) 2023/989 ile Modül 9 ve 10'daki essay (yazılı) sorular kaldırıldı; SMS, EWIS, CDCCL ve Eklemeli Üretim eklendi. SHT-66 Rev.01'de de yazılı sorular yalnızca <strong>Modül 7</strong>'den (2 soru, 40 dk) gelmektedir.</p>
+                <button type="button" class="btn" style="margin-top: auto;" onclick="selectRuleNode('rule-pass')">Sınav Kurallarını Aç</button>
+              </article>
+              <article class="comp-card">
+                <span class="label">Sınav Yapısı Farkı — Ek-3</span>
+                <strong>Bölünmüş Alt Sınavlar &amp; Tek Modül 11</strong>
+                <p style="margin: 0; font-size: 0.875rem;">EASA'da modüller kategori başına tek sınav olarak uygulanırken; SHGM SHT-66 Ek-3'te modüller <strong>Matematik-1/2</strong>, <strong>Elektrik-1/2</strong>, <strong>Dijital-1/2/3</strong>, <strong>Modül 11-1/2/3</strong>, <strong>Modül 13-1/2/3</strong> şeklinde bölünmüştür ve üst kategoriler alt sınavı da geçer.</p>
+                <button type="button" class="btn" style="margin-top: auto;" onclick="selectRuleNode('rule-sequence')">Sıra Kuralını Aç</button>
+              </article>
+              <article class="comp-card">
+                <span class="label">Ulusal Dönüşümler — SHY-CA / SHT-66</span>
+                <strong>SHD-T-35 &amp; SHT-66U → HBL-66 Dönüşümü</strong>
+                <p style="margin: 0; font-size: 0.875rem;">Eski SHY-66 yürürlükten kalkmıştır. SHT-66U (UB1.1–UB2L, UL, UC) sahipleri HBL-66'ya geçer; ancak UL ve UB2L dönüşümlerinde temel bilgi gerekliliklerinin tamamlanması şarttır. SHD-T-35 sınırlamaları Ek-Tablo-1/2'deki fark modülleriyle kaldırılır.</p>
+                <button type="button" class="btn" style="margin-top: auto;" onclick="selectRuleNode('rule-exp')">Deneyim &amp; Dönüşüm Detayı</button>
+              </article>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMainContent() {
+      const container = document.getElementById('main-content-area');
+      if (!container) return;
+      if (appState.activeView === 'mindmap') {
+        container.innerHTML = renderMindMap();
+      } else if (appState.activeView === 'matrix') {
+        container.innerHTML = renderMatrix();
+      } else {
+        container.innerHTML = renderRoadmap();
+      }
+    }
+
+    function buildDetailHtml() {
+      const id = appState.selectedItemId;
+      const mod = MODULES.find(m => m.id === id);
+      if (mod) {
+        const subObj = appState.selectedSubCode
+          ? mod.submodules.find(s => s.code === appState.selectedSubCode)
+          : null;
+        const isPassed = appState.passedExams.includes(mod.id);
+        const levelEntries = Object.entries(mod.levels || {});
+        const reqExams = getRequiredSubExamsForCategory(mod, appState.selectedCategory);
+
+        return `
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="label">${mod.code} ${subObj ? `• Alt Başlık ${subObj.code}` : ''}</span>
+              <button type="button" class="pass-toggle-btn ${isPassed ? 'is-passed' : ''}" onclick="togglePassedExam('${mod.id}')">
+                ${isPassed ? '✓ Geçildi İşaretli' : 'Geçildi Olarak İşaretle'}
+              </button>
+            </div>
+            <h2 class="detail-title" style="margin-top: var(--space-xs);">${subObj ? `${subObj.code} ${subObj.name}` : mod.name}</h2>
+          </div>
+
+          <p style="margin: 0;">${subObj ? subObj.info : mod.summary}</p>
+          ${subObj ? `<div class="callout-strip"><strong>Alt Başlık Soru / Seviye Bilgisi:</strong> ${subObj.q} — Ana modül: ${mod.code} (${mod.name}). <button type="button" style="background: transparent; border: 0; color: var(--primary); cursor: pointer; text-decoration: underline; padding: 0;" onclick="selectModule('${mod.id}')">Ana modül özetine dön</button></div>` : ''}
+
+          <div class="detail-section">
+            <span class="label">Kategorilere Göre Zorunlu Bilgi Seviyeleri (Seviye 1–3)</span>
+            <div class="level-matrix">
+              ${levelEntries.map(([k, v]) => `
+                <div class="level-cell">
+                  <strong>${k}</strong>
+                  <span>${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <span class="label">SHT-66 Ek-3 / Ek-9 Bölünmüş Alt Sınavlar &amp; Süreler</span>
+            ${reqExams.map(se => `
+              <div style="background: var(--background); border: 1px solid var(--outline-variant); padding: var(--space-sm) var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <div>
+                  <strong>${se.name}</strong>
+                  <div style="font-size: 0.75rem; color: var(--on-surface-variant);">Doğrudan: ${se.directCats.join(', ')}</div>
+                </div>
+                <div class="mono" style="text-align: right; font-size: 0.8125rem;">
+                  <div><strong>${se.essay > 0 ? `${se.essay} Yazılı` : (se.q > 0 ? `${se.q} Soru` : 'L6')}</strong></div>
+                  <div style="color: var(--on-surface-variant);">${se.min > 0 ? `${se.min} dk` : '—'} • %75</div>
+                </div>
+              </div>
+            `).join('')}
+            <div class="callout-strip">${mod.sequenceNote}</div>
+          </div>
+
+          <div class="detail-section">
+            <span class="label">SHT-66 Rev.01 &amp; EASA Part-66 Farkları / Geçiş Hükümleri</span>
+            <div class="callout-strip callout-strip--warning">${mod.diffNote}</div>
+          </div>
+
+          <div class="detail-section">
+            <span class="label">Tüm Alt Başlıklar (${mod.submodules.length})</span>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              ${mod.submodules.map(sm => {
+                const isSel = appState.selectedSubCode === sm.code;
+                return `
+                  <button type="button" class="submod-chip ${isSel ? 'is-selected' : ''}" onclick="selectModule('${mod.id}', '${sm.code}')">
+                    <span><strong class="mono">${sm.code}</strong> ${sm.name}</span>
+                    <span class="submod-q">${sm.q}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const rule = RULE_NODES.find(r => r.id === id) || RULE_NODES[0];
+      return `
+        <div>
+          <span class="label">${rule.code}</span>
+          <h2 class="detail-title" style="margin-top: var(--space-xs);">${rule.name}</h2>
+        </div>
+        <p style="margin: 0;">${rule.summary}</p>
+        <div class="subexam-pills">
+          ${rule.badges.map(b => `<span class="subexam-pill subexam-pill--req">${b}</span>`).join('')}
+        </div>
+        <div class="detail-section">
+          <span class="label">Uygulama Esasları</span>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm); font-size: 0.9375rem;">
+            ${rule.details.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="detail-section">
+          <span class="label">Güncel Mevzuat Notu (2025–2026)</span>
+          <div class="callout-strip callout-strip--positive">${rule.diffNote}</div>
+        </div>
+      `;
+    }
+
+    function renderDetail() {
+      const html = buildDetailHtml();
+      const desktop = document.getElementById('desktop-detail');
+      if (desktop) desktop.innerHTML = html;
+      const mobileBody = document.getElementById('mobile-drawer-body');
+      if (mobileBody) mobileBody.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderCategoryPills();
+      renderCategoryBanner();
+      renderMainContent();
+      renderDetail();
+    }
+
+    // =========================================================
+    // 9. INITIALIZATION
+    // =========================================================
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMobileDrawer();
+    });
+
+    async function initApp() {
+      await loadPersistedState();
+      ['mindmap', 'matrix', 'roadmap'].forEach(id => {
+        const tab = document.getElementById(`tab-${id}`);
+        if (tab) {
+          tab.classList.toggle('is-active', id === appState.activeView);
+          tab.setAttribute('aria-selected', id === appState.activeView ? 'true' : 'false');
+        }
+      });
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
